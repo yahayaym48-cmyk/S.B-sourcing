@@ -40,6 +40,8 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
             "@id": `${siteConfig.siteUrl}/#organization`,
             name: siteConfig.name,
             alternateName: siteConfig.shortName,
+            legalName: siteConfig.legalName,
+            foundingDate: "2023",
             url: siteConfig.siteUrl,
             logo: `${siteConfig.siteUrl}/logo/brand.png`,
             email: siteConfig.email,

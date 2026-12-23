@@ -1,11 +1,10 @@
 import Image from "next/image";
 import Link from "next/link";
-import MissingFacts from "@/components/MissingFacts";
 import QuoteButton from "@/components/QuoteButton";
 import {
   experience,
+  figures,
   industries,
-  missingFacts,
   processStages,
   reasons,
   servicePhases,
@@ -207,10 +206,9 @@ export default function AboutPage() {
                 We go to the factory, not only the website
               </h2>
               <p className="mt-4 leading-7 text-slate-700">
-                Our supplier network centres on China and extends to other
-                markets. We visit factories and showrooms, meet the people who
-                run them and look at the products in person, so our advice rests
-                on more than a catalogue.
+                Our supplier network is centred on China. We visit factories and
+                showrooms, meet the people who run them and look at the products
+                in person, so our advice rests on more than a catalogue.
               </p>
             </div>
           </div>
@@ -254,7 +252,6 @@ export default function AboutPage() {
               </p>
             </div>
           </div>
-          <MissingFacts items={missingFacts.network} />
         </div>
       </section>
 
@@ -286,16 +283,35 @@ export default function AboutPage() {
       </section>
 
       <section className="border-t border-slate-200">
+        <dl className="container-page grid grid-cols-2 gap-x-8 gap-y-8 pt-14 sm:pt-20 lg:grid-cols-4">
+          {figures.map(({ value, label }) => (
+            <div key={label} className="flex flex-col-reverse justify-end">
+              <dt className="mt-1 text-slate-700">{label}</dt>
+              <dd className="text-4xl font-semibold tracking-tight text-brand-dark sm:text-5xl">
+                {value}
+              </dd>
+            </div>
+          ))}
+        </dl>
         <div className="container-page grid gap-x-16 gap-y-10 py-14 sm:py-20 lg:grid-cols-[1fr_1.6fr]">
           <div>
             <h2 className={sectionTitle}>Our experience and history</h2>
             <p className="mt-4 max-w-md leading-7 text-slate-700">
-              Our record covers several product categories, from vehicles and
-              forklifts to furniture and factory equipment. Here is what that
-              work has involved.
+              {siteConfig.name} was founded in 2023 and has served more than 100
+              clients across its industries. In September 2026 it was
+              incorporated in Nigeria as {siteConfig.legalName}.
             </p>
           </div>
           <div>
+            <div className="mb-10 bg-forest p-6 text-white sm:p-8">
+              <h3 className="text-2xl font-semibold tracking-tight">
+                A rice mill in Kano State
+              </h3>
+              <p className="mt-3 max-w-xl leading-7 text-white/85">
+                We set up a rice mill in Kano State, Nigeria, with a production
+                capacity of 5 tons a day.
+              </p>
+            </div>
             <dl className="border-b border-slate-300">
               {experience.map(({ title, description, photo }) => (
                 <div
@@ -318,9 +334,6 @@ export default function AboutPage() {
                 </div>
               ))}
             </dl>
-            <MissingFacts
-              items={[...missingFacts.history, ...missingFacts.figures]}
-            />
           </div>
         </div>
       </section>
@@ -376,7 +389,11 @@ export default function AboutPage() {
                 </div>
               ))}
             </dl>
-            <MissingFacts items={missingFacts.credentials} />
+            <p className="mt-5 leading-7 text-slate-700">
+              {siteConfig.legalName} is registered with the Corporate Affairs
+              Commission of Nigeria, company registration number{" "}
+              {siteConfig.registrationNumber}.
+            </p>
           </div>
           <div>
             <h2 className={sectionTitle}>Tell us what you need to procure</h2>

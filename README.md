@@ -41,8 +41,8 @@ Supplied originals are kept in `photo-archive`, which is not served to visitors,
 
 ## About Us
 
-The text is in `lib/about.ts`. `missingFacts` lists what management still has to
-supply; previews show these as marked placeholders and the live site hides them.
+The text and figures are in `lib/about.ts`. Add only facts that management has
+confirmed, and do not name suppliers anywhere on the site.
 
 ## Adding a product
 

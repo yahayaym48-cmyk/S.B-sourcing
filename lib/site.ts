@@ -4,6 +4,8 @@ import { divisions } from "./divisions";
 export const siteConfig = {
   name: "Silicon Base Sourcing",
   shortName: "S.B Sourcing",
+  legalName: "S.B Sourcing Ltd",
+  registrationNumber: "9857553",
   slogan: "Source. Secure. Deliver. Grow.",
   whatsappNumber: "2348126154899",
   phoneDisplay: "+234 812 615 4899",

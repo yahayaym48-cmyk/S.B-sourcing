@@ -132,7 +132,15 @@ export const industries: {
   },
 ];
 
-/** Only work we can show or that the company has confirmed. */
+/** Confirmed by management in December 2026. */
+export const figures = [
+  { value: "2023", label: "Company founded" },
+  { value: "100+", label: "Clients served since then" },
+  { value: "50+", label: "Vehicles procured in 2026" },
+  { value: "500+", label: "Carpets sourced for one company" },
+];
+
+/** Only work we can show or that management has confirmed. */
 export const experience: {
   title: string;
   description: string;
@@ -157,7 +165,8 @@ export const experience: {
   },
   {
     title: "Furniture and interiors",
-    description: "Furniture and carpet supplied and delivered.",
+    description:
+      "Furniture supplied and delivered, and more than 500 carpets sourced for one company.",
     photo: {
       src: "/products/lounge-chairs.webp",
       alt: "Two light grey lounge chairs with dark frames",
@@ -188,7 +197,7 @@ export const reasons = [
   {
     title: "Direct access to manufacturers",
     description:
-      "We meet manufacturers and suppliers at their own factories in China, and source from other markets too.",
+      "We meet manufacturers and suppliers in China at their own factories, not through a catalogue.",
   },
   {
     title: "Suppliers evaluated before you commit",
@@ -206,27 +215,3 @@ export const reasons = [
       "A project that needs a generator, tiles, furniture and a vehicle can go through the same team.",
   },
 ];
-
-/**
- * Facts that only management can supply. Previews show them as marked gaps;
- * the live site leaves them out. Replace an entry with real content once it
- * is confirmed.
- */
-export const missingFacts = {
-  history: [
-    "Year the company was founded, and how it started",
-    "Main milestones since then",
-  ],
-  figures: [
-    "Number of clients served and projects completed, with the period they cover",
-    "Two or three projects we may describe: client type, product, quantity, destination and result",
-  ],
-  network: [
-    "Countries we have sourced from, besides China",
-    "Suppliers, inspection companies or freight partners we may name",
-  ],
-  credentials: [
-    "Company registration number, licences and certifications",
-    "Short background for each leader, with a portrait",
-  ],
-};
