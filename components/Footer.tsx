@@ -8,7 +8,7 @@ const currentYear = new Date().getFullYear();
 
 export default function Footer() {
   return (
-    <footer className="bg-[#10251b] text-white">
+    <footer className="bg-[#0a2a1d] text-white">
       <div className="mx-auto grid max-w-[1200px] gap-8 px-5 py-9 sm:grid-cols-2 lg:grid-cols-[1fr_1.5fr_1fr]">
         <div>
           <Link href="/">
@@ -60,7 +60,7 @@ export default function Footer() {
             href={getWhatsAppUrl()}
             target="_blank"
             rel="noreferrer"
-            className="mt-2 inline-flex min-h-11 items-center border border-white/60 px-3 font-medium hover:bg-white hover:text-[#10251b]"
+            className="mt-2 inline-flex min-h-11 items-center border border-white/60 px-3 font-medium hover:bg-white hover:text-[#0a2a1d]"
           >
             WhatsApp
           </a>
@@ -70,6 +70,12 @@ export default function Footer() {
       <div className="border-t border-white/15">
         <div className="mx-auto flex max-w-[1200px] flex-col gap-2 px-5 py-4 text-sm text-slate-300 sm:flex-row sm:justify-between">
           <p>© {currentYear} Silicon Base Sourcing.</p>
+          <Link
+            href="/photo-credits"
+            className="hover:text-white hover:underline"
+          >
+            Photo credits
+          </Link>
           <p>{siteConfig.slogan}</p>
         </div>
       </div>

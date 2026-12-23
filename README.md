@@ -26,8 +26,13 @@ Open [http://localhost:3000](http://localhost:3000).
 - Contact Us
 
 Categories are defined in `lib/catalogue.ts` and products in
-`lib/products.ts`. The site does not display photos. Supplied photos are kept
-in `photo-archive`, which is not served to visitors, and are listed in
+`lib/products.ts`. Car brands and models are in `lib/vehicles.ts`; they are
+models the company can look for, not stock.
+
+The home and category pages use stock photos from `public/photos`. Their sources
+and licences are in `lib/photos.ts` and shown at `/photo-credits`; keep a
+photo's credit for as long as the photo is used. Supplied photos are kept in
+`photo-archive`, which is not served to visitors, and are listed in
 [`docs/photo-review.md`](./docs/photo-review.md).
 
 ## Adding a product

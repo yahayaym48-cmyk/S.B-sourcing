@@ -52,6 +52,13 @@ export function getGroupEnquiry(category: ProductCategory, group: string) {
   ])}\n\nWhat I need: `;
 }
 
+export function getVehicleEnquiry(vehicle: string) {
+  return `${greeting}, I would like a quote.\n\n${lines([
+    ["Vehicle", vehicle],
+    ["Link", `${siteConfig.siteUrl}/automotive`],
+  ])}\n\nYear, new or used, and budget: `;
+}
+
 export function getQuoteEnquiry(request: QuoteRequest) {
   return `${greeting}, I would like a quote.\n\n${lines([
     ["What I need", request.product],
