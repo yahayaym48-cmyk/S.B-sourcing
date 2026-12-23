@@ -1,4 +1,3 @@
-import { searchVehicles, vehicleBrands } from "../lib/vehicles";
 import { existsSync, readdirSync, statSync } from "node:fs";
 import { join } from "node:path";
 import { expect, test } from "@playwright/test";
@@ -8,7 +7,12 @@ import {
   getSorts,
   sortProducts,
 } from "../lib/filters";
+import { productCategories } from "../lib/catalogue";
+import { divisions } from "../lib/divisions";
+import { getGroupId, searchGroups } from "../lib/groups";
+import { portfolioPhotos } from "../lib/portfolio";
 import { products, type Product } from "../lib/products";
+import { vehicleBrands } from "../lib/vehicles";
 import { getProductEnquiry, getQuoteEnquiry } from "../lib/whatsapp";
 
 test.skip(({ isMobile }) => isMobile, "Not affected by screen size");
@@ -41,6 +45,9 @@ test("product photos exist", () => {
       expect(existsSync(join("public", src)), src).toBe(true);
     }
   }
+  for (const { src } of portfolioPhotos) {
+    expect(existsSync(join("public", src)), src).toBe(true);
+  }
 });
 
 test("public images stay under 400 KB", () => {
@@ -59,7 +66,7 @@ test("product enquiry names the item, reference and link", () => {
       "Hello S.B Sourcing, I am interested in this item.",
       "",
       "Product: Example",
-      "Category: Vehicles, Sedans",
+      "Category: Automobiles, Sedans",
       "Specifications: Make: Example; Year: 2024; Mileage: 12,000 km",
       "Reference: SB-V-900",
       "Link: https://www.sbsourcing.com.ng/products/example",
@@ -122,17 +129,40 @@ test("vehicle filters use year, mileage and price as limits", () => {
 test("vehicle list has 50 brands with 1 to 10 models and no repeats", () => {
   expect(vehicleBrands).toHaveLength(50);
   expect(new Set(vehicleBrands.map(({ name }) => name)).size).toBe(50);
-  for (const { name, models } of vehicleBrands) {
-    expect(models.length, name).toBeGreaterThan(0);
-    expect(models.length, name).toBeLessThanOrEqual(10);
-    expect(new Set(models).size, name).toBe(models.length);
+  for (const { name, items } of vehicleBrands) {
+    expect(items.length, name).toBeGreaterThan(0);
+    expect(items.length, name).toBeLessThanOrEqual(10);
+    expect(new Set(items).size, name).toBe(items.length);
   }
 });
 
 test("vehicle search ignores spaces, hyphens and accents", () => {
-  expect(searchVehicles("honda crv")).toEqual([
-    { name: "Honda", models: ["CR-V"] },
+  expect(searchGroups(vehicleBrands, "honda crv")).toEqual([
+    { name: "Honda", items: ["CR-V"] },
   ]);
-  expect(searchVehicles("skoda")[0].models).toHaveLength(10);
-  expect(searchVehicles("zzz")).toEqual([]);
+  expect(searchGroups(vehicleBrands, "skoda")[0].items).toHaveLength(10);
+  expect(searchGroups(vehicleBrands, "zzz")).toEqual([]);
+});
+
+test("every category is in one division", () => {
+  expect(divisions.flatMap(({ categories }) => categories).sort()).toEqual(
+    productCategories.map(({ slug }) => slug).sort(),
+  );
+});
+
+test("catalogue groups have unique addresses and items", () => {
+  for (const { slug, groups } of productCategories) {
+    const ids = groups.map(({ name }) => getGroupId(name));
+    expect(new Set(ids).size, slug).toBe(ids.length);
+    for (const { name, items } of groups) {
+      expect(items.length, name).toBeGreaterThan(0);
+      expect(new Set(items).size, name).toBe(items.length);
+    }
+  }
+});
+
+test("the portfolio only uses our own photos", () => {
+  for (const { src } of portfolioPhotos) {
+    expect(src).not.toContain("/photos/");
+  }
 });

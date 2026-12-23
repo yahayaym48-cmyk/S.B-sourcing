@@ -52,11 +52,27 @@ export function getGroupEnquiry(category: ProductCategory, group: string) {
   ])}\n\nWhat I need: `;
 }
 
-export function getVehicleEnquiry(vehicle: string) {
+export type CatalogueEnquiry = {
+  /** What an item is called in the message, e.g. "Equipment". */
+  label: string;
+  /** Page the enquiry came from, e.g. "/healthcare". */
+  path: string;
+  /** What the customer should add, so the first quote is accurate. */
+  ask: string;
+  /** True when the group is part of the name, as in "Honda CR-V". */
+  joinNames?: boolean;
+};
+
+export function getCatalogueEnquiry(
+  { label, path, ask, joinNames }: CatalogueEnquiry,
+  group: string,
+  item: string,
+) {
   return `${greeting}, I would like a quote.\n\n${lines([
-    ["Vehicle", vehicle],
-    ["Link", `${siteConfig.siteUrl}/automotive`],
-  ])}\n\nYear, new or used, and budget: `;
+    [label, joinNames ? `${group} ${item}` : item],
+    ["Category", joinNames ? undefined : group],
+    ["Link", `${siteConfig.siteUrl}${path}`],
+  ])}\n\n${ask}: `;
 }
 
 export function getQuoteEnquiry(request: QuoteRequest) {

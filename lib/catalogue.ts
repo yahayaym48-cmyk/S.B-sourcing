@@ -1,3 +1,4 @@
+import type { CatalogueGroup } from "./groups";
 import { stockPhotos, type StockPhoto } from "./photos";
 
 export type CategorySlug =
@@ -25,12 +26,13 @@ export type ProductCategory = {
   photo: StockPhoto;
   /** What to include in a request, so the first quote is accurate. */
   requestChecklist: string;
-  groups: { name: string; items: string[] }[];
+  /** Edit these lists to add categories or items to the catalogue. */
+  groups: CatalogueGroup[];
 };
 
 export const productCategories: ProductCategory[] = [
   {
-    name: "Vehicles",
+    name: "Automobiles",
     slug: "automotive",
     photo: stockPhotos.vehicles,
     description:
@@ -44,11 +46,11 @@ export const productCategories: ProductCategory[] = [
       "Make, model, year, new or used, fuel type, transmission and budget.",
     groups: [
       {
-        name: "Electric and hybrid",
+        name: "Electric & hybrid",
         items: ["Electric cars", "Hybrids", "Plug-in hybrids"],
       },
       {
-        name: "Cars and SUVs",
+        name: "Cars & SUVs",
         items: ["Sedans", "SUVs and crossovers", "Luxury vehicles"],
       },
       {
@@ -62,46 +64,66 @@ export const productCategories: ProductCategory[] = [
     ],
   },
   {
-    name: "Building Materials",
+    name: "Building & Construction Materials",
     slug: "building-materials",
-    photo: stockPhotos.buildingMaterials,
+    photo: stockPhotos.materialsWarehouse,
     description:
-      "Doors, windows, lighting, electrical, plumbing, tiles and interior finishes.",
+      "Bricks, doors, windows, roofing, plumbing, electrical, lighting, tiles and finishes.",
     introduction:
       "We source materials for a single room or a whole building. You can list several product types in one request.",
-    metaTitle: "Building Materials Sourcing: Doors, Lighting, Tiles, Plumbing",
+    metaTitle: "Building Materials Sourcing: Bricks, Doors, Tiles, Roofing",
     metaDescription:
-      "Source doors, windows, lighting, electrical, plumbing, tiles and finishes through S.B Sourcing in Abuja, for single rooms or whole projects.",
+      "Source bricks, doors, windows, roofing, plumbing, electrical, lighting, tiles and finishes through S.B Sourcing in Abuja, for rooms or whole projects.",
     requestChecklist:
       "Product type, dimensions, material or finish, quantity and where it will be used.",
     groups: [
       {
-        name: "Doors and windows",
+        name: "Bricks & blocks",
+        photo: stockPhotos.stackedBricks,
+        items: ["Clay bricks", "Concrete blocks", "Paving bricks"],
+      },
+      {
+        name: "Doors & windows",
         items: ["Doors", "Windows", "Aluminium systems"],
       },
       {
-        name: "Lighting",
-        items: ["Indoor lighting", "Outdoor lighting", "Fittings"],
+        name: "Roofing materials",
+        items: ["Roofing sheets", "Roof tiles", "Waterproofing"],
       },
       {
-        name: "Electrical",
+        name: "Plumbing materials",
+        items: ["Pipes and fittings", "Sanitary ware", "Taps and mixers"],
+      },
+      {
+        name: "Electrical materials",
         items: ["Cables", "Sockets and switches", "Electrical fittings"],
       },
       {
-        name: "Plumbing and sanitary ware",
-        items: ["Pipes and fittings", "Sanitary ware"],
+        name: "Lighting & fixtures",
+        items: ["Indoor lighting", "Outdoor lighting", "Light fittings"],
       },
       {
-        name: "Tiles and flooring",
+        name: "Tiles & flooring",
+        photo: stockPhotos.floorTiles,
         items: ["Tiles", "Stone", "Flooring", "Carpets and rugs"],
       },
       {
-        name: "Walls and ceilings",
-        items: ["Wall coverings", "Ceiling systems", "Paints", "Insulation"],
+        name: "Interior finishing materials",
+        items: [
+          "Wall coverings",
+          "Ceiling systems",
+          "Paints",
+          "Insulation",
+          "Kitchen cabinets",
+        ],
       },
       {
-        name: "Kitchens and interiors",
-        items: ["Kitchen cabinets", "Interior fittings"],
+        name: "Structural materials",
+        items: ["Steel sections", "Reinforcement bars", "Timber and boards"],
+      },
+      {
+        name: "Architectural components",
+        items: ["Facade panels", "Glass panels", "Railings and balustrades"],
       },
     ],
   },
@@ -133,69 +155,153 @@ export const productCategories: ProductCategory[] = [
     ],
   },
   {
-    name: "Medical Equipment",
+    name: "Medical Equipment & Healthcare Technology",
     slug: "healthcare",
-    photo: stockPhotos.medicalEquipment,
+    photo: stockPhotos.imagingRoom,
     description:
-      "Hospital furniture, patient monitoring, laboratory, imaging and surgical equipment.",
+      "Therapy, diagnostic, laboratory, surgical, patient monitoring, hospital and dental equipment.",
     introduction:
       "We source equipment and supplies for hospitals, clinics and laboratories. Include any certification or approval the equipment must have in your request.",
     metaTitle: "Medical Equipment Sourcing for Hospitals and Clinics",
     metaDescription:
-      "Source hospital beds, patient monitors, laboratory, imaging and surgical equipment through S.B Sourcing in Abuja, Nigeria.",
+      "Source therapy, imaging, laboratory, surgical, monitoring and dental equipment and hospital furniture through S.B Sourcing in Abuja, Nigeria.",
     requestChecklist:
       "Equipment type, intended use, required certification, quantity and power supply.",
     groups: [
       {
-        name: "Beds and medical furniture",
-        items: ["Hospital beds", "Medical furniture"],
+        name: "Therapy & rehabilitation equipment",
+        items: [
+          "Physiotherapy machines",
+          "Electrotherapy machines",
+          "Ultrasound therapy machines",
+          "Shockwave therapy machines",
+          "Traction machines",
+          "Rehabilitation equipment",
+        ],
+        photo: stockPhotos.therapyCouches,
       },
-      { name: "Monitoring", items: ["Patient monitors"] },
       {
-        name: "Diagnostics and laboratory",
-        items: ["Diagnostic equipment", "Laboratory equipment"],
+        name: "Diagnostic & imaging equipment",
+        items: [
+          "Ultrasound scanners",
+          "X-ray machines",
+          "CT scanners",
+          "MRI machines",
+          "ECG machines",
+          "Diagnostic systems",
+        ],
+        photo: stockPhotos.mriScanner,
       },
-      { name: "Imaging", items: ["Medical imaging equipment"] },
       {
-        name: "Surgical and consumables",
-        items: ["Surgical equipment", "Healthcare devices", "Consumables"],
+        name: "Laboratory equipment",
+        items: [
+          "Laboratory analysers",
+          "Centrifuges",
+          "Microscopes",
+          "Haematology analysers",
+          "Biochemistry analysers",
+          "Laboratory refrigerators",
+        ],
+        photo: stockPhotos.laboratoryAnalyser,
+      },
+      {
+        name: "Surgical & operating theatre equipment",
+        items: [
+          "Operating tables",
+          "Surgical lights",
+          "Anaesthesia machines",
+          "Electrosurgical units",
+          "Surgical instruments",
+        ],
+        photo: stockPhotos.operatingTheatre,
+      },
+      {
+        name: "Patient monitoring & life support",
+        items: [
+          "Multiparameter monitors",
+          "Vital signs monitors",
+          "Ventilators",
+          "Oxygen concentrators",
+          "Defibrillators",
+          "Infusion pumps",
+        ],
+        photo: stockPhotos.bedsideMonitors,
+      },
+      {
+        name: "Hospital furniture & general equipment",
+        items: [
+          "Hospital beds",
+          "Examination couches",
+          "Wheelchairs",
+          "Medical trolleys",
+          "Patient stretchers",
+        ],
+        photo: stockPhotos.hospitalStretchers,
+      },
+      {
+        name: "Dental equipment",
+        items: [
+          "Dental chairs",
+          "Dental X-ray machines",
+          "Dental compressors",
+          "Autoclaves",
+          "Dental instruments",
+        ],
+        photo: stockPhotos.dentalChair,
       },
     ],
   },
   {
     name: "Industrial Machinery",
     slug: "machinery",
-    photo: stockPhotos.industrialMachinery,
+    photo: stockPhotos.forklift,
     description:
-      "Forklifts, production lines, packaging, construction and agricultural machinery.",
+      "Generators, forklifts, industrial pipes, production machinery and heavy-duty equipment.",
     introduction:
       "We source machinery for warehouses, factories, farms and construction sites. Tell us what the machine must do, and we will compare suitable options.",
     metaTitle: "Forklift and Industrial Machinery Sourcing in Nigeria",
     metaDescription:
-      "Source forklifts, production, packaging, construction and agricultural machinery through S.B Sourcing in Abuja, Nigeria.",
+      "Source generators, forklifts, industrial pipes, production machinery and heavy-duty equipment through S.B Sourcing in Abuja, Nigeria.",
     requestChecklist:
       "Application, capacity, power source, new or used, and any site limits.",
     groups: [
       {
-        name: "Forklifts and handling",
-        items: ["Forklifts", "Material-handling equipment"],
+        name: "Generators & power equipment",
+        items: [
+          "Generators",
+          "Containerised generators",
+          "Engines",
+          "Power equipment",
+        ],
       },
       {
-        name: "Production",
+        name: "Forklifts & material handling",
+        items: ["Forklifts", "Pallet trucks", "Material-handling equipment"],
+      },
+      {
+        name: "Industrial pipes",
+        items: ["COD pipes", "Steel pipes", "Pipe fittings"],
+      },
+      {
+        name: "Industrial machinery",
         items: [
           "Processing machinery",
           "CNC and manufacturing machines",
           "Automation equipment",
+          "Packaging equipment",
         ],
       },
-      { name: "Packaging", items: ["Packaging equipment"] },
       {
-        name: "Construction and agriculture",
+        name: "Heavy-duty equipment",
         items: ["Construction machinery", "Agricultural machinery"],
       },
       {
-        name: "Parts and tools",
-        items: ["Engineering spare parts", "Industrial tools", "Components"],
+        name: "Parts & specialised machinery",
+        items: [
+          "Engineering spare parts",
+          "Industrial tools",
+          "Specialised machinery",
+        ],
       },
     ],
   },

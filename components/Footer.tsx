@@ -1,6 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
-import { navigationLinks, siteConfig } from "@/lib/site";
+import { pageLinks, siteConfig } from "@/lib/site";
 import { getWhatsAppUrl } from "@/lib/whatsapp";
 
 // Set when the site is built.
@@ -28,14 +28,11 @@ export default function Footer() {
           className="grid grid-cols-2 content-start gap-x-4 text-[15px] text-slate-200"
           aria-label="Footer navigation"
         >
-          {[
-            ...navigationLinks,
-            { name: "All Products", href: "/products" },
-          ].map(({ name, href }) => (
+          {pageLinks.map(({ name, href }) => (
             <Link
               key={href}
               href={href}
-              className="flex min-h-11 items-center hover:text-white hover:underline"
+              className="flex min-h-11 items-center py-1.5 leading-5 hover:text-white hover:underline"
             >
               {name}
             </Link>

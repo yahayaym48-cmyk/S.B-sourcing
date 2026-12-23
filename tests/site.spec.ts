@@ -1,4 +1,5 @@
 import { expect, test, type Page } from "@playwright/test";
+import { stockPhotos } from "../lib/photos";
 
 const site = "https://www.sbsourcing.com.ng";
 
@@ -55,7 +56,10 @@ test("a visitor can go from the home page to a product enquiry", async ({
   page,
 }) => {
   await page.goto("/");
-  await page.locator("main").getByRole("link", { name: /^Vehicles/ }).click();
+  await page
+    .locator("main")
+    .getByRole("link", { name: "Browse automobiles" })
+    .click();
   await page.getByRole("link", { name: /Toyota Camry/ }).click();
   // Next.js keeps the previous page hidden in the document, so match by role.
   await expect(page.getByRole("heading", { level: 1 })).toHaveText(
@@ -118,9 +122,7 @@ test("keyboard focus never reaches the page behind the quote form", async ({
     await page.keyboard.press("Tab");
     const isBehind = await page.evaluate(() => {
       const active = document.activeElement;
-      return (
-        !!active && active !== document.body && !active.closest("dialog")
-      );
+      return !!active && active !== document.body && !active.closest("dialog");
     });
     expect(isBehind).toBe(false);
   }
@@ -187,22 +189,33 @@ test("phone menu opens, closes with Escape and marks the page", async ({
   const button = page.getByRole("button", { name: "Menu" });
   const menu = page.locator("#mobile-navigation");
   await button.click();
-  await expect(menu.locator('[aria-current="page"]')).toHaveText("Furniture");
+  await expect(menu.locator("[aria-current]")).toHaveText(
+    "Building & Construction",
+  );
   await page.keyboard.press("Escape");
   await expect(menu).toBeHidden();
   await expect(button).toBeFocused();
 });
 
-test("category photos load and are credited", async ({ page }) => {
-  await page.goto("/");
-  const photos = page.locator('main img[src*="photos"]');
-  await expect(photos).toHaveCount(6);
-  for (const photo of await photos.all()) {
-    await photo.scrollIntoViewIfNeeded();
-    await expect
-      .poll(() => photo.evaluate((img: HTMLImageElement) => img.naturalWidth))
-      .toBeGreaterThan(0);
+test("home and portfolio photos load", async ({ page }) => {
+  for (const [path, count] of [
+    ["/", 10],
+    ["/portfolio", 32],
+  ] as const) {
+    await page.goto(path);
+    const photos = page.locator('main img[src*="_next/image"]:visible');
+    await expect(photos).toHaveCount(count);
+    for (const photo of await photos.all()) {
+      await photo.scrollIntoViewIfNeeded();
+      await expect
+        .poll(() => photo.evaluate((img: HTMLImageElement) => img.naturalWidth))
+        .toBeGreaterThan(0);
+    }
   }
+});
+
+test("every stock photo is credited", async ({ page }) => {
+  await page.goto("/");
   await page
     .locator("main")
     .getByRole("link", { name: "Photo credits" })
@@ -210,7 +223,9 @@ test("category photos load and are credited", async ({ page }) => {
   await expect(page.getByRole("heading", { level: 1 })).toHaveText(
     "Photo credits",
   );
-  await expect(page.locator('main a[href*="flickr.com"]')).toHaveCount(6);
+  await expect(page.locator('main a[href*="flickr.com"]')).toHaveCount(
+    Object.keys(stockPhotos).length,
+  );
 });
 
 test("cars can be browsed by brand and model", async ({ page }) => {
@@ -234,7 +249,7 @@ test("cars can be browsed by brand and model", async ({ page }) => {
 test("China visit and product photos load", async ({ page }) => {
   for (const [path, folder, count] of [
     ["/about", "china", 6],
-    ["/products", "products", 4],
+    ["/products", "products", 9],
     ["/products/curved-sectional-sofa", "products", 2],
   ] as const) {
     await page.goto(path);
@@ -247,4 +262,65 @@ test("China visit and product photos load", async ({ page }) => {
         .toBeGreaterThan(0);
     }
   }
+});
+
+test("medical equipment can be browsed like the cars", async ({ page }) => {
+  await page.goto("/healthcare");
+  await expect(page.locator("main details")).toHaveCount(7);
+  const ventilators = page.getByRole("link", { name: /Ventilators$/ });
+  await expect(ventilators).toBeHidden();
+  await page
+    .locator("summary", { hasText: "Patient monitoring & life support" })
+    .click();
+  await expect(ventilators).toBeVisible();
+  expect(decodeURIComponent((await ventilators.getAttribute("href"))!)).toMatch(
+    /Equipment: .*\nCategory: Patient monitoring & life support/,
+  );
+});
+
+test("home page links open the chosen group", async ({ page }) => {
+  for (const [name, path] of [
+    ["Dental equipment", "/healthcare"],
+    ["Industrial pipes", "/machinery"],
+    ["Roofing materials", "/building-materials"],
+  ]) {
+    await page.goto("/");
+    await page.locator("main").getByRole("link", { name }).click();
+    await expect(page).toHaveURL(new RegExp(`${path}#`));
+    const group = page.locator("main details", { hasText: name });
+    await expect(group).toHaveAttribute("open", "");
+    await expect(group.getByRole("link").first()).toBeInViewport();
+  }
+});
+
+test("divisions link their categories", async ({ page }) => {
+  await page.goto("/automotive");
+  const tabs = page.getByRole("navigation", {
+    name: "Automobiles & Industrial Machinery",
+  });
+  await tabs.getByRole("link", { name: "Industrial Machinery" }).click();
+  await expect(page).toHaveURL(/\/machinery$/);
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText(
+    "Industrial Machinery",
+  );
+});
+
+test("the portfolio filters by division and labels stock photos", async ({
+  page,
+}) => {
+  await page.goto("/");
+  await page.getByRole("link", { name: "Explore Our Portfolio" }).click();
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText(
+    "Our sourcing portfolio",
+  );
+  const photos = page.locator("main li img:visible");
+  const label = page.getByText("These are stock photos");
+  const building = page.getByRole("button", { name: "Building" });
+  await building.click();
+  await expect(building).toHaveAttribute("aria-pressed", "true");
+  await expect(photos).toHaveCount(3);
+  await expect(label).toBeHidden();
+  await page.getByRole("button", { name: "Medical" }).click();
+  await expect(photos).toHaveCount(5);
+  await expect(label).toBeVisible();
 });

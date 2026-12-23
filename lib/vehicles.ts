@@ -1,4 +1,4 @@
-export type VehicleBrand = { name: string; models: string[] };
+import type { CatalogueGroup } from "./groups";
 
 /**
  * The 50 best-selling car brands worldwide, from the January to June 2025
@@ -7,10 +7,10 @@ export type VehicleBrand = { name: string; models: string[] };
  *
  * These are models we can look for, not stock. Some are only sold used.
  */
-export const vehicleBrands: VehicleBrand[] = [
+export const vehicleBrands: CatalogueGroup[] = [
   {
     name: "Audi",
-    models: [
+    items: [
       "A3",
       "A4",
       "A6",
@@ -25,7 +25,7 @@ export const vehicleBrands: VehicleBrand[] = [
   },
   {
     name: "BMW",
-    models: [
+    items: [
       "3 Series",
       "5 Series",
       "7 Series",
@@ -40,7 +40,7 @@ export const vehicleBrands: VehicleBrand[] = [
   },
   {
     name: "Buick",
-    models: [
+    items: [
       "Enclave",
       "Encore",
       "Encore GX",
@@ -53,7 +53,7 @@ export const vehicleBrands: VehicleBrand[] = [
   },
   {
     name: "BYD",
-    models: [
+    items: [
       "Atto 3",
       "Dolphin",
       "Han",
@@ -68,7 +68,7 @@ export const vehicleBrands: VehicleBrand[] = [
   },
   {
     name: "Changan",
-    models: [
+    items: [
       "Alsvin",
       "CS35 Plus",
       "CS55 Plus",
@@ -83,7 +83,7 @@ export const vehicleBrands: VehicleBrand[] = [
   },
   {
     name: "Chery",
-    models: [
+    items: [
       "Arrizo 5",
       "Arrizo 6",
       "Arrizo 8",
@@ -96,7 +96,7 @@ export const vehicleBrands: VehicleBrand[] = [
   },
   {
     name: "Chevrolet",
-    models: [
+    items: [
       "Blazer",
       "Camaro",
       "Colorado",
@@ -111,7 +111,7 @@ export const vehicleBrands: VehicleBrand[] = [
   },
   {
     name: "Citroën",
-    models: [
+    items: [
       "Berlingo",
       "C3",
       "C3 Aircross",
@@ -123,11 +123,11 @@ export const vehicleBrands: VehicleBrand[] = [
   },
   {
     name: "Dacia",
-    models: ["Bigster", "Duster", "Jogger", "Logan", "Sandero", "Spring"],
+    items: ["Bigster", "Duster", "Jogger", "Logan", "Sandero", "Spring"],
   },
   {
     name: "Daihatsu",
-    models: [
+    items: [
       "Ayla",
       "Gran Max",
       "Hijet",
@@ -142,11 +142,11 @@ export const vehicleBrands: VehicleBrand[] = [
   },
   {
     name: "Dongfeng",
-    models: ["AX7", "Huge", "Mage", "Rich 6", "Shine", "Shine Max"],
+    items: ["AX7", "Huge", "Mage", "Rich 6", "Shine", "Shine Max"],
   },
   {
     name: "FAW",
-    models: [
+    items: [
       "Bestune B30",
       "Bestune B70",
       "Bestune T55",
@@ -157,7 +157,7 @@ export const vehicleBrands: VehicleBrand[] = [
   },
   {
     name: "Fiat",
-    models: [
+    items: [
       "500",
       "500X",
       "Argo",
@@ -172,7 +172,7 @@ export const vehicleBrands: VehicleBrand[] = [
   },
   {
     name: "Ford",
-    models: [
+    items: [
       "Bronco",
       "Edge",
       "Escape",
@@ -187,7 +187,7 @@ export const vehicleBrands: VehicleBrand[] = [
   },
   {
     name: "Foton",
-    models: [
+    items: [
       "Auman",
       "Aumark",
       "Gratour",
@@ -199,7 +199,7 @@ export const vehicleBrands: VehicleBrand[] = [
   },
   {
     name: "GAC",
-    models: [
+    items: [
       "Aion S",
       "Aion V",
       "Aion Y",
@@ -214,7 +214,7 @@ export const vehicleBrands: VehicleBrand[] = [
   },
   {
     name: "Geely",
-    models: [
+    items: [
       "Azkarra",
       "Coolray",
       "Emgrand",
@@ -229,7 +229,7 @@ export const vehicleBrands: VehicleBrand[] = [
   },
   {
     name: "GMC",
-    models: [
+    items: [
       "Acadia",
       "Canyon",
       "Hummer EV",
@@ -239,10 +239,10 @@ export const vehicleBrands: VehicleBrand[] = [
       "Yukon",
     ],
   },
-  { name: "Haval", models: ["Dargo", "H2", "H5", "H6", "H9", "Jolion", "M6"] },
+  { name: "Haval", items: ["Dargo", "H2", "H5", "H6", "H9", "Jolion", "M6"] },
   {
     name: "Honda",
-    models: [
+    items: [
       "Accord",
       "City",
       "Civic",
@@ -257,7 +257,7 @@ export const vehicleBrands: VehicleBrand[] = [
   },
   {
     name: "Hongqi",
-    models: [
+    items: [
       "E-HS9",
       "EH7",
       "EHS7",
@@ -272,7 +272,7 @@ export const vehicleBrands: VehicleBrand[] = [
   },
   {
     name: "Hyundai",
-    models: [
+    items: [
       "Accent",
       "Creta",
       "Elantra",
@@ -285,14 +285,14 @@ export const vehicleBrands: VehicleBrand[] = [
       "Tucson",
     ],
   },
-  { name: "Isuzu", models: ["D-Max", "F-Series", "MU-X", "N-Series"] },
+  { name: "Isuzu", items: ["D-Max", "F-Series", "MU-X", "N-Series"] },
   {
     name: "JAC",
-    models: ["J7", "JS2", "JS3", "JS4", "JS6", "JS8", "T6", "T8", "T9"],
+    items: ["J7", "JS2", "JS3", "JS4", "JS6", "JS8", "T6", "T8", "T9"],
   },
   {
     name: "Jeep",
-    models: [
+    items: [
       "Avenger",
       "Cherokee",
       "Commander",
@@ -307,7 +307,7 @@ export const vehicleBrands: VehicleBrand[] = [
   },
   {
     name: "Jetour",
-    models: [
+    items: [
       "Dashing",
       "G700",
       "T1",
@@ -322,7 +322,7 @@ export const vehicleBrands: VehicleBrand[] = [
   },
   {
     name: "Kia",
-    models: [
+    items: [
       "Carnival",
       "Cerato",
       "EV6",
@@ -337,16 +337,16 @@ export const vehicleBrands: VehicleBrand[] = [
   },
   {
     name: "Leapmotor",
-    models: ["B01", "B05", "B10", "C01", "C10", "C11", "C16", "T03"],
+    items: ["B01", "B05", "B10", "C01", "C10", "C11", "C16", "T03"],
   },
   {
     name: "Lexus",
-    models: ["ES", "GX", "IS", "LM", "LS", "LX", "NX", "RC", "RX", "UX"],
+    items: ["ES", "GX", "IS", "LM", "LS", "LX", "NX", "RC", "RX", "UX"],
   },
-  { name: "Li Auto", models: ["i6", "i8", "L6", "L7", "L8", "L9", "Mega"] },
+  { name: "Li Auto", items: ["i6", "i8", "L6", "L7", "L8", "L9", "Mega"] },
   {
     name: "Mazda",
-    models: [
+    items: [
       "CX-3",
       "CX-30",
       "CX-5",
@@ -361,7 +361,7 @@ export const vehicleBrands: VehicleBrand[] = [
   },
   {
     name: "Mercedes-Benz",
-    models: [
+    items: [
       "A-Class",
       "C-Class",
       "E-Class",
@@ -376,7 +376,7 @@ export const vehicleBrands: VehicleBrand[] = [
   },
   {
     name: "MG",
-    models: [
+    items: [
       "Cyberster",
       "GT",
       "HS",
@@ -391,7 +391,7 @@ export const vehicleBrands: VehicleBrand[] = [
   },
   {
     name: "MINI",
-    models: [
+    items: [
       "Aceman",
       "Clubman",
       "Convertible",
@@ -402,7 +402,7 @@ export const vehicleBrands: VehicleBrand[] = [
   },
   {
     name: "Mitsubishi",
-    models: [
+    items: [
       "ASX",
       "Eclipse Cross",
       "L200",
@@ -417,7 +417,7 @@ export const vehicleBrands: VehicleBrand[] = [
   },
   {
     name: "Nissan",
-    models: [
+    items: [
       "Altima",
       "Leaf",
       "Murano",
@@ -432,7 +432,7 @@ export const vehicleBrands: VehicleBrand[] = [
   },
   {
     name: "Opel",
-    models: [
+    items: [
       "Astra",
       "Combo",
       "Corsa",
@@ -447,7 +447,7 @@ export const vehicleBrands: VehicleBrand[] = [
   },
   {
     name: "Peugeot",
-    models: [
+    items: [
       "2008",
       "208",
       "3008",
@@ -462,11 +462,11 @@ export const vehicleBrands: VehicleBrand[] = [
   },
   {
     name: "Ram",
-    models: ["1500", "2500", "3500", "700", "ProMaster", "Rampage"],
+    items: ["1500", "2500", "3500", "700", "ProMaster", "Rampage"],
   },
   {
     name: "Renault",
-    models: [
+    items: [
       "Arkana",
       "Austral",
       "Captur",
@@ -481,7 +481,7 @@ export const vehicleBrands: VehicleBrand[] = [
   },
   {
     name: "Škoda",
-    models: [
+    items: [
       "Elroq",
       "Enyaq",
       "Fabia",
@@ -496,7 +496,7 @@ export const vehicleBrands: VehicleBrand[] = [
   },
   {
     name: "Subaru",
-    models: [
+    items: [
       "Ascent",
       "BRZ",
       "Crosstrek",
@@ -510,7 +510,7 @@ export const vehicleBrands: VehicleBrand[] = [
   },
   {
     name: "Suzuki",
-    models: [
+    items: [
       "Alto",
       "Baleno",
       "Dzire",
@@ -525,7 +525,7 @@ export const vehicleBrands: VehicleBrand[] = [
   },
   {
     name: "Tata",
-    models: [
+    items: [
       "Altroz",
       "Curvv",
       "Harrier",
@@ -539,11 +539,11 @@ export const vehicleBrands: VehicleBrand[] = [
   },
   {
     name: "Tesla",
-    models: ["Cybertruck", "Model 3", "Model S", "Model X", "Model Y"],
+    items: ["Cybertruck", "Model 3", "Model S", "Model X", "Model Y"],
   },
   {
     name: "Toyota",
-    models: [
+    items: [
       "Camry",
       "Corolla",
       "Hiace",
@@ -558,7 +558,7 @@ export const vehicleBrands: VehicleBrand[] = [
   },
   {
     name: "Volkswagen",
-    models: [
+    items: [
       "Amarok",
       "Golf",
       "ID.4",
@@ -573,11 +573,11 @@ export const vehicleBrands: VehicleBrand[] = [
   },
   {
     name: "Volvo",
-    models: ["EX30", "EX90", "S60", "S90", "V60", "XC40", "XC60", "XC90"],
+    items: ["EX30", "EX90", "S60", "S90", "V60", "XC40", "XC60", "XC90"],
   },
   {
     name: "Wuling",
-    models: [
+    items: [
       "Air EV",
       "Almaz",
       "Alvez",
@@ -589,7 +589,7 @@ export const vehicleBrands: VehicleBrand[] = [
   },
   {
     name: "XPeng",
-    models: ["G3", "G6", "G7", "G9", "Mona M03", "P5", "P7", "P7+", "X9"],
+    items: ["G3", "G6", "G7", "G9", "Mona M03", "P5", "P7", "P7+", "X9"],
   },
 ];
 
@@ -606,28 +606,3 @@ export const otherVehicleBrands = [
   "Range Rover",
   "Zeekr",
 ];
-
-/** Ignores case, accents, spaces and hyphens, so "crv" finds "CR-V". */
-const simplify = (text: string) =>
-  text
-    .normalize("NFD")
-    .toLowerCase()
-    .replace(/[^a-z0-9+]/g, "");
-
-/**
- * Matches brand, model, or both ("honda crv"). A brand match keeps all of its
- * models; a model match keeps only the models that match.
- */
-export function searchVehicles(search: string): VehicleBrand[] {
-  const query = simplify(search);
-  if (!query) return vehicleBrands;
-
-  return vehicleBrands.flatMap((brand) => {
-    const name = simplify(brand.name);
-    if (name.includes(query)) return [brand];
-    const models = brand.models.filter((model) =>
-      `${name}${simplify(model)}`.includes(query),
-    );
-    return models.length > 0 ? [{ ...brand, models }] : [];
-  });
-}

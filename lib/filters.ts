@@ -142,7 +142,9 @@ export function filterProducts(
 
 export type Sort = "default" | "name" | "price" | "year";
 
-export function getSorts(products: Product[]): { value: Sort; label: string }[] {
+export function getSorts(
+  products: Product[],
+): { value: Sort; label: string }[] {
   const several = (key: string) =>
     new Set(products.map(read(key)).filter((value) => value !== undefined))
       .size > 1;
