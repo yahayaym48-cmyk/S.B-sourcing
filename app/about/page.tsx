@@ -297,9 +297,9 @@ export default function AboutPage() {
           <div>
             <h2 className={sectionTitle}>Our experience and history</h2>
             <p className="mt-4 max-w-md leading-7 text-slate-700">
-              {siteConfig.name} was founded in 2023 and has served more than 100
-              clients across its industries. In September 2026 it was
-              incorporated in Nigeria as {siteConfig.legalName}.
+              {siteConfig.name} was founded in 2023. Since then we have served
+              more than 100 clients across our industries, with most products
+              sourced from China.
             </p>
           </div>
           <div>

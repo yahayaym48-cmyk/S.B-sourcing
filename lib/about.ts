@@ -134,7 +134,7 @@ export const industries: {
 
 /** Confirmed by management in December 2026. */
 export const figures = [
-  { value: "2023", label: "Company founded" },
+  { value: "2023", label: "Year we started" },
   { value: "100+", label: "Clients served since then" },
   { value: "50+", label: "Vehicles procured in 2026" },
   { value: "500+", label: "Carpets sourced for one company" },
