@@ -46,21 +46,26 @@ export const pageLinks = [
   { name: "Contact Us", href: "/contact" },
 ];
 
-export const processSteps = [
+/** What we do, on the home page. */
+export const services = [
   {
-    title: "Send your request",
-    description: "Share the product and any requirements you have.",
+    title: "Supplier identification and sourcing",
+    description:
+      "We turn your requirement into a clear specification, then identify and assess manufacturers who can supply it.",
   },
   {
-    title: "We source and compare options",
-    description: "We research suitable products and compare available options.",
+    title: "Negotiation and procurement",
+    description:
+      "We negotiate price and terms, then coordinate the purchase against the agreed specification.",
   },
   {
-    title: "You approve the quote",
-    description: "Review the quote and confirm how you would like to proceed.",
+    title: "Quality assurance and inspection",
+    description:
+      "We visit factories and coordinate inspection, so goods are checked against your order before shipment.",
   },
   {
-    title: "We procure and arrange delivery",
-    description: "We coordinate procurement and delivery arrangements.",
+    title: "Logistics and delivery",
+    description:
+      "We coordinate freight, shipping documents and delivery, and keep you informed until handover.",
   },
 ];

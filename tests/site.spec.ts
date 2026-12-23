@@ -249,7 +249,7 @@ test("cars can be browsed by brand and model", async ({ page }) => {
 
 test("China visit and product photos load", async ({ page }) => {
   for (const [path, folder, count] of [
-    ["/about", "china", 6],
+    ["/about", "china", 3],
     ["/products", "products", 9],
     ["/products/curved-sectional-sofa", "products", 2],
   ] as const) {
@@ -343,4 +343,19 @@ test("portfolio photos open in a viewer", async ({ page }) => {
   await page.keyboard.press("Escape");
   await expect(viewer).toBeHidden();
   await expect(first).toBeFocused();
+});
+
+test("About Us explains the process and links the portfolio", async ({
+  page,
+}) => {
+  await page.goto("/about");
+  const main = page.locator("main");
+  await expect(main.locator("ol > li")).toHaveCount(7);
+  await main.getByRole("link", { name: "Industrial machinery" }).click();
+  await expect(page).toHaveURL(/\/machinery$/);
+  await page.goto("/about");
+  // Gaps for management belong in previews, never on the live site.
+  await expect(main.getByText("needed from management")).toHaveCount(0);
+  await main.getByRole("link", { name: "Explore our portfolio" }).click();
+  await expect(page).toHaveURL(/\/portfolio$/);
 });

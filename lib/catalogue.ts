@@ -1,5 +1,5 @@
 import type { CatalogueGroup } from "./groups";
-import { type Photo, stockPhotos } from "./photos";
+import { constructionPhoto, type Photo, stockPhotos } from "./photos";
 
 export type CategorySlug =
   | "automotive"
@@ -69,7 +69,7 @@ export const productCategories: ProductCategory[] = [
   {
     name: "Building & Construction Materials",
     slug: "building-materials",
-    photo: stockPhotos.materialsWarehouse,
+    photo: constructionPhoto,
     description:
       "Bricks, doors, windows, roofing, plumbing, electrical, lighting, tiles and finishes.",
     introduction:

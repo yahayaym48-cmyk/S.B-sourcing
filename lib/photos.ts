@@ -15,6 +15,13 @@ export const photoLicence = {
   url: "https://creativecommons.org/licenses/by/2.0/",
 };
 
+/** Supplied by the company, so it is not in the list of credited photos. */
+export const constructionPhoto: Photo = {
+  src: "/photos/construction-site.webp",
+  alt: "Two people in safety vests looking at a building under construction",
+  position: "100% 50%",
+};
+
 /** Stock photos that illustrate a category. They do not show items for sale. */
 export const stockPhotos = {
   containerShip: {
@@ -33,16 +40,6 @@ export const stockPhotos = {
       title: "Repaint Forklift by RHL Blast & Paint",
       author: "blastpaintrestore",
       source: "https://www.flickr.com/photos/blastpaintrestore/14043251250",
-    },
-  },
-  materialsWarehouse: {
-    src: "/photos/materials-warehouse.webp",
-    alt: "Warehouse aisle with timber and boards stacked on racks",
-    position: "50% 30%",
-    credit: {
-      title: "Floor Swirlies",
-      author: "THX0477",
-      source: "https://www.flickr.com/photos/59195512@N00/4392938550",
     },
   },
   stackedBricks: {
