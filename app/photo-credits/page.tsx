@@ -15,7 +15,7 @@ export default function PhotoCreditsPage() {
     <>
       <PageHeader
         title="Photo credits"
-        description="The photos on this website illustrate each category. They do not show specific items for sale."
+        description="These stock photos illustrate our divisions and categories. They do not show our own work or items for sale. Our own photos are in the portfolio."
       />
       <section className="container-page py-10">
         <p className="max-w-2xl leading-7 text-slate-700">

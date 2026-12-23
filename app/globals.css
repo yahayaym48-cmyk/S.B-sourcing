@@ -11,10 +11,7 @@
   --color-brand: #187b45;
   --color-brand-dark: #125d35;
   --color-forest: #0f3f2b;
-  --color-gold: #f0b73f;
-  --color-gold-dark: #dca02a;
   --color-tint: #eaf3ec;
-  --color-sand: #fbf4e3;
 }
 
 /* Base styles stay in this layer so that utility classes can override them. */
@@ -33,7 +30,7 @@
     outline-offset: 2px;
   }
   [data-dark] :focus-visible {
-    outline-color: var(--color-gold);
+    outline-color: #ffffff;
   }
   ::selection {
     background: #cfe8d7;
@@ -55,7 +52,7 @@
 }
 
 @utility btn-primary {
-  @apply btn bg-brand text-white hover:bg-brand-dark on-dark:bg-gold on-dark:text-slate-950 on-dark:hover:bg-gold-dark;
+  @apply btn bg-brand text-white hover:bg-brand-dark on-dark:bg-white on-dark:text-forest on-dark:hover:bg-tint;
 }
 
 @utility btn-secondary {

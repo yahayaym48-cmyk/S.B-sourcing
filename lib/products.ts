@@ -118,9 +118,8 @@ export const products: Product[] = [
     powerSource: "Electric",
     photos: [
       {
-        src: "/products/electric-forklift.webp",
-        alt: "Yellow electric forklift with protective wrapping on the seat and frame",
-        position: "50% 60%",
+        src: "/products/forklift.webp",
+        alt: "Yellow and black forklift parked in a yard",
       },
     ],
   },
@@ -177,6 +176,12 @@ export const products: Product[] = [
     availability: "to-order",
     make: "Toyota",
     model: "Camry",
+    photos: [
+      {
+        src: "/products/toyota-camry.webp",
+        alt: "White Toyota Camry parked outdoors",
+      },
+    ],
   },
   {
     kind: "vehicle",
@@ -189,6 +194,12 @@ export const products: Product[] = [
       "SUV from Chinese manufacturer Changan. Tell us the model, year and specification you want.",
     availability: "to-order",
     make: "Changan",
+    photos: [
+      {
+        src: "/products/changan-suv.webp",
+        alt: "White Changan SUV in a car park",
+      },
+    ],
   },
   {
     kind: "vehicle",
@@ -201,6 +212,12 @@ export const products: Product[] = [
       "SUV from Chinese manufacturer Jetour. Tell us the model, year and specification you want.",
     availability: "to-order",
     make: "Jetour",
+    photos: [
+      {
+        src: "/products/jetour-suv.webp",
+        alt: "Black Jetour SUV seen from the front",
+      },
+    ],
   },
   {
     kind: "vehicle",
@@ -214,6 +231,12 @@ export const products: Product[] = [
     availability: "to-order",
     make: "Mercedes-Benz",
     model: "G-Class",
+    photos: [
+      {
+        src: "/products/mercedes-g-class.webp",
+        alt: "Black Mercedes-Benz G-Class outdoors",
+      },
+    ],
   },
   {
     kind: "material",
@@ -226,6 +249,12 @@ export const products: Product[] = [
       "Wall socket with a universal outlet and built-in USB charging. Tell us the quantity and finish you need.",
     availability: "to-order",
     features: "Universal outlet, USB-C port, USB-A port",
+    photos: [
+      {
+        src: "/products/wall-socket.webp",
+        alt: "White wall socket with a universal outlet and USB ports",
+      },
+    ],
   },
 ];
 

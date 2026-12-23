@@ -16,24 +16,25 @@ Open [http://localhost:3000](http://localhost:3000).
 ## Pages
 
 - Home
-- Vehicles (`/automotive`)
-- Building Materials
-- Furniture
-- Medical Equipment (`/healthcare`)
-- Industrial Machinery (`/machinery`)
+- Automobiles & Industrial Machinery: `/automotive` and `/machinery`
+- Building & Construction Materials: `/building-materials` and `/furniture`
+- Medical Equipment & Healthcare Technology: `/healthcare`
+- Portfolio
 - All Products, and one page per product
 - About Us
 - Contact Us
 
-Categories are defined in `lib/catalogue.ts` and products in
-`lib/products.ts`. Car brands and models are in `lib/vehicles.ts`; they are
+The three divisions are defined in `lib/divisions.ts`, their categories in
+`lib/catalogue.ts` and products in `lib/products.ts`. To add equipment, add an
+item to a group in `lib/catalogue.ts`; its WhatsApp link is created for it. Car brands and models are in `lib/vehicles.ts`; they are
 models the company can look for, not stock.
 
 The home and category pages use stock photos from `public/photos`. Their sources
 and licences are in `lib/photos.ts` and shown at `/photo-credits`; keep a
 photo's credit for as long as the photo is used. Photos from China
 visits are in `public/china` and `lib/china.ts`; product photos are in
-`public/products`. Hide number plates, and
+`public/products`. The portfolio is listed in `lib/portfolio.ts`: use only our own
+photos there, and keep stock photos in its separate, labelled list. Hide number plates, and
 show recognisable people only with their agreement.
 Supplied originals are kept in `photo-archive`, which is not served to visitors, and are listed in
 [`docs/photo-review.md`](./docs/photo-review.md).

@@ -6,6 +6,10 @@ import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { navigationLinks } from "@/lib/site";
 
+/** "page" for the open page, "true" for the division it belongs to. */
+const getCurrent = (pathname: string, href: string, related?: string[]) =>
+  pathname === href ? "page" : related?.includes(pathname) ? "true" : undefined;
+
 export default function Navbar() {
   const [mobile, setMobile] = useState(false);
   const [hidden, setHidden] = useState(false);
@@ -73,12 +77,12 @@ export default function Navbar() {
           className="hidden h-full items-stretch gap-5 xl:flex"
           aria-label="Main navigation"
         >
-          {navigationLinks.map(({ name, href }) => (
+          {navigationLinks.map(({ name, href, related }) => (
             <Link
               key={href}
               href={href}
-              className="flex items-center border-y-2 border-transparent text-[15px] font-medium text-slate-700 transition-colors hover:text-brand-dark aria-[current=page]:border-b-brand aria-[current=page]:text-slate-950"
-              aria-current={pathname === href ? "page" : undefined}
+              className="flex items-center border-y-2 border-transparent text-[15px] font-medium text-slate-700 transition-colors hover:text-brand-dark aria-[current]:border-b-brand aria-[current]:text-slate-950"
+              aria-current={getCurrent(pathname, href, related)}
             >
               {name}
             </Link>
@@ -104,13 +108,13 @@ export default function Navbar() {
           aria-label="Main navigation"
         >
           <div className="container-page flex flex-col">
-            {navigationLinks.map(({ name, href }) => (
+            {navigationLinks.map(({ name, href, related }) => (
               <Link
                 key={href}
                 href={href}
                 onClick={() => setMobile(false)}
-                aria-current={pathname === href ? "page" : undefined}
-                className="flex min-h-12 items-center border-b border-slate-200 font-medium text-slate-800 last:border-0 aria-[current=page]:text-brand"
+                aria-current={getCurrent(pathname, href, related)}
+                className="flex min-h-12 items-center border-b border-slate-200 font-medium text-slate-800 last:border-0 aria-[current]:text-brand"
               >
                 {name}
               </Link>
