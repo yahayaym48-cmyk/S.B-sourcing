@@ -10,7 +10,7 @@ import {
 import { productCategories } from "../lib/catalogue";
 import { divisions } from "../lib/divisions";
 import { getGroupId, searchGroups } from "../lib/groups";
-import { portfolioPhotos } from "../lib/portfolio";
+import { medicalPhotos, portfolioPhotos } from "../lib/portfolio";
 import { products, type Product } from "../lib/products";
 import { vehicleBrands } from "../lib/vehicles";
 import { getProductEnquiry, getQuoteEnquiry } from "../lib/whatsapp";
@@ -45,7 +45,7 @@ test("product photos exist", () => {
       expect(existsSync(join("public", src)), src).toBe(true);
     }
   }
-  for (const { src } of portfolioPhotos) {
+  for (const { src } of [...portfolioPhotos, ...medicalPhotos]) {
     expect(existsSync(join("public", src)), src).toBe(true);
   }
 });

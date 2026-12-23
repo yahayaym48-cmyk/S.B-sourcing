@@ -56,6 +56,7 @@ test("a visitor can go from the home page to a product enquiry", async ({
   page,
 }) => {
   await page.goto("/");
+  await page.getByRole("button", { name: "Overview of Automobiles" }).click();
   await page
     .locator("main")
     .getByRole("link", { name: "Browse automobiles" })
@@ -199,7 +200,7 @@ test("phone menu opens, closes with Escape and marks the page", async ({
 
 test("home and portfolio photos load", async ({ page }) => {
   for (const [path, count] of [
-    ["/", 10],
+    ["/", 5],
     ["/portfolio", 32],
   ] as const) {
     await page.goto(path);
@@ -217,7 +218,7 @@ test("home and portfolio photos load", async ({ page }) => {
 test("every stock photo is credited", async ({ page }) => {
   await page.goto("/");
   await page
-    .locator("main")
+    .getByRole("contentinfo")
     .getByRole("link", { name: "Photo credits" })
     .click();
   await expect(page.getByRole("heading", { level: 1 })).toHaveText(
@@ -279,13 +280,16 @@ test("medical equipment can be browsed like the cars", async ({ page }) => {
 });
 
 test("home page links open the chosen group", async ({ page }) => {
-  for (const [name, path] of [
-    ["Dental equipment", "/healthcare"],
-    ["Industrial pipes", "/machinery"],
-    ["Roofing materials", "/building-materials"],
+  for (const [division, name, path] of [
+    ["Medical", "Dental equipment", "/healthcare"],
+    ["Automobiles", "Industrial pipes", "/machinery"],
+    ["Building", "Roofing materials", "/building-materials"],
   ]) {
     await page.goto("/");
-    await page.locator("main").getByRole("link", { name }).click();
+    const link = page.locator("main").getByRole("link", { name });
+    await expect(link).toBeHidden();
+    await page.getByRole("button", { name: `Overview of ${division}` }).click();
+    await link.click();
     await expect(page).toHaveURL(new RegExp(`${path}#`));
     const group = page.locator("main details", { hasText: name });
     await expect(group).toHaveAttribute("open", "");
@@ -314,7 +318,7 @@ test("the portfolio filters by division and labels stock photos", async ({
     "Our sourcing portfolio",
   );
   const photos = page.locator("main li img:visible");
-  const label = page.getByText("These are stock photos");
+  const label = page.getByText("Stock photos of the types of equipment");
   const building = page.getByRole("button", { name: "Building" });
   await building.click();
   await expect(building).toHaveAttribute("aria-pressed", "true");
@@ -323,4 +327,20 @@ test("the portfolio filters by division and labels stock photos", async ({
   await page.getByRole("button", { name: "Medical" }).click();
   await expect(photos).toHaveCount(5);
   await expect(label).toBeVisible();
+});
+
+test("portfolio photos open in a viewer", async ({ page }) => {
+  await page.goto("/portfolio");
+  const first = page.getByRole("button", { name: /^Enlarge/ }).first();
+  await first.click();
+  const viewer = page.getByRole("dialog", { name: "Photo viewer" });
+  await expect(viewer.getByRole("status")).toHaveText("1 of 27");
+  await viewer.getByRole("button", { name: "Next photo" }).click();
+  await expect(viewer.getByRole("status")).toHaveText("2 of 27");
+  await page.keyboard.press("ArrowLeft");
+  await page.keyboard.press("ArrowLeft");
+  await expect(viewer.getByRole("status")).toHaveText("27 of 27");
+  await page.keyboard.press("Escape");
+  await expect(viewer).toBeHidden();
+  await expect(first).toBeFocused();
 });
