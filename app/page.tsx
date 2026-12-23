@@ -6,8 +6,8 @@ import { type CategorySlug, getProductCategory } from "@/lib/catalogue";
 import { divisions } from "@/lib/divisions";
 import { getGroupId } from "@/lib/groups";
 import { pageMetadata } from "@/lib/metadata";
-import { stockPhotos } from "@/lib/photos";
-import { processSteps, siteConfig } from "@/lib/site";
+import { constructionPhoto, stockPhotos } from "@/lib/photos";
+import { services, siteConfig } from "@/lib/site";
 import { getWhatsAppUrl } from "@/lib/whatsapp";
 
 const homeMetadata = pageMetadata({
@@ -68,7 +68,7 @@ const divisionPanels: DivisionPanel[] = [
   },
   {
     ...building,
-    photo: stockPhotos.materialsWarehouse,
+    photo: constructionPhoto,
     links: getGroupLinks("building-materials"),
     pages: [
       { name: "Browse construction materials", href: "/building-materials" },
@@ -138,17 +138,23 @@ export default function Home() {
 
       <section className="bg-tint">
         <div className="container-page py-12 sm:py-20">
-          <h2 className={sectionTitle}>What we do</h2>
+          <h2 className={sectionTitle}>
+            What we do: turnkey international procurement
+          </h2>
           <p className="mt-4 max-w-2xl text-lg leading-8 text-slate-700">
-            We handle the search, the comparison and the delivery, so you deal
-            with one team from request to arrival.
+            S.B Sourcing manages international procurement from the first
+            specification to final delivery, with one point of contact for
+            suppliers, inspection and freight.
           </p>
           <ol className="mt-10 grid gap-x-8 gap-y-8 sm:grid-cols-2 lg:grid-cols-4">
-            {processSteps.map((step, index) => (
+            {services.map((step, index) => (
               <li key={step.title} className="border-t-2 border-brand pt-5">
                 <h3 className="text-lg font-semibold text-slate-950">
                   {index + 1}. {step.title}
                 </h3>
+                <p className="mt-2 leading-7 text-slate-700">
+                  {step.description}
+                </p>
               </li>
             ))}
           </ol>
@@ -176,8 +182,7 @@ export default function Home() {
         <div>
           <h2 className={sectionTitle}>Our sourcing portfolio</h2>
           <p className="mt-4 text-lg leading-8 text-slate-700">
-            Photos from our own work: factory visits, vehicles, machinery and
-            goods being loaded.
+            See our factory visits, vehicles, machinery and goods being loaded.
           </p>
           <Link href="/portfolio" className="btn-primary mt-6">
             Explore Our Portfolio

@@ -5,7 +5,7 @@ import { pageMetadata } from "@/lib/metadata";
 export const metadata = pageMetadata({
   title: "Our Sourcing Portfolio: Vehicles, Machinery and Materials",
   description:
-    "Photos from our own sourcing work: factory visits in China, vehicles, forklifts, engines, furniture and container loading.",
+    "See factory visits in China, vehicles, forklifts, engines, furniture and container loading.",
   path: "/portfolio",
 });
 
@@ -14,7 +14,7 @@ export default function PortfolioPage() {
     <>
       <PageHeader
         title="Our sourcing portfolio"
-        description="Photos from our own work: visits to suppliers, vehicles, machinery and furniture, and goods being loaded."
+        description="Factory visits, vehicles, machinery, furniture and goods being loaded."
       />
       <section className="container-page py-12">
         <PortfolioGallery />

@@ -16,7 +16,7 @@ export type PortfolioPhoto = GalleryPhoto & {
 
 /**
  * Our own photos only. Visitors read these as evidence of our work, so stock
- * photos belong in medicalPhotos, which the page introduces as stock.
+ * photos belong in medicalPhotos, which has a section of its own.
  */
 export const portfolioPhotos: PortfolioPhoto[] = [
   {

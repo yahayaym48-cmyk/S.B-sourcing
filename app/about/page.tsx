@@ -1,94 +1,402 @@
 import Image from "next/image";
-import PageHeader from "@/components/PageHeader";
+import Link from "next/link";
+import MissingFacts from "@/components/MissingFacts";
 import QuoteButton from "@/components/QuoteButton";
-import { chinaPhotos } from "@/lib/china";
+import {
+  experience,
+  industries,
+  missingFacts,
+  processStages,
+  reasons,
+  servicePhases,
+} from "@/lib/about";
 import { pageMetadata } from "@/lib/metadata";
+import type { Photo } from "@/lib/photos";
+import { siteConfig } from "@/lib/site";
+import { getWhatsAppUrl } from "@/lib/whatsapp";
 
 export const metadata = pageMetadata({
-  title: "About Us: Sourcing and Procurement Company in Abuja",
+  title: "About Us: International Sourcing and Turnkey Procurement",
   description:
-    "Silicon Base Sourcing is a sourcing and procurement company in Abuja, Nigeria. See how we work, who leads the company and what we do in China.",
+    "Who S.B Sourcing is, what we source, and how we manage procurement from your first requirement through inspection and shipping to delivery.",
   path: "/about",
 });
 
-const capabilities = [
-  "Clarifying product and project requirements",
-  "Researching products and supplier options",
-  "Coordinating quotations and procurement details",
-  "Arranging procurement and delivery",
+const sectionTitle =
+  "text-balance text-3xl font-semibold tracking-tight sm:text-4xl";
+
+const leaders = [
+  { name: "Yasin Muhammad Yahaya", role: "Chief Executive Officer" },
+  { name: "Yahaya Muhammad", role: "Chief Operating Officer" },
 ];
+
+const portfolioPreview: Photo[] = [
+  {
+    src: "/portfolio/pipe-coiler.webp",
+    alt: "Blue plastic pipe being wound onto an orange reel in a factory",
+  },
+  {
+    src: "/products/changan-suv.webp",
+    alt: "White Changan SUV in a car park",
+  },
+  {
+    src: "/portfolio/forklift-loading.webp",
+    alt: "Forklift lifting a wrapped machine onto a truck",
+  },
+];
+
+function CoverPhoto({
+  photo,
+  className,
+  sizes,
+}: {
+  photo: Photo;
+  className: string;
+  sizes: string;
+}) {
+  return (
+    <div className={`relative overflow-hidden bg-tint ${className}`}>
+      <Image
+        src={photo.src}
+        alt={photo.alt}
+        fill
+        sizes={sizes}
+        className="object-cover"
+        style={{ objectPosition: photo.position }}
+      />
+    </div>
+  );
+}
 
 export default function AboutPage() {
   return (
     <>
-      <PageHeader
-        title="About us"
-        description="Silicon Base Sourcing helps businesses and individuals source products and coordinate procurement, from first request to delivery."
-      />
-
-      <section className="container-page grid gap-10 py-12 md:grid-cols-2">
-        <div>
-          <h2 className="text-2xl font-semibold tracking-tight text-slate-950">
-            How we support sourcing
-          </h2>
-          <ul className="mt-4 divide-y divide-slate-200 border-y border-slate-200">
-            {capabilities.map((capability) => (
-              <li key={capability} className="py-3 text-slate-800">
-                {capability}
-              </li>
-            ))}
-          </ul>
-        </div>
-        <div>
-          <h2 className="text-2xl font-semibold tracking-tight text-slate-950">
-            Leadership
-          </h2>
-          <div className="mt-4 divide-y divide-slate-200 border-y border-slate-200">
-            <div className="py-4">
-              <p className="text-[15px] text-slate-600">
-                Chief Executive Officer
-              </p>
-              <p className="mt-1 font-semibold text-slate-950">
-                Yasin Muhammad Yahaya
-              </p>
-            </div>
-            <div className="py-4">
-              <p className="text-[15px] text-slate-600">
-                Chief Operating Officer
-              </p>
-              <p className="mt-1 font-semibold text-slate-950">
-                Yahaya Muhammad
-              </p>
-            </div>
+      <section data-dark className="bg-forest text-white">
+        <div className="container-page grid items-center gap-x-14 gap-y-9 py-12 sm:py-16 lg:grid-cols-[1.1fr_1fr]">
+          <div>
+            <h1 className="text-balance text-4xl font-semibold tracking-tight sm:text-5xl">
+              We manage procurement from requirement to delivery.
+            </h1>
+            <p className="mt-5 max-w-xl text-lg leading-8 text-white/85">
+              {siteConfig.name} is an international sourcing and turnkey
+              procurement company based in Abuja, Nigeria.
+            </p>
+          </div>
+          <div className="relative aspect-[3/2] overflow-hidden bg-brand-dark">
+            <Image
+              src="/china/factory-walk.webp"
+              alt="Three people walking through a large factory hall"
+              fill
+              loading="eager"
+              fetchPriority="high"
+              sizes="(max-width: 1024px) 100vw, 540px"
+              className="object-cover"
+            />
           </div>
         </div>
       </section>
 
-      <section id="china" className="container-page scroll-mt-20 pb-14">
-        <h2 className="text-2xl font-semibold tracking-tight text-slate-950">
-          On the ground in China
-        </h2>
-        <p className="mt-4 max-w-2xl text-base leading-7 text-slate-700">
-          Our team visits factories and reviews products in person as part of
-          sourcing enquiries.
-        </p>
-        <div className="mt-6 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-          {chinaPhotos.map(({ src, alt }) => (
-            <div
-              key={src}
-              className="relative aspect-[3/2] overflow-hidden bg-tint"
-            >
-              <Image
-                src={src}
-                alt={alt}
-                fill
-                sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 380px"
-                className="object-cover"
-              />
-            </div>
-          ))}
+      <section className="container-page grid gap-x-16 gap-y-6 py-14 sm:py-20 lg:grid-cols-[1fr_1.6fr]">
+        <h2 className={sectionTitle}>Who we are</h2>
+        <div className="max-w-2xl">
+          <p className="text-xl leading-9 text-slate-950 sm:text-2xl sm:leading-10">
+            Finding a supplier is only the first part of buying abroad. Someone
+            still has to check the factory, agree the terms, inspect the goods
+            and get them to you. That is our job.
+          </p>
+          <p className="mt-6 leading-7 text-slate-700">
+            We work for individuals, businesses, organisations and institutions
+            that need products, equipment, machinery or materials from
+            international markets. We are not a shop selling its own stock. We
+            start from your requirement and take responsibility for coordinating
+            the procurement until the goods are delivered.
+          </p>
         </div>
-        <QuoteButton className="btn-primary mt-8" />
+      </section>
+
+      <section data-dark className="bg-forest text-white">
+        <div className="container-page py-14 sm:py-20">
+          <div className="grid gap-x-16 gap-y-4 lg:grid-cols-2">
+            <h2 className={sectionTitle}>Turnkey procurement</h2>
+            <p className="text-lg leading-8 text-white/85">
+              Buying abroad can mean managing suppliers, purchasing agents,
+              inspectors and freight companies separately. With us, you do not
+              have to. We bring their work into one coordinated process.
+            </p>
+          </div>
+          <div className="mt-12 grid gap-x-10 gap-y-10 md:grid-cols-3">
+            {servicePhases.map(({ title, description, services }) => (
+              <div key={title}>
+                <h3 className="text-xl font-semibold">{title}</h3>
+                <p className="mt-2 leading-7 text-white/85 lg:min-h-21">
+                  {description}
+                </p>
+                <ul className="mt-5 border-b border-white/25">
+                  {services.map((service) => (
+                    <li
+                      key={service}
+                      className="border-t border-white/25 py-3 leading-6"
+                    >
+                      {service}
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            ))}
+          </div>
+          <p className="mt-10 max-w-3xl leading-7 text-white/85">
+            Our own team handles your brief, the supplier search, negotiation
+            and coordination of the purchase. Specialist work, such as
+            laboratory testing, freight and customs clearance, is carried out by
+            third parties, and we coordinate it for you.
+          </p>
+        </div>
+      </section>
+
+      <section className="container-page grid gap-x-16 gap-y-10 py-14 sm:py-20 lg:grid-cols-[1fr_1.6fr]">
+        <div className="lg:sticky lg:top-28 lg:self-start">
+          <h2 className={sectionTitle}>How a procurement runs</h2>
+          <p className="mt-4 max-w-md leading-7 text-slate-700">
+            Seven stages, one team. You approve the specification and the price
+            before we buy, and at each stage we tell you what happens next.
+          </p>
+          <QuoteButton className="btn-primary mt-6">
+            Start with a consultation
+          </QuoteButton>
+        </div>
+        <ol>
+          {processStages.map(({ title, description }, index) => (
+            <li
+              key={title}
+              className="group relative grid grid-cols-[3.5rem_1fr] pb-9 last:pb-0"
+            >
+              <span
+                aria-hidden="true"
+                className="absolute top-10 bottom-0 left-5 w-px bg-brand group-last:hidden"
+              />
+              <span
+                aria-hidden="true"
+                className="flex size-10 items-center justify-center bg-brand text-[15px] font-semibold text-white"
+              >
+                {String(index + 1).padStart(2, "0")}
+              </span>
+              <div className="pt-1">
+                <h3 className="text-xl font-semibold text-slate-950">
+                  {title}
+                </h3>
+                <p className="mt-1.5 leading-7 text-slate-700">{description}</p>
+              </div>
+            </li>
+          ))}
+        </ol>
+      </section>
+
+      <section id="china" className="scroll-mt-20 bg-tint">
+        <div className="container-page py-14 sm:py-20">
+          <div className="grid items-center gap-x-14 gap-y-8 lg:grid-cols-[1.3fr_1fr]">
+            <CoverPhoto
+              photo={{
+                src: "/china/engine-viewing.webp",
+                alt: "Two people standing beside large red engines in a factory",
+              }}
+              className="aspect-[3/2]"
+              sizes="(max-width: 1024px) 100vw, 620px"
+            />
+            <div>
+              <h2 className={sectionTitle}>
+                We go to the factory, not only the website
+              </h2>
+              <p className="mt-4 leading-7 text-slate-700">
+                Our supplier network centres on China and extends to other
+                markets. We visit factories and showrooms, meet the people who
+                run them and look at the products in person, so our advice rests
+                on more than a catalogue.
+              </p>
+            </div>
+          </div>
+          <div className="mt-12 grid gap-x-14 gap-y-10 md:grid-cols-2">
+            <div>
+              <CoverPhoto
+                photo={{
+                  src: "/china/container-unit.webp",
+                  alt: "Two people looking inside a white container unit in a factory",
+                }}
+                className="aspect-[16/9]"
+                sizes="(max-width: 768px) 100vw, 550px"
+              />
+              <h3 className="mt-5 text-xl font-semibold text-slate-950">
+                Quality assurance and inspection
+              </h3>
+              <p className="mt-2 leading-7 text-slate-700">
+                Quality starts with a specification both sides understand. We
+                confirm it with the supplier, then coordinate the checks the
+                product needs, such as a factory visit, testing or a
+                pre-shipment inspection. Problems are cheaper to correct before
+                the goods leave.
+              </p>
+            </div>
+            <div>
+              <CoverPhoto
+                photo={{
+                  src: "/portfolio/loading-rolls.webp",
+                  alt: "Workers loading wrapped rolls into a red shipping container",
+                }}
+                className="aspect-[16/9]"
+                sizes="(max-width: 768px) 100vw, 550px"
+              />
+              <h3 className="mt-5 text-xl font-semibold text-slate-950">
+                Logistics and delivery
+              </h3>
+              <p className="mt-2 leading-7 text-slate-700">
+                We coordinate packing, container loading, freight and shipping
+                documents, support the importation process and arrange the final
+                delivery. You follow one shipment through one contact.
+              </p>
+            </div>
+          </div>
+          <MissingFacts items={missingFacts.network} />
+        </div>
+      </section>
+
+      <section className="container-page py-14 sm:py-20">
+        <h2 className={sectionTitle}>The industries we serve</h2>
+        <ul className="mt-10 grid gap-x-6 gap-y-10 sm:grid-cols-2 lg:grid-cols-6">
+          {industries.map(({ name, slug, description, photo }, index) => (
+            <li
+              key={slug}
+              className={index < 2 ? "lg:col-span-3" : "lg:col-span-2"}
+            >
+              <CoverPhoto
+                photo={photo}
+                className={index < 2 ? "aspect-[16/9]" : "aspect-[4/3]"}
+                sizes="(max-width: 640px) 100vw, 570px"
+              />
+              <h3 className="mt-4 text-xl font-semibold text-slate-950">
+                <Link
+                  href={`/${slug}`}
+                  className="hover:text-brand-dark hover:underline hover:underline-offset-4"
+                >
+                  {name}
+                </Link>
+              </h3>
+              <p className="mt-2 leading-7 text-slate-700">{description}</p>
+            </li>
+          ))}
+        </ul>
+      </section>
+
+      <section className="border-t border-slate-200">
+        <div className="container-page grid gap-x-16 gap-y-10 py-14 sm:py-20 lg:grid-cols-[1fr_1.6fr]">
+          <div>
+            <h2 className={sectionTitle}>Our experience and history</h2>
+            <p className="mt-4 max-w-md leading-7 text-slate-700">
+              Our record covers several product categories, from vehicles and
+              forklifts to furniture and factory equipment. Here is what that
+              work has involved.
+            </p>
+          </div>
+          <div>
+            <dl className="border-b border-slate-300">
+              {experience.map(({ title, description, photo }) => (
+                <div
+                  key={title}
+                  className="grid grid-cols-[7rem_1fr] items-center gap-x-5 border-t border-slate-300 py-4 sm:grid-cols-[11rem_1fr] sm:gap-x-8"
+                >
+                  <dt className="col-start-2 self-end text-lg font-semibold text-slate-950">
+                    {title}
+                  </dt>
+                  <dd className="col-start-2 self-start leading-7 text-slate-700">
+                    {description}
+                  </dd>
+                  <dd className="col-start-1 row-span-2 row-start-1">
+                    <CoverPhoto
+                      photo={photo}
+                      className="aspect-[4/3]"
+                      sizes="176px"
+                    />
+                  </dd>
+                </div>
+              ))}
+            </dl>
+            <MissingFacts
+              items={[...missingFacts.history, ...missingFacts.figures]}
+            />
+          </div>
+        </div>
+      </section>
+
+      <section data-dark className="bg-forest text-white">
+        <div className="container-page py-14 sm:py-20">
+          <div className="flex flex-wrap items-end justify-between gap-x-10 gap-y-6">
+            <div>
+              <h2 className={sectionTitle}>See our sourcing portfolio</h2>
+              <p className="mt-4 max-w-xl leading-7 text-white/85">
+                Vehicles, machinery, furniture, factory visits and container
+                loading, in photos.
+              </p>
+            </div>
+            <Link href="/portfolio" className="btn-primary">
+              Explore our portfolio
+            </Link>
+          </div>
+          <div className="mt-10 grid gap-3 sm:grid-cols-3">
+            {portfolioPreview.map((photo) => (
+              <CoverPhoto
+                key={photo.src}
+                photo={photo}
+                className="aspect-[4/3]"
+                sizes="(max-width: 640px) 100vw, 380px"
+              />
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section className="container-page py-14 sm:py-20">
+        <h2 className={sectionTitle}>Why S.B Sourcing?</h2>
+        <ul className="mt-10 grid gap-x-14 gap-y-9 md:grid-cols-2">
+          {reasons.map(({ title, description }) => (
+            <li key={title} className="border-l-2 border-brand pl-5">
+              <h3 className="text-xl font-semibold text-slate-950">{title}</h3>
+              <p className="mt-2 leading-7 text-slate-700">{description}</p>
+            </li>
+          ))}
+        </ul>
+      </section>
+
+      <section className="bg-tint">
+        <div className="container-page grid gap-x-16 gap-y-12 py-14 sm:py-20 lg:grid-cols-2">
+          <div>
+            <h2 className={sectionTitle}>Leadership</h2>
+            <dl className="mt-6 border-b border-slate-300">
+              {leaders.map(({ name, role }) => (
+                <div key={name} className="border-t border-slate-300 py-4">
+                  <dt className="font-semibold text-slate-950">{name}</dt>
+                  <dd className="mt-1 text-slate-700">{role}</dd>
+                </div>
+              ))}
+            </dl>
+            <MissingFacts items={missingFacts.credentials} />
+          </div>
+          <div>
+            <h2 className={sectionTitle}>Tell us what you need to procure</h2>
+            <p className="mt-4 max-w-md leading-7 text-slate-700">
+              A product name, a drawing or a rough idea is enough to begin. We
+              will come back with the questions that matter.
+            </p>
+            <div className="mt-6 flex flex-wrap gap-3">
+              <QuoteButton />
+              <a
+                href={getWhatsAppUrl()}
+                target="_blank"
+                rel="noreferrer"
+                className="btn-secondary"
+              >
+                Chat on WhatsApp
+              </a>
+            </div>
+          </div>
+        </div>
       </section>
     </>
   );

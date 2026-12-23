@@ -32,12 +32,17 @@ models the company can look for, not stock.
 The home and category pages use stock photos from `public/photos`. Their sources
 and licences are in `lib/photos.ts` and shown at `/photo-credits`; keep a
 photo's credit for as long as the photo is used. Photos from China
-visits are in `public/china` and `lib/china.ts`; product photos are in
+visits are in `public/china`; product photos are in
 `public/products`. The portfolio is listed in `lib/portfolio.ts`: use only our own
-photos there, and keep stock photos in its separate, labelled list. Hide number plates, and
+photos there, and keep stock photos in its separate list. Hide number plates, and
 show recognisable people only with their agreement.
 Supplied originals are kept in `photo-archive`, which is not served to visitors, and are listed in
 [`docs/photo-review.md`](./docs/photo-review.md).
+
+## About Us
+
+The text is in `lib/about.ts`. `missingFacts` lists what management still has to
+supply; previews show these as marked placeholders and the live site hides them.
 
 ## Adding a product
 
