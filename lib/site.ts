@@ -63,34 +63,3 @@ export const processSteps = [
     description: "We coordinate procurement and delivery arrangements.",
   },
 ];
-
-export const chinaVisitPhotos = [
-  {
-    src: "/images/web/china-factory-walk.webp",
-    alt: "Visitors walking through a factory",
-  },
-  {
-    src: "/images/web/china-generator-visit.webp",
-    alt: "Visitors beside red generators",
-  },
-  {
-    src: "/images/web/china-production-floor.webp",
-    alt: "Visitors among factory equipment",
-  },
-  {
-    src: "/images/web/china-equipment-inspection.webp",
-    alt: "Visitors viewing a factory machine",
-  },
-  {
-    src: "/images/web/china-container-unloading.webp",
-    alt: "Workers unloading wrapped goods",
-  },
-  {
-    src: "/images/web/china-office-meeting.webp",
-    alt: "People seated at an office table",
-  },
-  {
-    src: "/images/web/china-factory-visit.webp",
-    alt: "Visitors viewing machinery inside a factory",
-  },
-];

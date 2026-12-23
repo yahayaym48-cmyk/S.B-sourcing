@@ -1,4 +1,3 @@
-import Image from "next/image";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
@@ -99,24 +98,6 @@ async function CategoryContent({
           </details>
         )}
 
-        {category.photos.length > 0 && (
-          <div className="mt-7 grid grid-cols-2 gap-4 lg:grid-cols-3">
-            {category.photos.map((photo) => (
-              <div
-                key={photo.src}
-                className="relative aspect-[4/3] bg-[#f2f4f1]"
-              >
-                <Image
-                  src={photo.src}
-                  alt={photo.alt}
-                  fill
-                  sizes="(max-width: 1024px) 50vw, 33vw"
-                  className="object-contain"
-                />
-              </div>
-            ))}
-          </div>
-        )}
       </div>
     </>
   );

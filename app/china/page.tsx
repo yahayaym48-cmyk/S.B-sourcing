@@ -1,6 +1,4 @@
 import type { Metadata } from "next";
-import ChinaGallery from "@/components/ChinaGallery";
-import { chinaVisitPhotos } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "On the ground in China",
@@ -17,9 +15,6 @@ export default function ChinaPage() {
         Our team visits factories and reviews products in person as part of
         sourcing enquiries.
       </p>
-      <div className="mt-7">
-        <ChinaGallery photos={chinaVisitPhotos} />
-      </div>
     </section>
   );
 }

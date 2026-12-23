@@ -24,9 +24,9 @@ Open [http://localhost:3000](http://localhost:3000).
 - China Gallery
 - Contact
 
-Product categories are defined in `lib/catalogue.ts`. Optimized local website
-photography is in `public/images/web`; original supplied photos are retained in
-`public/images`. The photo review table is in
+Product categories are defined in `lib/catalogue.ts`. Product and China visit
+photos are not displayed. Supplied originals remain in `public/images`; the
+photo review table is in
 [`docs/photo-review.md`](./docs/photo-review.md).
 
 ## Checks
