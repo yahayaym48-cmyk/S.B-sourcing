@@ -1,5 +1,5 @@
 import type { CatalogueGroup } from "./groups";
-import { stockPhotos, type StockPhoto } from "./photos";
+import { type Photo, stockPhotos } from "./photos";
 
 export type CategorySlug =
   | "automotive"
@@ -22,8 +22,8 @@ export type ProductCategory = {
   introduction: string;
   metaTitle: string;
   metaDescription: string;
-  /** Illustrates the category, not a specific item for sale. */
-  photo: StockPhoto;
+  /** Illustrates the category. */
+  photo: Photo;
   /** What to include in a request, so the first quote is accurate. */
   requestChecklist: string;
   /** Edit these lists to add categories or items to the catalogue. */
@@ -34,7 +34,10 @@ export const productCategories: ProductCategory[] = [
   {
     name: "Automobiles",
     slug: "automotive",
-    photo: stockPhotos.vehicles,
+    photo: {
+      src: "/portfolio/mercedes-suv.webp",
+      alt: "Black Mercedes-Benz SUV seen from the front",
+    },
     description:
       "New and used cars, electric and hybrid models, pickups and commercial vehicles.",
     introduction:

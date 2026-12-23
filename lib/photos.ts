@@ -1,8 +1,11 @@
-export type StockPhoto = {
+export type Photo = {
   src: string;
   alt: string;
   /** Which part to keep when the photo is cropped, e.g. "50% 70%". */
   position?: string;
+};
+
+export type StockPhoto = Photo & {
   /** The licence requires this credit wherever the photo is used. */
   credit: { title: string; author: string; source: string };
 };
@@ -21,16 +24,6 @@ export const stockPhotos = {
       title: "Container Ship MSC Texas",
       author: "Daniel Ramirez",
       source: "https://www.flickr.com/photos/danramarch/4423023837",
-    },
-  },
-  vehicles: {
-    src: "/photos/vehicles.webp",
-    alt: "Red car on display at a motor show",
-    position: "50% 60%",
-    credit: {
-      title: "Mondial de l'Automobile 2012, Paris - France",
-      author: "Mic",
-      source: "https://www.flickr.com/photos/micsworld/8648880253",
     },
   },
   forklift: {

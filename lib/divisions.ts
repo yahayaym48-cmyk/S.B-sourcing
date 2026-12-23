@@ -7,6 +7,8 @@ export type Division = {
   name: string;
   /** For the menu. */
   shortName: string;
+  /** One short line, shown before the overview is opened. */
+  summary: string;
   overview: string;
   /** Pages in this division. The menu opens the first one. */
   categories: CategorySlug[];
@@ -17,6 +19,7 @@ export const divisions: Division[] = [
     id: "automobiles-machinery",
     name: "Automobiles & Industrial Machinery",
     shortName: "Automobiles & Machinery",
+    summary: "Cars, generators, forklifts and heavy equipment.",
     overview:
       "We source passenger and commercial vehicles, generators, forklifts and heavy-duty equipment. Tell us the job, the budget and the specification, and we compare what manufacturers and suppliers can offer.",
     categories: ["automotive", "machinery"],
@@ -25,6 +28,7 @@ export const divisions: Division[] = [
     id: "building",
     name: "Building & Construction Materials",
     shortName: "Building & Construction",
+    summary: "From structural materials to the final finishes.",
     overview:
       "From structural materials to the final finishes, we source for single rooms and whole buildings. You can put several product types in one request.",
     categories: ["building-materials", "furniture"],
@@ -33,6 +37,7 @@ export const divisions: Division[] = [
     id: "medical",
     name: "Medical Equipment & Healthcare Technology",
     shortName: "Medical Equipment",
+    summary: "For hospitals, clinics, laboratories and dentists.",
     overview:
       "We source equipment for hospitals, clinics, laboratories and dental practices. Tell us the certification and power supply you need, and we include them in the search.",
     categories: ["healthcare"],

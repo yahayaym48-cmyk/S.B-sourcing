@@ -176,11 +176,6 @@ export default async function CategoryPage({ params }: CategoryPageProps) {
             Also on request: {otherVehicleBrands.join(", ")}.
           </p>
         )}
-        {category.groups.some(({ photo }) => photo) && (
-          <p className="mt-6 text-sm text-slate-600">
-            Category photos are illustrative.
-          </p>
-        )}
       </section>
 
       {products.length > 0 && (

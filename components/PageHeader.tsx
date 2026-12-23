@@ -1,6 +1,5 @@
 import Image from "next/image";
-import Link from "next/link";
-import type { StockPhoto } from "@/lib/photos";
+import type { Photo } from "@/lib/photos";
 
 export default function PageHeader({
   title,
@@ -10,7 +9,7 @@ export default function PageHeader({
 }: {
   title: string;
   description: string;
-  photo?: StockPhoto;
+  photo?: Photo;
   children?: React.ReactNode;
 }) {
   return (
@@ -30,29 +29,18 @@ export default function PageHeader({
           {children && <div className="mt-6">{children}</div>}
         </div>
         {photo && (
-          <figure>
-            <div className="relative aspect-[3/2] overflow-hidden bg-brand-dark">
-              <Image
-                src={photo.src}
-                alt={photo.alt}
-                fill
-                loading="eager"
-                fetchPriority="high"
-                sizes="(max-width: 1024px) 100vw, 556px"
-                className="object-cover"
-                style={{ objectPosition: photo.position }}
-              />
-            </div>
-            <figcaption className="mt-2 text-sm text-white/80">
-              Illustrative photo.{" "}
-              <Link
-                href="/photo-credits"
-                className="underline underline-offset-4"
-              >
-                Photo credits
-              </Link>
-            </figcaption>
-          </figure>
+          <div className="relative aspect-[3/2] overflow-hidden bg-brand-dark">
+            <Image
+              src={photo.src}
+              alt={photo.alt}
+              fill
+              loading="eager"
+              fetchPriority="high"
+              sizes="(max-width: 1024px) 100vw, 556px"
+              className="object-cover"
+              style={{ objectPosition: photo.position }}
+            />
+          </div>
         )}
       </div>
     </section>

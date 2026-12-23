@@ -45,7 +45,9 @@ export default function AboutPage() {
           </h2>
           <div className="mt-4 divide-y divide-slate-200 border-y border-slate-200">
             <div className="py-4">
-              <p className="text-[15px] text-slate-600">Chief Executive Officer</p>
+              <p className="text-[15px] text-slate-600">
+                Chief Executive Officer
+              </p>
               <p className="mt-1 font-semibold text-slate-950">
                 Yasin Muhammad Yahaya
               </p>
@@ -62,10 +64,7 @@ export default function AboutPage() {
         </div>
       </section>
 
-      <section
-        id="china"
-        className="container-page scroll-mt-20 pb-14"
-      >
+      <section id="china" className="container-page scroll-mt-20 pb-14">
         <h2 className="text-2xl font-semibold tracking-tight text-slate-950">
           On the ground in China
         </h2>
@@ -74,21 +73,19 @@ export default function AboutPage() {
           sourcing enquiries.
         </p>
         <div className="mt-6 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-          {chinaPhotos.map(({ src, alt, caption }) => (
-            <figure key={src}>
-              <div className="relative aspect-[3/2] overflow-hidden bg-tint">
-                <Image
-                  src={src}
-                  alt={alt}
-                  fill
-                  sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 380px"
-                  className="object-cover"
-                />
-              </div>
-              <figcaption className="mt-2 text-[15px] text-slate-700">
-                {caption}
-              </figcaption>
-            </figure>
+          {chinaPhotos.map(({ src, alt }) => (
+            <div
+              key={src}
+              className="relative aspect-[3/2] overflow-hidden bg-tint"
+            >
+              <Image
+                src={src}
+                alt={alt}
+                fill
+                sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 380px"
+                className="object-cover"
+              />
+            </div>
           ))}
         </div>
         <QuoteButton className="btn-primary mt-8" />
