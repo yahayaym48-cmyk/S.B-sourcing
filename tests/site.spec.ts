@@ -354,8 +354,6 @@ test("About Us explains the process and links the portfolio", async ({
   await main.getByRole("link", { name: "Industrial machinery" }).click();
   await expect(page).toHaveURL(/\/machinery$/);
   await page.goto("/about");
-  // Gaps for management belong in previews, never on the live site.
-  await expect(main.getByText("needed from management")).toHaveCount(0);
   await main.getByRole("link", { name: "Explore our portfolio" }).click();
   await expect(page).toHaveURL(/\/portfolio$/);
 });

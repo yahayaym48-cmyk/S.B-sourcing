@@ -166,3 +166,9 @@ test("the portfolio only uses our own photos", () => {
     expect(src).not.toContain("/photos/");
   }
 });
+
+test("photo descriptions do not name suppliers", () => {
+  for (const { src, alt } of portfolioPhotos) {
+    expect(`${src} ${alt}`).not.toMatch(/gweike|goofoo|wings/i);
+  }
+});

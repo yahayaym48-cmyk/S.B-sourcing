@@ -172,8 +172,8 @@ export default function Home() {
       <section className="container-page grid items-center gap-x-14 gap-y-8 py-12 sm:py-20 lg:grid-cols-[1.4fr_1fr]">
         <div className="relative aspect-[4/3] overflow-hidden bg-tint">
           <Image
-            src="/portfolio/gweike-visit.webp"
-            alt="Two people in front of a screen that welcomes the Silicon Base Limited team to Gweike"
+            src="/portfolio/showroom-visit.webp"
+            alt="Two people in front of a screen that welcomes the Silicon Base Limited team"
             fill
             sizes="(max-width: 1024px) 100vw, 640px"
             className="object-cover"

@@ -20,8 +20,8 @@ export type PortfolioPhoto = GalleryPhoto & {
  */
 export const portfolioPhotos: PortfolioPhoto[] = [
   {
-    src: "/portfolio/gweike-visit.webp",
-    alt: "Two people in front of a screen that welcomes the Silicon Base Limited team to Gweike",
+    src: "/portfolio/showroom-visit.webp",
+    alt: "Two people in front of a screen that welcomes the Silicon Base Limited team",
     width: 960,
     height: 720,
     division: "automobiles-machinery",
@@ -152,8 +152,8 @@ export const portfolioPhotos: PortfolioPhoto[] = [
     division: "automobiles-machinery",
   },
   {
-    src: "/portfolio/goofoo-visit.webp",
-    alt: "Four people in front of the Goofoo company sign",
+    src: "/portfolio/supplier-team.webp",
+    alt: "Four people at a supplier's office",
     width: 880,
     height: 567,
   },

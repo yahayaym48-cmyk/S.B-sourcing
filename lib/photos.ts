@@ -17,9 +17,9 @@ export const photoLicence = {
 
 /** Supplied by the company, so it is not in the list of credited photos. */
 export const constructionPhoto: Photo = {
-  src: "/photos/construction-site.webp",
-  alt: "Two people in safety vests looking at a building under construction",
-  position: "100% 50%",
+  src: "/photos/housing-construction.webp",
+  alt: "Aerial view of houses and flats under construction",
+  position: "50% 70%",
 };
 
 /** Stock photos that illustrate a category. They do not show items for sale. */
