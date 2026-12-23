@@ -21,13 +21,23 @@ Open [http://localhost:3000](http://localhost:3000).
 - Machinery
 - Healthcare
 - Building Materials
-- China Gallery
 - Contact
 
-Product categories are defined in `lib/catalogue.ts`. Product and China visit
-photos are not displayed. Supplied originals remain in `public/images`; the
-photo review table is in
+Categories are defined in `lib/catalogue.ts` and products in
+`lib/products.ts`. The site does not display photos. Supplied photos are kept
+in `photo-archive`, which is not served to visitors, and are listed in
 [`docs/photo-review.md`](./docs/photo-review.md).
+
+## Adding a product
+
+1. Copy an existing entry in `lib/products.ts` that has the same `kind`.
+2. Give it a new `slug` and `reference`, and fill in only details you have
+   confirmed. Empty details are not shown.
+3. Photos are optional. To add one, save it in `public/products` and list it
+   under `photos`.
+
+The product page, category listing, WhatsApp message and sitemap entry are
+created from that entry. Leave out `price` to show "Price on request".
 
 ## Checks
 
@@ -36,5 +46,5 @@ npm run lint
 npm run build
 ```
 
-The default production site URL is `https://sbsourcing.com.ng`; set
+The default production site URL is `https://www.sbsourcing.com.ng`; set
 `NEXT_PUBLIC_SITE_URL` to override it for deployment.

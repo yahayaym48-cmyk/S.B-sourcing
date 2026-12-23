@@ -1,28 +1,27 @@
 import Link from "next/link";
 import QuoteButton from "@/components/QuoteButton";
+import { getProductCategory } from "@/lib/catalogue";
 import { categories, processSteps, siteConfig } from "@/lib/site";
 
 function CategoryLink({
   name,
   slug,
   description,
-  featured,
-}: (typeof categories)[number] & { featured: boolean }) {
+}: (typeof categories)[number]) {
   return (
     <Link
       href={`/${slug}`}
-      className="group block border-b border-slate-300 pb-5"
+      className="group block border border-slate-300 p-6 hover:border-[#187b45] sm:p-7"
     >
-      <h3
-        className={`font-semibold text-slate-950 ${
-          featured ? "text-xl sm:text-2xl" : "text-base"
-        }`}
-      >
+      <h3 className="text-xl font-semibold text-slate-950 group-hover:text-[#145d37] group-hover:underline group-hover:underline-offset-4 sm:text-2xl">
         {name}
       </h3>
-      <p className="mt-2 max-w-lg text-sm leading-6 text-slate-600">
-        {description}
-      </p>
+      <p className="mt-2 text-sm leading-6 text-slate-600">{description}</p>
+      <ul className="mt-5 grid gap-x-6 gap-y-2 border-t border-slate-200 pt-5 text-sm text-slate-800 sm:grid-cols-2">
+        {getProductCategory(slug)
+          ?.products.slice(0, 4)
+          .map((product) => <li key={product}>{product}</li>)}
+      </ul>
     </Link>
   );
 }
@@ -49,7 +48,7 @@ export default function Home() {
             </Link>
           </div>
           <Link
-            href="/china"
+            href="/about#china"
             className="mt-5 inline-block text-sm font-semibold text-[#145d37] underline decoration-[#187b45] underline-offset-4 hover:text-[#187b45]"
           >
             On the ground in China
@@ -64,13 +63,9 @@ export default function Home() {
         <h2 className="text-3xl font-semibold tracking-tight text-slate-950">
           Categories
         </h2>
-        <div className="mt-7 grid items-start gap-x-8 gap-y-6 md:grid-cols-2">
-          {categories.map((category, index) => (
-            <CategoryLink
-              key={category.slug}
-              {...category}
-              featured={index < 2}
-            />
+        <div className="mt-7 grid gap-5 md:grid-cols-2">
+          {categories.map((category) => (
+            <CategoryLink key={category.slug} {...category} />
           ))}
         </div>
       </section>

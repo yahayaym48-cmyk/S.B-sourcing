@@ -2,7 +2,9 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
 import QuoteButton from "@/components/QuoteButton";
+import ProductCard from "@/components/ProductCard";
 import { getProductCategory, productCategories } from "@/lib/catalogue";
+import { getProductsByCategory } from "@/lib/products";
 
 export function generateStaticParams() {
   return productCategories.map(({ slug }) => ({ category: slug }));
@@ -43,6 +45,7 @@ async function CategoryContent({
   const { category: slug } = await params;
   const category = getProductCategory(slug);
   if (!category) notFound();
+  const products = getProductsByCategory(category.slug);
 
   return (
     <>
@@ -67,7 +70,27 @@ async function CategoryContent({
       </section>
 
       <div className="mx-auto max-w-[1200px] px-5 py-9 sm:py-11">
-        <ul className="grid gap-x-8 sm:grid-cols-2 lg:grid-cols-3">
+        {products.length > 0 && (
+          <section className="mb-12">
+            <h2 className="text-2xl font-semibold tracking-tight text-slate-950">
+              Products
+            </h2>
+            <div className="mt-6 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+              {products.map((product) => (
+                <ProductCard key={product.slug} product={product} />
+              ))}
+            </div>
+          </section>
+        )}
+
+        <h2 className="text-2xl font-semibold tracking-tight text-slate-950">
+          What we can source
+        </h2>
+        <p className="mt-2 max-w-2xl text-sm leading-6 text-slate-600">
+          If you do not see the item you need, send us a request and we will
+          look for it.
+        </p>
+        <ul className="mt-4 grid gap-x-8 sm:grid-cols-2 lg:grid-cols-3">
           {category.products.map((product) => (
             <li
               key={product}
@@ -86,9 +109,9 @@ async function CategoryContent({
             <div className="mt-4 grid gap-4 sm:grid-cols-2">
               {category.brands.map((group) => (
                 <div key={group.region}>
-                  <h2 className="text-sm font-medium text-slate-800">
+                  <h3 className="text-sm font-medium text-slate-800">
                     {group.region}
-                  </h2>
+                  </h3>
                   <p className="mt-2 text-sm leading-6 text-slate-600">
                     {group.names.join(", ")}
                   </p>
@@ -97,7 +120,6 @@ async function CategoryContent({
             </div>
           </details>
         )}
-
       </div>
     </>
   );

@@ -6,7 +6,7 @@ export const siteConfig = {
   phoneDisplay: "+234 812 615 4899",
   email: "siliconbasesourcing@gmail.com",
   address: "Sambrerio Close, Maitama, Abuja",
-  siteUrl: process.env.NEXT_PUBLIC_SITE_URL || "https://sbsourcing.com.ng",
+  siteUrl: process.env.NEXT_PUBLIC_SITE_URL || "https://www.sbsourcing.com.ng",
 };
 
 export const navigationLinks = [
@@ -16,7 +16,6 @@ export const navigationLinks = [
   { name: "Machinery", href: "/machinery" },
   { name: "Healthcare", href: "/healthcare" },
   { name: "Building Materials", href: "/building-materials" },
-  { name: "China Gallery", href: "/china" },
   { name: "Contact", href: "/contact" },
 ] as const;
 

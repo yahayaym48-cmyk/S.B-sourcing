@@ -1,7 +1,7 @@
 # Photo review
 
 All 31 original JPEGs were visually reviewed. Original files in
-`public/images` remain unchanged. No product or China visit photos are currently
+`photo-archive` remain unchanged. No product or China visit photos are currently
 displayed on the site. The table lists each photo's subject and its former
 placement before the photos were removed from the pages.
 
@@ -21,7 +21,7 @@ placement before the photos were removed from the pages.
 | `WhatsApp Image 2026-12-23 at 8.47.15 AM.jpeg` | White SUV viewed from the front | Automotive, Cars & SUVs |
 | `WhatsApp Image 2026-12-23 at 8.47.16 AM (1).jpeg` | Pair of upholstered lounge chairs | Building Materials, Interiors |
 | `WhatsApp Image 2026-12-23 at 8.47.16 AM (2).jpeg` | Visitors on a factory production floor | China Gallery |
-| `WhatsApp Image 2026-12-23 at 8.47.16 AM (3).jpeg` | Black pickup truck outdoors | Automotive, Pickup Trucks |
+| `WhatsApp Image 2026-12-23 at 8.47.16 AM (3).jpeg` | Black Jetour SUV outdoors | Automotive, Pickup Trucks |
 | `WhatsApp Image 2026-12-23 at 8.47.16 AM (4).jpeg` | White SUV outdoors | Home Automotive category; Automotive, Cars & SUVs |
 | `WhatsApp Image 2026-12-23 at 8.47.16 AM (5).jpeg` | White Mercedes-Benz SUV | Automotive, Cars & SUVs |
 | `WhatsApp Image 2026-12-23 at 8.47.16 AM.jpeg` | Two visitors looking at equipment inside a factory | China Gallery |
