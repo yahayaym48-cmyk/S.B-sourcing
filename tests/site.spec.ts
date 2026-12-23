@@ -230,3 +230,21 @@ test("cars can be browsed by brand and model", async ({ page }) => {
   await search.fill("zzz");
   await expect(page.getByText("Not in this list")).toBeVisible();
 });
+
+test("China visit and product photos load", async ({ page }) => {
+  for (const [path, folder, count] of [
+    ["/about", "china", 6],
+    ["/products", "products", 4],
+    ["/products/curved-sectional-sofa", "products", 2],
+  ] as const) {
+    await page.goto(path);
+    const photos = page.locator(`main img[src*="%2F${folder}%2F"]:visible`);
+    await expect(photos).toHaveCount(count);
+    for (const photo of await photos.all()) {
+      await photo.scrollIntoViewIfNeeded();
+      await expect
+        .poll(() => photo.evaluate((img: HTMLImageElement) => img.naturalWidth))
+        .toBeGreaterThan(0);
+    }
+  }
+});

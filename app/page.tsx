@@ -3,6 +3,7 @@ import Link from "next/link";
 import PageHeader from "@/components/PageHeader";
 import QuoteButton from "@/components/QuoteButton";
 import { productCategories, type ProductCategory } from "@/lib/catalogue";
+import { chinaPhotos } from "@/lib/china";
 import { pageMetadata } from "@/lib/metadata";
 import { stockPhotos } from "@/lib/photos";
 import { processSteps, siteConfig } from "@/lib/site";
@@ -136,15 +137,28 @@ export default function Home() {
               </li>
             ))}
           </ol>
-          <p className="mt-10 text-slate-700">
-            Our team visits factories in China in person.{" "}
-            <Link
-              href="/about#china"
-              className="font-semibold text-brand-dark underline underline-offset-4"
-            >
-              Read about our work in China
-            </Link>
+        </div>
+      </section>
+
+      <section className="container-page grid items-center gap-8 py-14 lg:grid-cols-2 lg:gap-12">
+        <div className="relative aspect-[3/2] overflow-hidden bg-tint">
+          <Image
+            src={chinaPhotos[0].src}
+            alt={chinaPhotos[0].alt}
+            fill
+            sizes="(max-width: 1024px) 100vw, 556px"
+            className="object-cover"
+          />
+        </div>
+        <div>
+          <h2 className={sectionTitle}>On the ground in China</h2>
+          <p className="mt-4 max-w-xl text-lg leading-8 text-slate-700">
+            Our team visits factories and reviews products in person as part of
+            sourcing enquiries.
           </p>
+          <Link href="/about#china" className="btn-secondary mt-6">
+            See our work in China
+          </Link>
         </div>
       </section>
     </>

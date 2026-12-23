@@ -14,8 +14,8 @@ export default function ProductCard({ product }: { product: Product }) {
       href={`/products/${product.slug}`}
       className="group flex flex-col border border-slate-300 bg-white hover:border-brand transition-colors"
     >
-      {photo && (
-        <div className="relative aspect-[4/3] overflow-hidden bg-[#f2f4f1]">
+      <div className="relative aspect-[4/3] overflow-hidden bg-tint">
+        {photo ? (
           <Image
             src={photo.src}
             alt={photo.alt}
@@ -24,8 +24,12 @@ export default function ProductCard({ product }: { product: Product }) {
             className="object-cover"
             style={{ objectPosition: photo.position }}
           />
-        </div>
-      )}
+        ) : (
+          <p className="flex h-full items-center justify-center text-sm text-slate-600">
+            Photos on request
+          </p>
+        )}
+      </div>
       <div className="flex flex-1 flex-col p-5">
         <p className="text-sm text-brand">{product.type}</p>
         <h3 className="mt-1 text-xl font-semibold text-slate-950 group-hover:text-brand-dark group-hover:underline group-hover:underline-offset-4">
