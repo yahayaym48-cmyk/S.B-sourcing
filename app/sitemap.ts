@@ -1,15 +1,11 @@
 import type { MetadataRoute } from "next";
-import { siteConfig } from "@/lib/site";
+import { navigationLinks, siteConfig } from "@/lib/site";
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  if (!siteConfig.siteUrl) return [];
-
   const baseUrl = siteConfig.siteUrl.replace(/\/$/, "");
-  const routes = ["", "about", "services", "industries", "catalogue", "contact"];
-  return routes.map((route) => ({
-    url: route ? `${baseUrl}/${route}` : baseUrl,
-    lastModified: new Date(),
+  return navigationLinks.map(({ href }) => ({
+    url: href === "/" ? baseUrl : `${baseUrl}${href}`,
     changeFrequency: "monthly",
-    priority: route ? 0.8 : 1,
+    priority: href === "/" ? 1 : 0.8,
   }));
 }

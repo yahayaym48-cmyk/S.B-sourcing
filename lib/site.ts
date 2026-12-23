@@ -1,77 +1,96 @@
 export const siteConfig = {
   name: "Silicon Base Sourcing",
   shortName: "S.B Sourcing",
-  slogan: "SOURCE. SECURE. DELIVER. GROW.",
+  slogan: "Source. Secure. Deliver. Grow.",
   whatsappNumber: "2348126154899",
   phoneDisplay: "+234 812 615 4899",
-  email: "S.BSourcing@gmail.com",
+  email: "siliconbasesourcing@gmail.com",
   address: "Sambrerio Close, Maitama, Abuja",
-  siteUrl: process.env.NEXT_PUBLIC_SITE_URL || "",
+  siteUrl: process.env.NEXT_PUBLIC_SITE_URL || "https://sbsourcing.com.ng",
 };
 
-export const services = [
-  {
-    title: "Global Product Sourcing",
-    description: "Identify products and suitable supplier options across international markets.",
-    icon: "Globe2",
-  },
-  {
-    title: "Procurement Coordination",
-    description: "Support the procurement process according to agreed client requirements.",
-    icon: "Handshake",
-  },
-  {
-    title: "Supplier Identification",
-    description: "Research potential suppliers based on product and sourcing requirements.",
-    icon: "SearchCheck",
-  },
-  {
-    title: "Product Research",
-    description: "Explore available products, specifications, alternatives and relevant quotations.",
-    icon: "Boxes",
-  },
-  {
-    title: "Logistics Coordination",
-    description: "Assist with coordination of transportation and delivery arrangements.",
-    icon: "Truck",
-  },
-  {
-    title: "Specialised Procurement",
-    description: "Support sourcing requirements involving specialised equipment and supplies.",
-    icon: "BadgeCheck",
-  },
-];
+export const navigationLinks = [
+  { name: "Home", href: "/" },
+  { name: "About", href: "/about" },
+  { name: "Automotive", href: "/automotive" },
+  { name: "Machinery", href: "/machinery" },
+  { name: "Healthcare", href: "/healthcare" },
+  { name: "Building Materials", href: "/building-materials" },
+  { name: "China Gallery", href: "/china" },
+  { name: "Contact", href: "/contact" },
+] as const;
 
-export const industries = [
+export const categories = [
   {
     name: "Automotive",
     slug: "automotive",
-    description: "Passenger, commercial and electric vehicles, parts and accessories.",
-    image: "https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?auto=format&fit=crop&w=1200&q=85",
+    description: "Cars and commercial vehicles sourced to your requirements.",
   },
   {
-    name: "Building & Construction",
-    slug: "building-construction",
-    description: "Materials and fittings for residential and commercial projects.",
-    image: "https://images.unsplash.com/photo-1503387762-592deb58ef4e?auto=format&fit=crop&w=1200&q=85",
+    name: "Machinery",
+    slug: "machinery",
+    description: "Forklifts and machinery for your project requirements.",
   },
   {
-    name: "Industrial & Engineering",
-    slug: "industrial-engineering",
-    description: "Machinery, components, tools and engineering-related equipment.",
-    image: "https://images.unsplash.com/photo-1565793298595-6a879b1d9492?auto=format&fit=crop&w=1200&q=85",
+    name: "Healthcare",
+    slug: "healthcare",
+    description: "Healthcare equipment and supplies sourced to specification.",
   },
   {
-    name: "Medical & Healthcare",
-    slug: "medical-healthcare",
-    description: "Medical equipment, laboratory supplies and healthcare products.",
-    image: "https://images.unsplash.com/photo-1584982751601-97dcc096659c?auto=format&fit=crop&w=1200&q=85",
+    name: "Building Materials",
+    slug: "building-materials",
+    description: "Construction materials, finishes and interiors.",
+  },
+] as const;
+
+export type CategorySlug = (typeof categories)[number]["slug"];
+
+export const processSteps = [
+  {
+    title: "Send your request",
+    description: "Share the product and any requirements you have.",
   },
   {
-    name: "General Procurement",
-    slug: "general-procurement",
-    description: "Electronics, commercial equipment and specialised business supplies.",
-    image: "https://images.unsplash.com/photo-1497366811353-6870744d04b2?auto=format&fit=crop&w=1200&q=85",
+    title: "We source and compare options",
+    description: "We research suitable products and compare available options.",
+  },
+  {
+    title: "You approve the quote",
+    description: "Review the quote and confirm how you would like to proceed.",
+  },
+  {
+    title: "We procure and arrange delivery",
+    description: "We coordinate procurement and delivery arrangements.",
   },
 ];
 
+export const chinaVisitPhotos = [
+  {
+    src: "/images/web/china-factory-walk.webp",
+    alt: "Visitors walking through a factory",
+  },
+  {
+    src: "/images/web/china-generator-visit.webp",
+    alt: "Visitors beside red generators",
+  },
+  {
+    src: "/images/web/china-production-floor.webp",
+    alt: "Visitors among factory equipment",
+  },
+  {
+    src: "/images/web/china-equipment-inspection.webp",
+    alt: "Visitors viewing a factory machine",
+  },
+  {
+    src: "/images/web/china-container-unloading.webp",
+    alt: "Workers unloading wrapped goods",
+  },
+  {
+    src: "/images/web/china-office-meeting.webp",
+    alt: "People seated at an office table",
+  },
+  {
+    src: "/images/web/china-factory-visit.webp",
+    alt: "Visitors viewing machinery inside a factory",
+  },
+];
