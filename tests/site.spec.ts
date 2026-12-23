@@ -192,3 +192,41 @@ test("phone menu opens, closes with Escape and marks the page", async ({
   await expect(menu).toBeHidden();
   await expect(button).toBeFocused();
 });
+
+test("category photos load and are credited", async ({ page }) => {
+  await page.goto("/");
+  const photos = page.locator('main img[src*="photos"]');
+  await expect(photos).toHaveCount(6);
+  for (const photo of await photos.all()) {
+    await photo.scrollIntoViewIfNeeded();
+    await expect
+      .poll(() => photo.evaluate((img: HTMLImageElement) => img.naturalWidth))
+      .toBeGreaterThan(0);
+  }
+  await page
+    .locator("main")
+    .getByRole("link", { name: "Photo credits" })
+    .click();
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText(
+    "Photo credits",
+  );
+  await expect(page.locator('main a[href*="flickr.com"]')).toHaveCount(6);
+});
+
+test("cars can be browsed by brand and model", async ({ page }) => {
+  await page.goto("/automotive");
+  const crv = page.getByRole("link", { name: "about Honda CR-V" });
+  await expect(crv).toBeHidden();
+  await page.locator("summary", { hasText: /^Honda/ }).click();
+  await expect(crv).toBeVisible();
+  expect(decodeURIComponent((await crv.getAttribute("href"))!)).toContain(
+    "Vehicle: Honda CR-V",
+  );
+
+  const search = page.getByLabel("Search brand or model");
+  await search.fill("crv");
+  await expect(page.locator("main details")).toHaveCount(1);
+  await expect(crv).toBeVisible();
+  await search.fill("zzz");
+  await expect(page.getByText("Not in this list")).toBeVisible();
+});

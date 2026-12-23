@@ -1,3 +1,4 @@
+import { searchVehicles, vehicleBrands } from "../lib/vehicles";
 import { existsSync, readdirSync, statSync } from "node:fs";
 import { join } from "node:path";
 import { expect, test } from "@playwright/test";
@@ -116,4 +117,22 @@ test("vehicle filters use year, mileage and price as limits", () => {
     "b",
     "c",
   ]);
+});
+
+test("vehicle list has 50 brands with 1 to 10 models and no repeats", () => {
+  expect(vehicleBrands).toHaveLength(50);
+  expect(new Set(vehicleBrands.map(({ name }) => name)).size).toBe(50);
+  for (const { name, models } of vehicleBrands) {
+    expect(models.length, name).toBeGreaterThan(0);
+    expect(models.length, name).toBeLessThanOrEqual(10);
+    expect(new Set(models).size, name).toBe(models.length);
+  }
+});
+
+test("vehicle search ignores spaces, hyphens and accents", () => {
+  expect(searchVehicles("honda crv")).toEqual([
+    { name: "Honda", models: ["CR-V"] },
+  ]);
+  expect(searchVehicles("skoda")[0].models).toHaveLength(10);
+  expect(searchVehicles("zzz")).toEqual([]);
 });

@@ -5,6 +5,7 @@ import JsonLd from "@/components/JsonLd";
 import PageHeader from "@/components/PageHeader";
 import ProductBrowser from "@/components/ProductBrowser";
 import QuoteButton from "@/components/QuoteButton";
+import VehicleCatalogue from "@/components/VehicleCatalogue";
 import { getProductCategory, productCategories } from "@/lib/catalogue";
 import { pageMetadata } from "@/lib/metadata";
 import { getProductsByCategory } from "@/lib/products";
@@ -59,9 +60,25 @@ export default async function CategoryPage({ params }: CategoryPageProps) {
           ],
         }}
       />
-      <PageHeader title={category.name} description={category.introduction}>
+      <PageHeader
+        title={category.name}
+        description={category.introduction}
+        photo={category.photo}
+      >
         <QuoteButton category={category.name} />
       </PageHeader>
+
+      {category.slug === "automotive" && (
+        <section className="container-page pt-12">
+          <h2 className={sectionTitle}>Browse by brand and model</h2>
+          <p className="mt-3 max-w-2xl leading-7 text-slate-700">
+            Open a brand, then choose a model to ask about it on WhatsApp. These
+            are cars we can look for, not cars in stock. Years and versions
+            depend on what suppliers have.
+          </p>
+          <VehicleCatalogue />
+        </section>
+      )}
 
       {products.length > 0 && (
         <section className="container-page pt-12">
@@ -70,69 +87,53 @@ export default async function CategoryPage({ params }: CategoryPageProps) {
         </section>
       )}
 
-      <section className="container-page py-12">
-        <h2 className={sectionTitle}>What we can source</h2>
-        <p className="mt-3 max-w-2xl leading-7 text-slate-700">
-          Choose a group to ask about it on WhatsApp.{" "}
-          <strong className="font-semibold text-slate-900">
-            Helpful to include:
-          </strong>{" "}
-          {category.requestChecklist}
-        </p>
-        <div className="mt-7 grid gap-x-8 gap-y-8 sm:grid-cols-2 lg:grid-cols-3">
-          {category.groups.map((group) => (
-            <div
-              key={group.name}
-              className="flex flex-col items-start border-t border-slate-300 pt-5"
-            >
-              <h3 className="text-lg font-semibold text-slate-950">
-                {group.name}
-              </h3>
-              <p className="mt-1 leading-7 text-slate-700">
-                {group.items.join(", ")}
-              </p>
-              <a
-                href={getWhatsAppUrl(getGroupEnquiry(category, group.name))}
-                target="_blank"
-                rel="noreferrer"
-                className="mt-auto inline-flex min-h-11 items-center font-semibold text-brand-dark underline underline-offset-4"
-              >
-                Ask on WhatsApp
-                <span className="sr-only"> about {group.name}</span>
-              </a>
-            </div>
-          ))}
-        </div>
-
-        {category.brands && (
-          <div className="mt-12">
-            <h2 className={sectionTitle}>Vehicle brands</h2>
-            <div className="mt-6 grid gap-8 sm:grid-cols-2">
-              {category.brands.map((group) => (
-                <div key={group.region}>
-                  <h3 className="text-lg font-semibold text-slate-950">
-                    {group.region}
-                  </h3>
-                  <p className="mt-2 leading-7 text-slate-700">
-                    {group.names.join(", ")}
-                  </p>
-                </div>
-              ))}
-            </div>
-          </div>
-        )}
-
-        {category.slug === "building-materials" && (
-          <p className="mt-12 text-slate-700">
-            Furnishing the space too?{" "}
-            <Link
-              href="/furniture"
-              className="font-semibold text-brand-dark underline underline-offset-4"
-            >
-              See furniture
-            </Link>
+      <section className="mt-12 bg-tint">
+        <div className="container-page py-12">
+          <h2 className={sectionTitle}>What we can source</h2>
+          <p className="mt-3 max-w-2xl leading-7 text-slate-700">
+            Choose a group to ask about it on WhatsApp.{" "}
+            <strong className="font-semibold text-slate-900">
+              Helpful to include:
+            </strong>{" "}
+            {category.requestChecklist}
           </p>
-        )}
+          <div className="mt-7 grid gap-x-8 gap-y-8 sm:grid-cols-2 lg:grid-cols-3">
+            {category.groups.map((group) => (
+              <div
+                key={group.name}
+                className="flex flex-col items-start border-t-2 border-brand pt-5"
+              >
+                <h3 className="text-lg font-semibold text-slate-950">
+                  {group.name}
+                </h3>
+                <p className="mt-1 leading-7 text-slate-700">
+                  {group.items.join(", ")}
+                </p>
+                <a
+                  href={getWhatsAppUrl(getGroupEnquiry(category, group.name))}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="mt-auto inline-flex min-h-11 items-center font-semibold text-brand-dark underline underline-offset-4"
+                >
+                  Ask on WhatsApp
+                  <span className="sr-only"> about {group.name}</span>
+                </a>
+              </div>
+            ))}
+          </div>
+
+          {category.slug === "building-materials" && (
+            <p className="mt-12 text-slate-700">
+              Furnishing the space too?{" "}
+              <Link
+                href="/furniture"
+                className="font-semibold text-brand-dark underline underline-offset-4"
+              >
+                See furniture
+              </Link>
+            </p>
+          )}
+        </div>
       </section>
     </>
   );

@@ -1,3 +1,5 @@
+import { stockPhotos, type StockPhoto } from "./photos";
+
 export type CategorySlug =
   | "automotive"
   | "building-materials"
@@ -19,70 +21,18 @@ export type ProductCategory = {
   introduction: string;
   metaTitle: string;
   metaDescription: string;
+  /** Illustrates the category, not a specific item for sale. */
+  photo: StockPhoto;
   /** What to include in a request, so the first quote is accurate. */
   requestChecklist: string;
   groups: { name: string; items: string[] }[];
-  brands?: {
-    region: string;
-    names: string[];
-  }[];
 };
-
-const vehicleBrands = [
-  {
-    region: "Chinese manufacturers",
-    names: [
-      "Avatr",
-      "BAIC",
-      "BYD",
-      "Changan",
-      "Chery",
-      "Deepal",
-      "Dongfeng",
-      "GAC",
-      "Geely",
-      "Great Wall Motor (GWM)",
-      "Haval",
-      "Hongqi",
-      "JAC",
-      "Jetour",
-      "Leapmotor",
-      "Li Auto",
-      "Lynk & Co",
-      "MG",
-      "NIO",
-      "XPeng",
-      "Zeekr",
-    ],
-  },
-  {
-    region: "International manufacturers",
-    names: [
-      "Audi",
-      "BMW",
-      "Chevrolet",
-      "Ford",
-      "Honda",
-      "Hyundai",
-      "Kia",
-      "Land Rover",
-      "Lexus",
-      "Mercedes-Benz",
-      "Nissan",
-      "Porsche",
-      "Range Rover",
-      "Tesla",
-      "Toyota",
-      "Volkswagen",
-      "Volvo",
-    ],
-  },
-];
 
 export const productCategories: ProductCategory[] = [
   {
     name: "Vehicles",
     slug: "automotive",
+    photo: stockPhotos.vehicles,
     description:
       "New and used cars, electric and hybrid models, pickups and commercial vehicles.",
     introduction:
@@ -110,11 +60,11 @@ export const productCategories: ProductCategory[] = [
         items: ["Vehicle parts", "Accessories"],
       },
     ],
-    brands: vehicleBrands,
   },
   {
     name: "Building Materials",
     slug: "building-materials",
+    photo: stockPhotos.buildingMaterials,
     description:
       "Doors, windows, lighting, electrical, plumbing, tiles and interior finishes.",
     introduction:
@@ -158,6 +108,7 @@ export const productCategories: ProductCategory[] = [
   {
     name: "Furniture",
     slug: "furniture",
+    photo: stockPhotos.furniture,
     description: "Furniture for homes, offices and hospitality projects.",
     introduction:
       "We source furniture for homes, offices, hotels and restaurants, from a single piece to a full project.",
@@ -167,8 +118,14 @@ export const productCategories: ProductCategory[] = [
     requestChecklist:
       "Type of furniture, dimensions, fabric or material, colour and quantity.",
     groups: [
-      { name: "Home", items: ["Sofas and chairs", "Tables", "Bedroom furniture"] },
-      { name: "Office", items: ["Desks", "Office chairs", "Meeting furniture"] },
+      {
+        name: "Home",
+        items: ["Sofas and chairs", "Tables", "Bedroom furniture"],
+      },
+      {
+        name: "Office",
+        items: ["Desks", "Office chairs", "Meeting furniture"],
+      },
       {
         name: "Hospitality",
         items: ["Hotel furniture", "Restaurant furniture"],
@@ -178,6 +135,7 @@ export const productCategories: ProductCategory[] = [
   {
     name: "Medical Equipment",
     slug: "healthcare",
+    photo: stockPhotos.medicalEquipment,
     description:
       "Hospital furniture, patient monitoring, laboratory, imaging and surgical equipment.",
     introduction:
@@ -207,6 +165,7 @@ export const productCategories: ProductCategory[] = [
   {
     name: "Industrial Machinery",
     slug: "machinery",
+    photo: stockPhotos.industrialMachinery,
     description:
       "Forklifts, production lines, packaging, construction and agricultural machinery.",
     introduction:
