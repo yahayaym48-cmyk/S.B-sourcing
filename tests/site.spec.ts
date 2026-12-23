@@ -56,7 +56,7 @@ test("a visitor can go from the home page to a product enquiry", async ({
   page,
 }) => {
   await page.goto("/");
-  await page.getByRole("button", { name: "Overview of Automobiles" }).click();
+  await page.getByRole("button", { name: "Overview of Automotive" }).click();
   await page
     .locator("main")
     .getByRole("link", { name: "Browse automobiles" })
@@ -281,8 +281,8 @@ test("medical equipment can be browsed like the cars", async ({ page }) => {
 
 test("home page links open the chosen group", async ({ page }) => {
   for (const [division, name, path] of [
-    ["Medical", "Dental equipment", "/healthcare"],
-    ["Automobiles", "Industrial pipes", "/machinery"],
+    ["Healthcare", "Dental equipment", "/healthcare"],
+    ["Healthcare", "Industrial pipes", "/machinery"],
     ["Building", "Roofing materials", "/building-materials"],
   ]) {
     await page.goto("/");

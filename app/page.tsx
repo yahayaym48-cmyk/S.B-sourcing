@@ -3,7 +3,6 @@ import Link from "next/link";
 import Divisions, { type DivisionPanel } from "@/components/Divisions";
 import QuoteButton from "@/components/QuoteButton";
 import { type CategorySlug, getProductCategory } from "@/lib/catalogue";
-import { divisions } from "@/lib/divisions";
 import { getGroupId } from "@/lib/groups";
 import { pageMetadata } from "@/lib/metadata";
 import { constructionPhoto, stockPhotos } from "@/lib/photos";
@@ -21,8 +20,6 @@ export const metadata = {
   ...homeMetadata,
   title: { absolute: homeMetadata.title as string },
 };
-
-const [automobiles, building, medical] = divisions;
 
 const sectionTitle =
   "text-balance text-3xl font-semibold tracking-tight sm:text-4xl";
@@ -52,22 +49,32 @@ const getGroupLinks = (slug: CategorySlug) =>
     href: `/${slug}#${getGroupId(name)}`,
   }));
 
-const divisionPanels: DivisionPanel[] = [
+/**
+ * The three business sectors. Their names differ from the menu's divisions, and
+ * machinery sits with healthcare here.
+ */
+const sectorPanels: DivisionPanel[] = [
   {
-    ...automobiles,
+    id: "automobiles-machinery",
+    name: "Automotive & Mobility Solutions",
+    summary:
+      "Petrol, diesel, hybrid and electric vehicles, for private and commercial use.",
+    overview:
+      "Our automotive sourcing runs from everyday cars to luxury automobiles, commercial vehicles and specialised requirements. We search the Chinese market and other international automotive markets, and deal with the supplier on your behalf. Before a purchase is completed, we confirm the model, year and specification, and coordinate verification and inspection of the vehicle.",
     photo: getProductCategory("automotive")!.photo,
     links: [
       { name: "Passenger & commercial vehicles", href: "/automotive" },
       { name: "Electric & hybrid vehicles", href: "/automotive" },
-      ...getGroupLinks("machinery"),
     ],
-    pages: [
-      { name: "Browse automobiles", href: "/automotive" },
-      { name: "Browse machinery", href: "/machinery" },
-    ],
+    pages: [{ name: "Browse automobiles", href: "/automotive" }],
   },
   {
-    ...building,
+    id: "building",
+    name: "Building, Infrastructure & Interior Solutions",
+    summary:
+      "Construction materials, fittings and furniture, from structure to interior.",
+    overview:
+      "This sector covers building and construction materials, doors and windows, lighting, plumbing and electrical materials, architectural fittings, interior finishes, furniture and other construction-related products. For a home, a commercial building or a larger development, one request can bring several of these together, so that quantities, dimensions and finishes are settled as a set.",
     photo: constructionPhoto,
     links: getGroupLinks("building-materials"),
     pages: [
@@ -76,10 +83,18 @@ const divisionPanels: DivisionPanel[] = [
     ],
   },
   {
-    ...medical,
+    id: "medical",
+    name: "Healthcare & Industrial Solutions",
+    summary:
+      "Medical and hospital equipment, industrial machinery and electric forklifts.",
+    overview:
+      "For healthcare, we source medical, diagnostic and hospital equipment, and therapy and rehabilitation machines. For industry, we source industrial machinery, manufacturing equipment, electric forklifts, other material-handling equipment and specialised assets. Technical fit decides these purchases, so we look for manufacturers suited to the application, evaluate them, and settle details such as capacity, power supply and certification before you commit.",
     photo: stockPhotos.imagingRoom,
-    links: getGroupLinks("healthcare"),
-    pages: [{ name: "Browse medical equipment", href: "/healthcare" }],
+    links: [...getGroupLinks("healthcare"), ...getGroupLinks("machinery")],
+    pages: [
+      { name: "Browse medical equipment", href: "/healthcare" },
+      { name: "Browse machinery", href: "/machinery" },
+    ],
   },
 ];
 
@@ -123,9 +138,18 @@ export default function Home() {
         <h2 className={sectionTitle}>Who we are</h2>
         <div className="max-w-2xl text-lg leading-8 text-slate-700">
           <p>
-            {siteConfig.name} is a procurement company in Abuja, Nigeria. We
-            work with manufacturers and suppliers in China and other markets,
-            and visit factories ourselves.
+            {siteConfig.name} is an international sourcing, procurement and
+            supply-chain solutions company headquartered in Abuja, Nigeria. We
+            work for individuals, businesses, organisations and institutions,
+            and have served more than 100 clients across several industries
+            since 2023.
+          </p>
+          <p className="mt-4">
+            Most of our sourcing is in China, where our team visits factories
+            and meets manufacturers in person. We also engage suppliers in other
+            international markets. Dealing directly with both buyers and
+            factories, we understand what each needs to know before an order is
+            placed.
           </p>
           <Link
             href="/about"
@@ -142,9 +166,10 @@ export default function Home() {
             What we do: turnkey international procurement
           </h2>
           <p className="mt-4 max-w-2xl text-lg leading-8 text-slate-700">
-            S.B Sourcing manages international procurement from the first
-            specification to final delivery, with one point of contact for
-            suppliers, inspection and freight.
+            As your turnkey procurement partner, S.B Sourcing coordinates each
+            stage from first requirement to handover. You deal with one team
+            instead of managing suppliers, inspectors and freight companies
+            yourself.
           </p>
           <ol className="mt-10 grid gap-x-8 gap-y-8 sm:grid-cols-2 lg:grid-cols-4">
             {services.map((step, index) => (
@@ -165,8 +190,8 @@ export default function Home() {
         id="divisions"
         className="container-page scroll-mt-20 py-12 sm:py-20"
       >
-        <h2 className={sectionTitle}>Our three business divisions</h2>
-        <Divisions items={divisionPanels} />
+        <h2 className={sectionTitle}>Our core business sectors</h2>
+        <Divisions items={sectorPanels} />
       </section>
 
       <section className="container-page grid items-center gap-x-14 gap-y-8 py-12 sm:py-20 lg:grid-cols-[1.4fr_1fr]">

@@ -51,23 +51,23 @@ export const pageLinks = [
 /** What we do, on the home page. */
 export const services = [
   {
-    title: "Supplier identification and sourcing",
+    title: "Requirements and supplier search",
     description:
-      "We turn your requirement into a clear specification, then identify and assess manufacturers who can supply it.",
+      "We assess your requirement with you, research suitable products and identify manufacturers and suppliers who can provide them.",
   },
   {
-    title: "Negotiation and procurement",
+    title: "Verification and negotiation",
     description:
-      "We negotiate price and terms, then coordinate the purchase against the agreed specification.",
+      "We verify suppliers, engage and visit factories, evaluate quotations and negotiate price and commercial terms.",
   },
   {
-    title: "Quality assurance and inspection",
+    title: "Purchasing and quality assurance",
     description:
-      "We visit factories and coordinate inspection, so goods are checked against your order before shipment.",
+      "We coordinate the purchase, check product specifications against your order and arrange inspection before shipment.",
   },
   {
-    title: "Logistics and delivery",
+    title: "Documentation, shipping and delivery",
     description:
-      "We coordinate freight, shipping documents and delivery, and keep you informed until handover.",
+      "We organise procurement documents, coordinate international freight and follow the delivery through to handover.",
   },
 ];
