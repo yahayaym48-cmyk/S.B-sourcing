@@ -1,10 +1,20 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { notFound } from "next/navigation";
-import { Suspense } from "react";
+import JsonLd from "@/components/JsonLd";
+import PageHeader from "@/components/PageHeader";
+import ProductBrowser from "@/components/ProductBrowser";
 import QuoteButton from "@/components/QuoteButton";
-import ProductCard from "@/components/ProductCard";
 import { getProductCategory, productCategories } from "@/lib/catalogue";
+import { pageMetadata } from "@/lib/metadata";
 import { getProductsByCategory } from "@/lib/products";
+import { siteConfig } from "@/lib/site";
+import { getGroupEnquiry, getWhatsAppUrl } from "@/lib/whatsapp";
+
+type CategoryPageProps = { params: Promise<{ category: string }> };
+
+// Category pages are fully static, so an unknown address returns a real 404.
+export const ensureStatic = "navigation";
 
 export function generateStaticParams() {
   return productCategories.map(({ slug }) => ({ category: slug }));
@@ -12,36 +22,22 @@ export function generateStaticParams() {
 
 export async function generateMetadata({
   params,
-}: {
-  params: Promise<{ category: string }>;
-}): Promise<Metadata> {
+}: CategoryPageProps): Promise<Metadata> {
   const { category: slug } = await params;
   const category = getProductCategory(slug);
   if (!category) return {};
 
-  return {
-    title: category.name,
-    description: category.description,
-  };
+  return pageMetadata({
+    title: category.metaTitle,
+    description: category.metaDescription,
+    path: `/${category.slug}`,
+  });
 }
 
-export default function CategoryPage({
-  params,
-}: {
-  params: Promise<{ category: string }>;
-}) {
-  return (
-    <Suspense fallback={null}>
-      <CategoryContent params={params} />
-    </Suspense>
-  );
-}
+const sectionTitle =
+  "text-2xl font-semibold tracking-tight text-slate-950 sm:text-3xl";
 
-async function CategoryContent({
-  params,
-}: {
-  params: Promise<{ category: string }>;
-}) {
+export default async function CategoryPage({ params }: CategoryPageProps) {
   const { category: slug } = await params;
   const category = getProductCategory(slug);
   if (!category) notFound();
@@ -49,78 +45,95 @@ async function CategoryContent({
 
   return (
     <>
-      <section className="border-b border-slate-200 bg-[#f4f7f4]">
-        <div className="mx-auto flex max-w-[1200px] flex-col items-start gap-6 px-5 py-10 sm:flex-row sm:items-center sm:justify-between sm:py-12">
-          <div>
-            <h1 className="text-4xl font-semibold tracking-tight text-slate-950 sm:text-5xl">
-              {category.name}
-            </h1>
-            <p className="mt-4 max-w-2xl text-base leading-7 text-slate-700">
-              {category.description}
-            </p>
-          </div>
-          <QuoteButton
-            product={category.name}
-            industry={category.name}
-            className="h-10 shrink-0 bg-[#187b45] px-5 text-sm font-semibold text-white hover:bg-[#125d35]"
-          >
-            Request a quote
-          </QuoteButton>
-        </div>
-      </section>
+      <JsonLd
+        data={{
+          "@type": "BreadcrumbList",
+          itemListElement: [
+            {
+              "@type": "ListItem",
+              position: 1,
+              name: "Home",
+              item: siteConfig.siteUrl,
+            },
+            { "@type": "ListItem", position: 2, name: category.name },
+          ],
+        }}
+      />
+      <PageHeader title={category.name} description={category.introduction}>
+        <QuoteButton category={category.name} />
+      </PageHeader>
 
-      <div className="mx-auto max-w-[1200px] px-5 py-9 sm:py-11">
-        {products.length > 0 && (
-          <section className="mb-12">
-            <h2 className="text-2xl font-semibold tracking-tight text-slate-950">
-              Products
-            </h2>
-            <div className="mt-6 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-              {products.map((product) => (
-                <ProductCard key={product.slug} product={product} />
-              ))}
-            </div>
-          </section>
-        )}
+      {products.length > 0 && (
+        <section className="container-page pt-12">
+          <h2 className={sectionTitle}>Products</h2>
+          <ProductBrowser products={products} />
+        </section>
+      )}
 
-        <h2 className="text-2xl font-semibold tracking-tight text-slate-950">
-          What we can source
-        </h2>
-        <p className="mt-2 max-w-2xl text-sm leading-6 text-slate-600">
-          If you do not see the item you need, send us a request and we will
-          look for it.
+      <section className="container-page py-12">
+        <h2 className={sectionTitle}>What we can source</h2>
+        <p className="mt-3 max-w-2xl leading-7 text-slate-700">
+          Choose a group to ask about it on WhatsApp.{" "}
+          <strong className="font-semibold text-slate-900">
+            Helpful to include:
+          </strong>{" "}
+          {category.requestChecklist}
         </p>
-        <ul className="mt-4 grid gap-x-8 sm:grid-cols-2 lg:grid-cols-3">
-          {category.products.map((product) => (
-            <li
-              key={product}
-              className="border-b border-slate-200 py-3 text-sm text-slate-700"
+        <div className="mt-7 grid gap-x-8 gap-y-8 sm:grid-cols-2 lg:grid-cols-3">
+          {category.groups.map((group) => (
+            <div
+              key={group.name}
+              className="flex flex-col items-start border-t border-slate-300 pt-5"
             >
-              {product}
-            </li>
+              <h3 className="text-lg font-semibold text-slate-950">
+                {group.name}
+              </h3>
+              <p className="mt-1 leading-7 text-slate-700">
+                {group.items.join(", ")}
+              </p>
+              <a
+                href={getWhatsAppUrl(getGroupEnquiry(category, group.name))}
+                target="_blank"
+                rel="noreferrer"
+                className="mt-auto inline-flex min-h-11 items-center font-semibold text-brand-dark underline underline-offset-4"
+              >
+                Ask on WhatsApp
+                <span className="sr-only"> about {group.name}</span>
+              </a>
+            </div>
           ))}
-        </ul>
+        </div>
 
         {category.brands && (
-          <details className="mt-6 border-y border-slate-200 py-3">
-            <summary className="cursor-pointer text-sm font-semibold text-slate-800">
-              Vehicle brands
-            </summary>
-            <div className="mt-4 grid gap-4 sm:grid-cols-2">
+          <div className="mt-12">
+            <h2 className={sectionTitle}>Vehicle brands</h2>
+            <div className="mt-6 grid gap-8 sm:grid-cols-2">
               {category.brands.map((group) => (
                 <div key={group.region}>
-                  <h3 className="text-sm font-medium text-slate-800">
+                  <h3 className="text-lg font-semibold text-slate-950">
                     {group.region}
                   </h3>
-                  <p className="mt-2 text-sm leading-6 text-slate-600">
+                  <p className="mt-2 leading-7 text-slate-700">
                     {group.names.join(", ")}
                   </p>
                 </div>
               ))}
             </div>
-          </details>
+          </div>
         )}
-      </div>
+
+        {category.slug === "building-materials" && (
+          <p className="mt-12 text-slate-700">
+            Furnishing the space too?{" "}
+            <Link
+              href="/furniture"
+              className="font-semibold text-brand-dark underline underline-offset-4"
+            >
+              See furniture
+            </Link>
+          </p>
+        )}
+      </section>
     </>
   );
 }

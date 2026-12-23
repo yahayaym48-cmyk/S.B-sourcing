@@ -1,122 +1,120 @@
 import Link from "next/link";
+import PageHeader from "@/components/PageHeader";
 import QuoteButton from "@/components/QuoteButton";
-import { getProductCategory } from "@/lib/catalogue";
-import { categories, processSteps, siteConfig } from "@/lib/site";
+import { productCategories, type ProductCategory } from "@/lib/catalogue";
+import { pageMetadata } from "@/lib/metadata";
+import { processSteps, siteConfig } from "@/lib/site";
 
-function CategoryLink({
-  name,
-  slug,
-  description,
-}: (typeof categories)[number]) {
+const homeMetadata = pageMetadata({
+  title: `${siteConfig.name} | International Sourcing from Abuja, Nigeria`,
+  description:
+    "S.B Sourcing finds vehicles, building materials, furniture, medical equipment and machinery from China and other markets, and arranges delivery.",
+  path: "/",
+});
+
+export const metadata = {
+  ...homeMetadata,
+  title: { absolute: homeMetadata.title as string },
+};
+
+function CategoryLink({ name, slug, description, groups }: ProductCategory) {
   return (
     <Link
       href={`/${slug}`}
-      className="group block border border-slate-300 p-6 hover:border-[#187b45] sm:p-7"
+      className="group block border border-slate-300 p-6 transition-colors hover:border-brand sm:p-7"
     >
-      <h3 className="text-xl font-semibold text-slate-950 group-hover:text-[#145d37] group-hover:underline group-hover:underline-offset-4 sm:text-2xl">
+      <h3 className="text-2xl font-semibold tracking-tight text-slate-950 group-hover:text-brand-dark group-hover:underline group-hover:underline-offset-4">
         {name}
       </h3>
-      <p className="mt-2 text-sm leading-6 text-slate-600">{description}</p>
-      <ul className="mt-5 grid gap-x-6 gap-y-2 border-t border-slate-200 pt-5 text-sm text-slate-800 sm:grid-cols-2">
-        {getProductCategory(slug)
-          ?.products.slice(0, 4)
-          .map((product) => <li key={product}>{product}</li>)}
+      <p className="mt-2 leading-7 text-slate-700">{description}</p>
+      <ul className="mt-5 grid gap-x-6 gap-y-2 border-t border-slate-200 pt-5 text-[15px] text-slate-800 sm:grid-cols-2">
+        {groups.slice(0, 4).map((group) => (
+          <li key={group.name}>{group.name}</li>
+        ))}
       </ul>
     </Link>
   );
 }
 
+const sectionTitle =
+  "text-3xl font-semibold tracking-tight text-slate-950 sm:text-4xl";
+
 export default function Home() {
   return (
     <>
-      <section className="border-b border-slate-200 bg-[#f4f7f4]">
-        <div className="mx-auto max-w-[1200px] px-5 py-12 sm:py-16">
-          <p className="text-sm text-[#187b45]">{siteConfig.slogan}</p>
-          <h1 className="mt-5 max-w-3xl text-4xl font-semibold leading-[1.08] tracking-tight text-slate-950 sm:text-5xl lg:text-[48px]">
-            Vehicles, machinery, healthcare and building materials, sourced
-            for you.
-          </h1>
-          <div className="mt-7 flex flex-wrap items-center gap-3">
-            <QuoteButton className="h-10 bg-[#187b45] px-5 text-sm font-semibold text-white hover:bg-[#125d35]">
-              Request a quote
-            </QuoteButton>
-            <Link
-              href="#categories"
-              className="flex h-10 items-center border border-slate-400 px-5 text-sm font-semibold text-slate-800 hover:border-[#187b45] hover:text-[#145d37]"
-            >
-              Browse categories
-            </Link>
-          </div>
-          <Link
-            href="/about#china"
-            className="mt-5 inline-block text-sm font-semibold text-[#145d37] underline decoration-[#187b45] underline-offset-4 hover:text-[#187b45]"
-          >
-            On the ground in China
+      <PageHeader
+        title="Vehicles, equipment and building materials, sourced for you."
+        description="From our base in Abuja, we find products from manufacturers and suppliers in China and other markets, compare the options and arrange delivery."
+      >
+        <div className="flex flex-wrap gap-3">
+          <QuoteButton />
+          <Link href="/products" className="btn-secondary">
+            View products
           </Link>
         </div>
-      </section>
+      </PageHeader>
 
-      <section
-        id="categories"
-        className="mx-auto max-w-[1200px] px-5 py-12 sm:py-14"
-      >
-        <h2 className="text-3xl font-semibold tracking-tight text-slate-950">
-          Categories
-        </h2>
-        <div className="mt-7 grid gap-5 md:grid-cols-2">
-          {categories.map((category) => (
+      <section id="categories" className="container-page scroll-mt-20 py-14">
+        <h2 className={sectionTitle}>What we source</h2>
+        <div className="mt-8 grid gap-5 md:grid-cols-2">
+          {productCategories.map((category) => (
             <CategoryLink key={category.slug} {...category} />
           ))}
+          <div className="flex flex-col items-start bg-tint p-6 sm:p-7">
+            <h3 className="text-2xl font-semibold tracking-tight text-slate-950">
+              Something else?
+            </h3>
+            <p className="mt-2 mb-5 leading-7 text-slate-700">
+              We also source specialised products and equipment outside these
+              categories.
+            </p>
+            <QuoteButton className="btn-secondary mt-auto">
+              Tell us what you need
+            </QuoteButton>
+          </div>
         </div>
       </section>
 
-      <section className="mx-auto max-w-[1200px] px-5 py-12 sm:py-14">
-        <h2 className="text-3xl font-semibold tracking-tight text-slate-950">
-          Recent work
-        </h2>
-        <ul className="mt-5 grid gap-x-8 md:grid-cols-2">
-          <li className="border-y border-slate-300 py-5 text-2xl font-semibold text-slate-950 md:col-span-2 sm:text-3xl">
-            50+ vehicles procured for clients in 2026
-          </li>
-          <li className="border-b border-slate-200 py-4 text-base text-slate-700">
-            Forklift supply and delivery
-          </li>
-          <li className="border-b border-slate-200 py-4 text-base text-slate-700">
-            Carpet supply and delivery
-          </li>
-          <li className="border-b border-slate-200 py-4 text-base text-slate-700">
-            Furniture supply and delivery
-          </li>
+      <section className="container-page py-14">
+        <h2 className={sectionTitle}>Recent work</h2>
+        <p className="mt-6 border-t border-slate-300 pt-6 text-2xl font-semibold text-slate-950 sm:text-3xl">
+          50+ vehicles procured for clients in 2026
+        </p>
+        <ul className="mt-6 grid gap-x-8 text-slate-800 md:grid-cols-3">
+          {["Forklift", "Carpet", "Furniture"].map((item) => (
+            <li key={item} className="border-t border-slate-200 py-4">
+              {item} supply and delivery
+            </li>
+          ))}
         </ul>
       </section>
 
-      <section className="mx-auto max-w-[1200px] px-5 py-12 sm:py-14">
-        <h2 className="text-3xl font-semibold tracking-tight text-slate-950">
-          How it works
-        </h2>
-        <div className="mt-6 grid gap-6 border-t border-slate-300 pt-5 md:grid-cols-4">
-          {processSteps.map((step) => (
-            <div key={step.title}>
-              <h3 className="text-lg font-semibold text-slate-950">
+      <section className="container-page py-14">
+        <h2 className={sectionTitle}>How it works</h2>
+        <ol className="mt-8 grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
+          {processSteps.map((step, index) => (
+            <li key={step.title} className="border-t border-slate-300 pt-5">
+              <p aria-hidden="true" className="font-semibold text-brand">
+                {index + 1}
+              </p>
+              <h3 className="mt-2 text-lg font-semibold text-slate-950">
                 {step.title}
               </h3>
-              <p className="mt-2 max-w-sm text-sm leading-6 text-slate-600">
+              <p className="mt-2 leading-7 text-slate-700">
                 {step.description}
               </p>
-            </div>
+            </li>
           ))}
-        </div>
-      </section>
-
-      <section className="bg-[#eaf2ec]">
-        <div className="mx-auto flex max-w-[1200px] flex-col gap-5 px-5 py-8 sm:flex-row sm:items-center sm:justify-between">
-          <p className="text-xl font-medium text-slate-950">
-            Let’s talk about what you need to source.
-          </p>
-          <QuoteButton className="h-10 w-fit bg-[#187b45] px-5 text-sm font-semibold text-white hover:bg-[#125d35]">
-            Request a quote
-          </QuoteButton>
-        </div>
+        </ol>
+        <p className="mt-10 text-slate-700">
+          Our team visits factories in China in person.{" "}
+          <Link
+            href="/about#china"
+            className="font-semibold text-brand-dark underline underline-offset-4"
+          >
+            Read about our work in China
+          </Link>
+        </p>
       </section>
     </>
   );

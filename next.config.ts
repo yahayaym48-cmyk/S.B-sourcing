@@ -1,6 +1,40 @@
 import type { NextConfig } from "next";
 
+const isDev = process.env.NODE_ENV === "development";
+
+// Pages are static, so inline scripts cannot carry a per-request nonce.
+const contentSecurityPolicy = [
+  "default-src 'self'",
+  `script-src 'self' 'unsafe-inline'${isDev ? " 'unsafe-eval'" : ""}`,
+  "style-src 'self' 'unsafe-inline'",
+  "img-src 'self' blob: data:",
+  "font-src 'self'",
+  `connect-src 'self'${isDev ? " ws:" : ""}`,
+  "object-src 'none'",
+  "base-uri 'self'",
+  "form-action 'self'",
+  "frame-ancestors 'none'",
+].join("; ");
+
 const nextConfig: NextConfig = {
+  poweredByHeader: false,
+  async headers() {
+    return [
+      {
+        source: "/(.*)",
+        headers: [
+          { key: "Content-Security-Policy", value: contentSecurityPolicy },
+          { key: "X-Content-Type-Options", value: "nosniff" },
+          { key: "X-Frame-Options", value: "DENY" },
+          { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
+          {
+            key: "Permissions-Policy",
+            value: "camera=(), microphone=(), geolocation=()",
+          },
+        ],
+      },
+    ];
+  },
   devIndicators: false,
   cacheComponents: true,
   partialPrefetching: true,
@@ -19,7 +53,7 @@ const nextConfig: NextConfig = {
       ["healthcare", "/healthcare"],
       ["general-procurement", "/contact"],
       ["general-sourcing", "/contact"],
-      ["furniture", "/building-materials"],
+      ["furniture", "/furniture"],
       ["solar-equipment", "/contact"],
     ] as const;
 
@@ -41,13 +75,8 @@ const nextConfig: NextConfig = {
         permanent: true,
       },
       {
-        source: "/furniture/:path*",
-        destination: "/building-materials",
-        permanent: true,
-      },
-      {
-        source: "/furniture",
-        destination: "/building-materials",
+        source: "/furniture/:path+",
+        destination: "/furniture",
         permanent: true,
       },
       {

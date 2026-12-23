@@ -1,10 +1,13 @@
-import type { Metadata } from "next";
+import PageHeader from "@/components/PageHeader";
+import QuoteButton from "@/components/QuoteButton";
+import { pageMetadata } from "@/lib/metadata";
 
-export const metadata: Metadata = {
-  title: "About",
+export const metadata = pageMetadata({
+  title: "About Us: Sourcing and Procurement Company in Abuja",
   description:
-    "Learn about Silicon Base Sourcing and its procurement coordination services.",
-};
+    "Silicon Base Sourcing is a sourcing and procurement company in Abuja, Nigeria. See how we work, who leads the company and what we do in China.",
+  path: "/about",
+});
 
 const capabilities = [
   "Clarifying product and project requirements",
@@ -16,26 +19,19 @@ const capabilities = [
 export default function AboutPage() {
   return (
     <>
-      <section className="border-b border-slate-200 bg-[#f4f7f4]">
-        <div className="mx-auto max-w-[1200px] px-5 py-12 sm:py-14">
-          <h1 className="text-4xl font-semibold tracking-tight text-slate-950 sm:text-5xl">
-            About
-          </h1>
-          <p className="mt-4 max-w-2xl text-base leading-7 text-slate-700">
-            Silicon Base Sourcing helps businesses and individuals source
-            products and coordinate procurement arrangements.
-          </p>
-        </div>
-      </section>
+      <PageHeader
+        title="About us"
+        description="Silicon Base Sourcing helps businesses and individuals source products and coordinate procurement, from first request to delivery."
+      />
 
-      <section className="mx-auto grid max-w-[1200px] gap-10 px-5 py-12 md:grid-cols-2">
+      <section className="container-page grid gap-10 py-12 md:grid-cols-2">
         <div>
           <h2 className="text-2xl font-semibold tracking-tight text-slate-950">
             How we support sourcing
           </h2>
           <ul className="mt-4 divide-y divide-slate-200 border-y border-slate-200">
             {capabilities.map((capability) => (
-              <li key={capability} className="py-3 text-sm text-slate-700">
+              <li key={capability} className="py-3 text-slate-800">
                 {capability}
               </li>
             ))}
@@ -47,13 +43,13 @@ export default function AboutPage() {
           </h2>
           <div className="mt-4 divide-y divide-slate-200 border-y border-slate-200">
             <div className="py-4">
-              <p className="text-sm text-slate-600">Chief Executive Officer</p>
+              <p className="text-[15px] text-slate-600">Chief Executive Officer</p>
               <p className="mt-1 font-semibold text-slate-950">
                 Yasin Muhammad Yahaya
               </p>
             </div>
             <div className="py-4">
-              <p className="text-sm text-slate-600">
+              <p className="text-[15px] text-slate-600">
                 Chief Operating Officer
               </p>
               <p className="mt-1 font-semibold text-slate-950">
@@ -66,7 +62,7 @@ export default function AboutPage() {
 
       <section
         id="china"
-        className="mx-auto max-w-[1200px] scroll-mt-20 px-5 pb-14"
+        className="container-page scroll-mt-20 pb-14"
       >
         <h2 className="text-2xl font-semibold tracking-tight text-slate-950">
           On the ground in China
@@ -75,6 +71,7 @@ export default function AboutPage() {
           Our team visits factories and reviews products in person as part of
           sourcing enquiries.
         </p>
+        <QuoteButton className="btn-primary mt-8" />
       </section>
     </>
   );

@@ -1,13 +1,61 @@
 @import "tailwindcss";
 
-:root { --green:#1f9d55; --lime:#69bd45; --ink:#101a18; }
-* { box-sizing:border-box; }
-html { scroll-behavior:smooth; }
-body { margin:0; background:#fff; color:#17211f; font-family:Arial,Helvetica,sans-serif; }
-a,button,input,textarea,select { font:inherit; }
-button,a { -webkit-tap-highlight-color:transparent; }
-::selection { background:#69bd45; color:#fff; }
-@media (prefers-reduced-motion: reduce) {
-  html { scroll-behavior:auto; }
-  *, *::before, *::after { animation-duration:0.01ms !important; scroll-behavior:auto !important; transition-duration:0.01ms !important; }
+@theme inline {
+  --font-sans: var(--font-hanken), Arial, Helvetica, sans-serif;
+}
+
+@theme {
+  --color-brand: #187b45;
+  --color-brand-dark: #125d35;
+  --color-tint: #f4f7f4;
+}
+
+/* Base styles stay in this layer so that utility classes can override them. */
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+  html:has(dialog[open]) {
+    overflow: hidden;
+  }
+  body {
+    color: #17211f;
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-brand);
+    outline-offset: 2px;
+  }
+  ::selection {
+    background: #cfe8d7;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+    *,
+    *::before,
+    *::after {
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
+
+@utility btn {
+  @apply inline-flex min-h-11 cursor-pointer items-center justify-center px-5 py-2 text-[15px] font-semibold transition-colors;
+}
+
+@utility btn-primary {
+  @apply btn bg-brand text-white hover:bg-brand-dark;
+}
+
+@utility btn-secondary {
+  @apply btn border border-slate-400 bg-white text-slate-800 hover:border-brand hover:text-brand-dark;
+}
+
+@utility field {
+  @apply min-h-11 w-full border border-slate-400 bg-white px-3 py-2 text-base text-slate-900 placeholder:text-slate-500;
+}
+
+@utility container-page {
+  @apply mx-auto w-full max-w-[1200px] px-5;
 }

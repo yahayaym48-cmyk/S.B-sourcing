@@ -1,4 +1,4 @@
-import type { CategorySlug } from "./site";
+import type { CategorySlug } from "./catalogue";
 
 export type ProductPhoto = {
   src: string;
@@ -165,8 +165,8 @@ export const products: Product[] = [
     slug: "curved-sectional-sofa",
     reference: "SB-F-001",
     name: "Curved sectional sofa",
-    category: "building-materials",
-    type: "Furniture",
+    category: "furniture",
+    type: "Home furniture",
     summary:
       "Curved sofa with a centre console and side table. Tell us the size, fabric and quantity you need.",
     availability: "to-order",
@@ -176,8 +176,8 @@ export const products: Product[] = [
     slug: "upholstered-lounge-chair",
     reference: "SB-F-002",
     name: "Upholstered lounge chair",
-    category: "building-materials",
-    type: "Furniture",
+    category: "furniture",
+    type: "Home furniture",
     summary:
       "Lounge chair with a dark frame and curved armrests. Tell us the fabric and quantity you need.",
     availability: "to-order",

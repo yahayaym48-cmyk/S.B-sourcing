@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import JsonLd from "@/components/JsonLd";
 import { getProductCategory } from "@/lib/catalogue";
 import {
   availabilityLabels,
@@ -10,7 +11,13 @@ import {
   getSpecifications,
   products,
 } from "@/lib/products";
-import { getProductWhatsAppUrl } from "@/lib/whatsapp";
+import { pageMetadata } from "@/lib/metadata";
+import { siteConfig } from "@/lib/site";
+import {
+  getProductEnquiry,
+  getProductUrl,
+  getWhatsAppUrl,
+} from "@/lib/whatsapp";
 
 type ProductPageProps = { params: Promise<{ slug: string }> };
 
@@ -28,17 +35,19 @@ export async function generateMetadata({
   const product = getProduct(slug);
   if (!product) return {};
 
-  return {
+  return pageMetadata({
     title: product.name,
-    description: product.summary,
-    openGraph: {
-      title: product.name,
-      description: product.summary,
-      type: "website",
-      images: product.photos?.map(({ src, alt }) => ({ url: src, alt })),
-    },
-  };
+    description: `${product.summary} Enquire on WhatsApp with S.B Sourcing in Abuja.`,
+    path: `/products/${product.slug}`,
+    images: product.photos?.map(({ src, alt }) => ({ url: src, alt })),
+  });
 }
+
+const schemaAvailability = {
+  "in-stock": "InStock",
+  "to-order": "BackOrder",
+  sold: "SoldOut",
+} as const;
 
 export default async function ProductPage({ params }: ProductPageProps) {
   const { slug } = await params;
@@ -54,17 +63,57 @@ export default async function ProductPage({ params }: ProductPageProps) {
   ];
 
   return (
-    <div className="mx-auto max-w-[1200px] px-5 py-8 sm:py-10">
+    <div className="container-page py-8 sm:py-10">
+      <JsonLd
+        data={{
+          "@type": "BreadcrumbList",
+          itemListElement: [
+            {
+              "@type": "ListItem",
+              position: 1,
+              name: "Home",
+              item: siteConfig.siteUrl,
+            },
+            {
+              "@type": "ListItem",
+              position: 2,
+              name: category?.name,
+              item: `${siteConfig.siteUrl}/${product.category}`,
+            },
+            { "@type": "ListItem", position: 3, name: product.name },
+          ],
+        }}
+      />
+      {/* Search engines reject product data that has no price. */}
+      {product.price && (
+        <JsonLd
+          data={{
+            "@type": "Product",
+            name: product.name,
+            description: product.summary,
+            sku: product.reference,
+            category: category?.name,
+            image: photos.map(({ src }) => `${siteConfig.siteUrl}${src}`),
+            offers: {
+              "@type": "Offer",
+              url: getProductUrl(product),
+              price: product.price.amount,
+              priceCurrency: product.price.currency,
+              availability: `https://schema.org/${schemaAvailability[product.availability]}`,
+            },
+          }}
+        />
+      )}
       <nav aria-label="Breadcrumb" className="text-sm text-slate-600">
-        <ol className="flex flex-wrap gap-x-2">
+        <ol className="flex flex-wrap items-center gap-x-2">
           <li>
-            <Link href="/" className="hover:underline">
+            <Link href="/" className="inline-flex min-h-8 items-center hover:underline">
               Home
             </Link>
           </li>
           <li aria-hidden="true">/</li>
           <li>
-            <Link href={`/${product.category}`} className="hover:underline">
+            <Link href={`/${product.category}`} className="inline-flex min-h-8 items-center hover:underline">
               {category?.name}
             </Link>
           </li>
@@ -77,7 +126,7 @@ export default async function ProductPage({ params }: ProductPageProps) {
 
       <div className="mt-8 grid gap-10 lg:grid-cols-2 lg:gap-16">
         <div>
-          <p className="text-sm text-[#187b45]">{product.type}</p>
+          <p className="text-sm text-brand">{product.type}</p>
           <h1 className="mt-2 text-3xl font-semibold tracking-tight text-slate-950 sm:text-4xl">
             {product.name}
           </h1>
@@ -88,10 +137,10 @@ export default async function ProductPage({ params }: ProductPageProps) {
             {product.summary}
           </p>
           <a
-            href={getProductWhatsAppUrl(product)}
+            href={getWhatsAppUrl(getProductEnquiry(product))}
             target="_blank"
             rel="noreferrer"
-            className="mt-6 inline-flex min-h-11 items-center bg-[#187b45] px-5 text-sm font-semibold text-white hover:bg-[#125d35]"
+            className="btn-primary mt-6"
           >
             Enquire on WhatsApp
           </a>
@@ -117,7 +166,7 @@ export default async function ProductPage({ params }: ProductPageProps) {
             </div>
           ))}
           <h2 className="text-lg font-semibold text-slate-950">Details</h2>
-          <dl className="mt-3 divide-y divide-slate-200 border-y border-slate-200 text-sm">
+          <dl className="mt-3 divide-y divide-slate-200 border-y border-slate-200 text-[15px]">
             {details.map(([label, value]) => (
               <div key={label} className="grid grid-cols-[8.5rem_1fr] gap-4 py-3">
                 <dt className="text-slate-600">{label}</dt>
