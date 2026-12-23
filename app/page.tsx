@@ -49,24 +49,24 @@ const getGroupLinks = (slug: CategorySlug) =>
     href: `/${slug}#${getGroupId(name)}`,
   }));
 
-/**
- * The three business sectors. Their names differ from the menu's divisions, and
- * machinery sits with healthcare here.
- */
 const sectorPanels: DivisionPanel[] = [
   {
     id: "automobiles-machinery",
-    name: "Automotive & Mobility Solutions",
+    name: "Automobiles & Industrial Machinery",
     summary:
-      "Petrol, diesel, hybrid and electric vehicles, for private and commercial use.",
+      "Petrol, diesel, hybrid and electric vehicles, industrial machinery and forklifts.",
     overview:
-      "Our automotive sourcing runs from everyday cars to luxury automobiles, commercial vehicles and specialised requirements. We search the Chinese market and other international automotive markets, and deal with the supplier on your behalf. Before a purchase is completed, we confirm the model, year and specification, and coordinate verification and inspection of the vehicle.",
+      "We source everyday cars, luxury automobiles, commercial vehicles and specialised requirements, in China and other international automotive markets. For each vehicle, we confirm the model, year and specification, and coordinate verification and inspection. For industry, we source industrial machinery, manufacturing equipment, electric forklifts, other material-handling equipment and specialised assets, matched to the load, capacity and power supply of the job.",
     photo: getProductCategory("automotive")!.photo,
     links: [
       { name: "Passenger & commercial vehicles", href: "/automotive" },
       { name: "Electric & hybrid vehicles", href: "/automotive" },
+      ...getGroupLinks("machinery"),
     ],
-    pages: [{ name: "Browse automobiles", href: "/automotive" }],
+    pages: [
+      { name: "Browse automobiles", href: "/automotive" },
+      { name: "Browse machinery", href: "/machinery" },
+    ],
   },
   {
     id: "building",
@@ -84,17 +84,14 @@ const sectorPanels: DivisionPanel[] = [
   },
   {
     id: "medical",
-    name: "Healthcare & Industrial Solutions",
+    name: "Medical Equipment & Healthcare Technology",
     summary:
-      "Medical and hospital equipment, industrial machinery and electric forklifts.",
+      "Diagnostic, hospital and rehabilitation equipment for healthcare providers.",
     overview:
-      "For healthcare, we source medical, diagnostic and hospital equipment, and therapy and rehabilitation machines. For industry, we source industrial machinery, manufacturing equipment, electric forklifts, other material-handling equipment and specialised assets. Technical fit decides these purchases, so we look for manufacturers suited to the application, evaluate them, and settle details such as capacity, power supply and certification before you commit.",
+      "We source medical, diagnostic and hospital equipment, and therapy and rehabilitation machines. Technical fit decides these purchases, so we look for manufacturers suited to the clinical use, evaluate them, and settle details such as specification, power supply and certification before you commit.",
     photo: stockPhotos.imagingRoom,
-    links: [...getGroupLinks("healthcare"), ...getGroupLinks("machinery")],
-    pages: [
-      { name: "Browse medical equipment", href: "/healthcare" },
-      { name: "Browse machinery", href: "/machinery" },
-    ],
+    links: getGroupLinks("healthcare"),
+    pages: [{ name: "Browse medical equipment", href: "/healthcare" }],
   },
 ];
 
@@ -194,7 +191,7 @@ export default function Home() {
         <Divisions items={sectorPanels} />
       </section>
 
-      <section className="container-page grid items-center gap-x-14 gap-y-8 py-12 sm:py-20 lg:grid-cols-[1.4fr_1fr]">
+      <section className="container-page grid items-start gap-x-14 gap-y-8 py-12 sm:py-20 lg:grid-cols-[1.4fr_1fr]">
         <div className="relative aspect-[4/3] overflow-hidden bg-tint">
           <Image
             src="/portfolio/showroom-visit.webp"
@@ -204,7 +201,8 @@ export default function Home() {
             className="object-cover"
           />
         </div>
-        <div>
+        {/* Raised so the capitals, not the line box, meet the top of the photo. */}
+        <div className="lg:-mt-2">
           <h2 className={sectionTitle}>Our sourcing portfolio</h2>
           <p className="mt-4 text-lg leading-8 text-slate-700">
             See our factory visits, vehicles, machinery and goods being loaded.
