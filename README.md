@@ -25,7 +25,8 @@ Open [http://localhost:3000](http://localhost:3000).
 - Contact Us
 
 The three divisions are defined in `lib/divisions.ts`, their categories in
-`lib/catalogue.ts` and products in `lib/products.ts`. To add equipment, add an
+`lib/catalogue.ts` and products in `lib/products.ts`. The home page presents them as
+three business sectors, written in `app/page.tsx`. To add equipment, add an
 item to a group in `lib/catalogue.ts`; its WhatsApp link is created for it. Car brands and models are in `lib/vehicles.ts`; they are
 models the company can look for, not stock.
 
