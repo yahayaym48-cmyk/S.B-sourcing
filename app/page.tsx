@@ -176,8 +176,7 @@ export default function Home() {
         <div>
           <h2 className={sectionTitle}>Our sourcing portfolio</h2>
           <p className="mt-4 text-lg leading-8 text-slate-700">
-            Photos from our own work: factory visits, vehicles, machinery and
-            goods being loaded.
+            See our factory visits, vehicles, machinery and goods being loaded.
           </p>
           <Link href="/portfolio" className="btn-primary mt-6">
             Explore Our Portfolio

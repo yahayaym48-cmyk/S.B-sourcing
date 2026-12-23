@@ -47,12 +47,9 @@ export default function PortfolioGallery() {
 
       {(!selected || selected === "medical") && (
         <section className={photos.length > 0 ? "mt-14 sm:mt-20" : ""}>
-          <h2 className="text-2xl font-semibold tracking-tight text-slate-950 sm:text-3xl">
-            Medical equipment
+          <h2 className="mb-6 text-2xl font-semibold tracking-tight text-slate-950 sm:text-3xl">
+            Medical equipment we can source
           </h2>
-          <p className="mt-3 mb-6 max-w-2xl leading-7 text-slate-700">
-            Stock photos of the types of equipment we can source.
-          </p>
           <PhotoMosaic photos={medicalPhotos} leadCount={2} />
         </section>
       )}

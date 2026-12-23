@@ -309,24 +309,24 @@ test("divisions link their categories", async ({ page }) => {
   );
 });
 
-test("the portfolio filters by division and labels stock photos", async ({
-  page,
-}) => {
+test("the portfolio filters by division", async ({ page }) => {
   await page.goto("/");
   await page.getByRole("link", { name: "Explore Our Portfolio" }).click();
   await expect(page.getByRole("heading", { level: 1 })).toHaveText(
     "Our sourcing portfolio",
   );
   const photos = page.locator("main li img:visible");
-  const label = page.getByText("Stock photos of the types of equipment");
+  const medical = page.getByRole("heading", {
+    name: "Medical equipment we can source",
+  });
   const building = page.getByRole("button", { name: "Building" });
   await building.click();
   await expect(building).toHaveAttribute("aria-pressed", "true");
   await expect(photos).toHaveCount(3);
-  await expect(label).toBeHidden();
+  await expect(medical).toBeHidden();
   await page.getByRole("button", { name: "Medical" }).click();
   await expect(photos).toHaveCount(5);
-  await expect(label).toBeVisible();
+  await expect(medical).toBeVisible();
 });
 
 test("portfolio photos open in a viewer", async ({ page }) => {
