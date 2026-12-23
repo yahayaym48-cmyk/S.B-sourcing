@@ -63,6 +63,19 @@ export default function AboutPage() {
           </div>
         </div>
       </section>
+
+      <section
+        id="china"
+        className="mx-auto max-w-[1200px] scroll-mt-20 px-5 pb-14"
+      >
+        <h2 className="text-2xl font-semibold tracking-tight text-slate-950">
+          On the ground in China
+        </h2>
+        <p className="mt-4 max-w-2xl text-base leading-7 text-slate-700">
+          Our team visits factories and reviews products in person as part of
+          sourcing enquiries.
+        </p>
+      </section>
     </>
   );
 }

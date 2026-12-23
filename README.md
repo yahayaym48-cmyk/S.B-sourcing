@@ -21,20 +21,20 @@ Open [http://localhost:3000](http://localhost:3000).
 - Machinery
 - Healthcare
 - Building Materials
-- China Gallery
 - Contact
 
 Categories are defined in `lib/catalogue.ts` and products in
-`lib/products.ts`. Web-sized photos are in `public/images/web`; what each
-supplied photo shows is listed in
+`lib/products.ts`. The site does not display photos. Supplied photos are kept
+in `photo-archive`, which is not served to visitors, and are listed in
 [`docs/photo-review.md`](./docs/photo-review.md).
 
 ## Adding a product
 
-1. Save a web-sized photo (about 1080px wide, WebP) in `public/images/web`.
-2. Copy an existing entry in `lib/products.ts` that has the same `kind`.
-3. Give it a new `slug` and `reference`, and fill in only details you have
+1. Copy an existing entry in `lib/products.ts` that has the same `kind`.
+2. Give it a new `slug` and `reference`, and fill in only details you have
    confirmed. Empty details are not shown.
+3. Photos are optional. To add one, save it in `public/products` and list it
+   under `photos`.
 
 The product page, category listing, WhatsApp message and sitemap entry are
 created from that entry. Leave out `price` to show "Price on request".

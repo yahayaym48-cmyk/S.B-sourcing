@@ -22,8 +22,8 @@ type ProductBase = {
   price?: { amount: number; currency: "NGN" | "USD" };
   /** Choices for the same product, e.g. { name: "Colour", values: ["Grey"] }. */
   options?: { name: string; values: string[] }[];
-  /** The first photo is the main one. */
-  photos: [ProductPhoto, ...ProductPhoto[]];
+  /** Optional. The first photo is the main one. */
+  photos?: ProductPhoto[];
 };
 
 export type VehicleProduct = ProductBase & {
@@ -99,12 +99,6 @@ export const products: Product[] = [
     availability: "to-order",
     make: "Toyota",
     model: "Camry",
-    photos: [
-      {
-        src: "/images/web/car-toyota-sedan-outdoors.webp",
-        alt: "White Toyota Camry parked outside a building",
-      },
-    ],
   },
   {
     kind: "vehicle",
@@ -117,12 +111,6 @@ export const products: Product[] = [
       "SUV from Chinese manufacturer Changan. Tell us the model, year and specification you want.",
     availability: "to-order",
     make: "Changan",
-    photos: [
-      {
-        src: "/images/web/car-white-suv-outdoors.webp",
-        alt: "White Changan SUV with black wheels, parked outdoors",
-      },
-    ],
   },
   {
     kind: "vehicle",
@@ -135,12 +123,6 @@ export const products: Product[] = [
       "SUV from Chinese manufacturer Jetour. Tell us the model, year and specification you want.",
     availability: "to-order",
     make: "Jetour",
-    photos: [
-      {
-        src: "/images/web/car-black-jetour-suv.webp",
-        alt: "Front view of a black Jetour SUV",
-      },
-    ],
   },
   {
     kind: "vehicle",
@@ -154,13 +136,6 @@ export const products: Product[] = [
     availability: "to-order",
     make: "Mercedes-Benz",
     model: "G-Class",
-    photos: [
-      {
-        src: "/images/web/car-black-suv.webp",
-        alt: "Black Mercedes-Benz G-Class parked outdoors",
-        position: "50% 75%",
-      },
-    ],
   },
   {
     kind: "vehicle",
@@ -173,13 +148,6 @@ export const products: Product[] = [
       "Sedan from Chinese manufacturer Changan. Tell us the model, year and specification you want.",
     availability: "to-order",
     make: "Changan",
-    photos: [
-      {
-        src: "/images/web/car-white-sedan-outdoors.webp",
-        alt: "White Changan sedan parked on a street",
-        position: "50% 60%",
-      },
-    ],
   },
   {
     kind: "machinery",
@@ -191,16 +159,6 @@ export const products: Product[] = [
     summary:
       "Forklift for warehouses, yards and loading areas. Tell us the lifting capacity, lift height and power source you need.",
     availability: "to-order",
-    photos: [
-      {
-        src: "/images/web/forklift-yard-two.webp",
-        alt: "Two orange forklifts in an outdoor yard",
-      },
-      {
-        src: "/images/web/forklift-showroom.webp",
-        alt: "Orange forklift with protective wrapping, seen from behind",
-      },
-    ],
   },
   {
     kind: "furniture",
@@ -212,12 +170,6 @@ export const products: Product[] = [
     summary:
       "Curved sofa with a centre console and side table. Tell us the size, fabric and quantity you need.",
     availability: "to-order",
-    photos: [
-      {
-        src: "/images/web/furniture-sectional-sofa.webp",
-        alt: "Curved light grey sectional sofa with patterned cushions",
-      },
-    ],
   },
   {
     kind: "furniture",
@@ -229,13 +181,6 @@ export const products: Product[] = [
     summary:
       "Lounge chair with a dark frame and curved armrests. Tell us the fabric and quantity you need.",
     availability: "to-order",
-    photos: [
-      {
-        src: "/images/web/furniture-lounge-chairs.webp",
-        alt: "Pair of light upholstered lounge chairs with dark frames",
-        position: "50% 80%",
-      },
-    ],
   },
   {
     kind: "material",
@@ -248,12 +193,6 @@ export const products: Product[] = [
       "Wall socket with a universal outlet and built-in USB charging. Tell us the quantity and finish you need.",
     availability: "to-order",
     features: "Universal outlet, USB-C port, USB-A port",
-    photos: [
-      {
-        src: "/images/web/general-power-adapter.webp",
-        alt: "White wall socket with a universal outlet, a USB-C port and a USB-A port",
-      },
-    ],
   },
 ];
 

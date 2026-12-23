@@ -35,7 +35,7 @@ export async function generateMetadata({
       title: product.name,
       description: product.summary,
       type: "website",
-      images: [{ url: product.photos[0].src, alt: product.photos[0].alt }],
+      images: product.photos?.map(({ src, alt }) => ({ url: src, alt })),
     },
   };
 }
@@ -46,6 +46,7 @@ export default async function ProductPage({ params }: ProductPageProps) {
   if (!product) notFound();
 
   const category = getProductCategory(product.category);
+  const photos = product.photos ?? [];
   const details: [string, string][] = [
     ["Availability", availabilityLabels[product.availability]],
     ...getSpecifications(product),
@@ -74,26 +75,7 @@ export default async function ProductPage({ params }: ProductPageProps) {
         </ol>
       </nav>
 
-      <div className="mt-6 grid gap-8 lg:grid-cols-[1.25fr_1fr] lg:gap-12">
-        <div className="grid content-start gap-4">
-          {product.photos.map((photo, index) => (
-            <div
-              key={photo.src}
-              className="relative aspect-[4/3] bg-[#f2f4f1]"
-            >
-              <Image
-                src={photo.src}
-                alt={photo.alt}
-                fill
-                loading={index === 0 ? "eager" : "lazy"}
-                fetchPriority={index === 0 ? "high" : undefined}
-                sizes="(max-width: 1024px) 100vw, 640px"
-                className="object-contain"
-              />
-            </div>
-          ))}
-        </div>
-
+      <div className="mt-8 grid gap-10 lg:grid-cols-2 lg:gap-16">
         <div>
           <p className="text-sm text-[#187b45]">{product.type}</p>
           <h1 className="mt-2 text-3xl font-semibold tracking-tight text-slate-950 sm:text-4xl">
@@ -102,10 +84,9 @@ export default async function ProductPage({ params }: ProductPageProps) {
           <p className="mt-4 text-xl font-medium text-slate-950">
             {formatPrice(product.price)}
           </p>
-          <p className="mt-4 text-base leading-7 text-slate-700">
+          <p className="mt-4 max-w-xl text-base leading-7 text-slate-700">
             {product.summary}
           </p>
-
           <a
             href={getProductWhatsAppUrl(product)}
             target="_blank"
@@ -117,10 +98,25 @@ export default async function ProductPage({ params }: ProductPageProps) {
           <p className="mt-3 text-sm leading-6 text-slate-600">
             Opens WhatsApp with the details of this item already written.
           </p>
+        </div>
 
-          <h2 className="mt-8 text-lg font-semibold text-slate-950">
-            Details
-          </h2>
+        <div>
+          {photos.map((photo, index) => (
+            <div
+              key={photo.src}
+              className="relative mb-4 aspect-[4/3] bg-[#f2f4f1]"
+            >
+              <Image
+                src={photo.src}
+                alt={photo.alt}
+                fill
+                loading={index === 0 ? "eager" : "lazy"}
+                sizes="(max-width: 1024px) 100vw, 560px"
+                className="object-contain"
+              />
+            </div>
+          ))}
+          <h2 className="text-lg font-semibold text-slate-950">Details</h2>
           <dl className="mt-3 divide-y divide-slate-200 border-y border-slate-200 text-sm">
             {details.map(([label, value]) => (
               <div key={label} className="grid grid-cols-[8.5rem_1fr] gap-4 py-3">
@@ -131,8 +127,8 @@ export default async function ProductPage({ params }: ProductPageProps) {
           </dl>
           {product.availability === "to-order" && (
             <p className="mt-4 text-sm leading-6 text-slate-600">
-              Photos show an example. We confirm the exact specification and
-              price with you before you order.
+              We confirm the exact specification and price with you before you
+              order.
             </p>
           )}
         </div>

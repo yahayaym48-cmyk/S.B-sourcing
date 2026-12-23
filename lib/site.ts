@@ -16,7 +16,6 @@ export const navigationLinks = [
   { name: "Machinery", href: "/machinery" },
   { name: "Healthcare", href: "/healthcare" },
   { name: "Building Materials", href: "/building-materials" },
-  { name: "China Gallery", href: "/china" },
   { name: "Contact", href: "/contact" },
 ] as const;
 

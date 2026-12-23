@@ -115,6 +115,12 @@ const nextConfig: NextConfig = {
         destination: "/contact",
         permanent: true,
       },
+      // Temporary, so the page can come back later.
+      {
+        source: "/china",
+        destination: "/about",
+        permanent: false,
+      },
     ];
   },
   turbopack: {

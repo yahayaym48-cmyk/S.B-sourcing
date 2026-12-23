@@ -1,8 +1,9 @@
 # Photo review
 
 All 31 original JPEGs were visually reviewed. Original files in
-`public/images` remain unchanged. The table lists each photo's subject and
-where it was placed in an earlier version of the site.
+`photo-archive` remain unchanged. No product or China visit photos are currently
+displayed on the site. The table lists each photo's subject and its former
+placement before the photos were removed from the pages.
 
 | Original filename | What it shows | Former placement |
 | --- | --- | --- |
@@ -38,5 +39,6 @@ where it was placed in an earlier version of the site.
 | `WhatsApp Image 2026-12-23 at 8.47.19 AM (1).jpeg` | Black Mercedes-Benz SUV under a canopy | Automotive, Cars & SUVs |
 | `WhatsApp Image 2026-12-23 at 8.47.19 AM.jpeg` | White sedan outdoors | Automotive, Cars & SUVs |
 
-The photos in use now are the ones referenced in `lib/products.ts`,
-`app/page.tsx` and `app/china/page.tsx`.
+The site now uses a text-only layout for its content pages. Supplied originals
+and optimized copies remain in the repository but are not referenced by page
+content.

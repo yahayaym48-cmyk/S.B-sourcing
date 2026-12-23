@@ -75,13 +75,9 @@ async function CategoryContent({
             <h2 className="text-2xl font-semibold tracking-tight text-slate-950">
               Products
             </h2>
-            <div className="mt-6 grid gap-x-8 gap-y-10 sm:grid-cols-2 lg:grid-cols-3">
-              {products.map((product, index) => (
-                <ProductCard
-                  key={product.slug}
-                  product={product}
-                  eager={index === 0}
-                />
+            <div className="mt-6 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+              {products.map((product) => (
+                <ProductCard key={product.slug} product={product} />
               ))}
             </div>
           </section>
