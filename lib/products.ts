@@ -89,6 +89,84 @@ export type Product =
 export const products: Product[] = [
   {
     kind: "vehicle",
+    slug: "changan-sedan",
+    reference: "SB-V-005",
+    name: "Changan sedan",
+    category: "automotive",
+    type: "Sedans",
+    summary:
+      "Sedan from Chinese manufacturer Changan. Tell us the model, year and specification you want.",
+    availability: "to-order",
+    make: "Changan",
+    photos: [
+      {
+        src: "/products/changan-sedan.webp",
+        alt: "White Changan sedan parked outdoors, seen from the front",
+      },
+    ],
+  },
+  {
+    kind: "machinery",
+    slug: "counterbalance-forklift",
+    reference: "SB-M-001",
+    name: "Electric counterbalance forklift",
+    category: "machinery",
+    type: "Forklifts",
+    summary:
+      "Electric forklift for warehouses, yards and loading areas. Tell us the lifting capacity and lift height you need.",
+    availability: "to-order",
+    powerSource: "Electric",
+    photos: [
+      {
+        src: "/products/electric-forklift.webp",
+        alt: "Yellow electric forklift with protective wrapping on the seat and frame",
+        position: "50% 60%",
+      },
+    ],
+  },
+  {
+    kind: "furniture",
+    slug: "curved-sectional-sofa",
+    reference: "SB-F-001",
+    name: "Curved sectional sofa",
+    category: "furniture",
+    type: "Home furniture",
+    summary:
+      "Curved sofa with a side table, with or without a centre console. Tell us the size, fabric and quantity you need.",
+    availability: "to-order",
+    options: [
+      { name: "Centre console", values: ["With console", "Without console"] },
+    ],
+    photos: [
+      {
+        src: "/products/curved-sofa-console.webp",
+        alt: "Curved grey sofa with a centre console and a side table at one end",
+      },
+      {
+        src: "/products/curved-sofa.webp",
+        alt: "The same curved grey sofa without the centre console",
+      },
+    ],
+  },
+  {
+    kind: "furniture",
+    slug: "upholstered-lounge-chair",
+    reference: "SB-F-002",
+    name: "Upholstered lounge chair",
+    category: "furniture",
+    type: "Home furniture",
+    summary:
+      "Lounge chair with a dark frame and curved armrests. Tell us the fabric and quantity you need.",
+    availability: "to-order",
+    photos: [
+      {
+        src: "/products/lounge-chairs.webp",
+        alt: "Two light grey lounge chairs with dark frames and patterned cushions",
+      },
+    ],
+  },
+  {
+    kind: "vehicle",
     slug: "toyota-camry",
     reference: "SB-V-001",
     name: "Toyota Camry",
@@ -136,51 +214,6 @@ export const products: Product[] = [
     availability: "to-order",
     make: "Mercedes-Benz",
     model: "G-Class",
-  },
-  {
-    kind: "vehicle",
-    slug: "changan-sedan",
-    reference: "SB-V-005",
-    name: "Changan sedan",
-    category: "automotive",
-    type: "Sedans",
-    summary:
-      "Sedan from Chinese manufacturer Changan. Tell us the model, year and specification you want.",
-    availability: "to-order",
-    make: "Changan",
-  },
-  {
-    kind: "machinery",
-    slug: "counterbalance-forklift",
-    reference: "SB-M-001",
-    name: "Counterbalance forklift",
-    category: "machinery",
-    type: "Forklifts",
-    summary:
-      "Forklift for warehouses, yards and loading areas. Tell us the lifting capacity, lift height and power source you need.",
-    availability: "to-order",
-  },
-  {
-    kind: "furniture",
-    slug: "curved-sectional-sofa",
-    reference: "SB-F-001",
-    name: "Curved sectional sofa",
-    category: "furniture",
-    type: "Home furniture",
-    summary:
-      "Curved sofa with a centre console and side table. Tell us the size, fabric and quantity you need.",
-    availability: "to-order",
-  },
-  {
-    kind: "furniture",
-    slug: "upholstered-lounge-chair",
-    reference: "SB-F-002",
-    name: "Upholstered lounge chair",
-    category: "furniture",
-    type: "Home furniture",
-    summary:
-      "Lounge chair with a dark frame and curved armrests. Tell us the fabric and quantity you need.",
-    availability: "to-order",
   },
   {
     kind: "material",

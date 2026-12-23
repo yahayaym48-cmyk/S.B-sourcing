@@ -39,7 +39,7 @@ export async function generateMetadata({
     title: product.name,
     description: `${product.summary} Enquire on WhatsApp with S.B Sourcing in Abuja.`,
     path: `/products/${product.slug}`,
-    images: product.photos?.map(({ src, alt }) => ({ url: src, alt })),
+    images: product.photos?.slice(0, 1).map(({ src, alt }) => ({ url: src, alt })),
   });
 }
 

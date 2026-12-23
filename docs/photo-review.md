@@ -1,8 +1,8 @@
 # Photo review
 
 All 31 original JPEGs were visually reviewed. Original files in
-`photo-archive` remain unchanged. No product or China visit photos are currently
-displayed on the site. The table lists each photo's subject and its former
+`photo-archive` remain unchanged. Cropped copies of eleven are used on the site:
+six in `public/china` and five in `public/products`. The table lists each photo's subject and its former
 placement before the photos were removed from the pages.
 
 | Original filename | What it shows | Former placement |
@@ -38,7 +38,3 @@ placement before the photos were removed from the pages.
 | `WhatsApp Image 2026-12-23 at 8.47.18 AM.jpeg` | Two visitors looking at machinery inside a factory | China Gallery |
 | `WhatsApp Image 2026-12-23 at 8.47.19 AM (1).jpeg` | Black Mercedes-Benz SUV under a canopy | Automotive, Cars & SUVs |
 | `WhatsApp Image 2026-12-23 at 8.47.19 AM.jpeg` | White sedan outdoors | Automotive, Cars & SUVs |
-
-The site now uses a text-only layout for its content pages. Supplied originals
-and optimized copies remain in the repository but are not referenced by page
-content.

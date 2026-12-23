@@ -1,5 +1,7 @@
+import Image from "next/image";
 import PageHeader from "@/components/PageHeader";
 import QuoteButton from "@/components/QuoteButton";
+import { chinaPhotos } from "@/lib/china";
 import { pageMetadata } from "@/lib/metadata";
 
 export const metadata = pageMetadata({
@@ -71,6 +73,24 @@ export default function AboutPage() {
           Our team visits factories and reviews products in person as part of
           sourcing enquiries.
         </p>
+        <div className="mt-6 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+          {chinaPhotos.map(({ src, alt, caption }) => (
+            <figure key={src}>
+              <div className="relative aspect-[3/2] overflow-hidden bg-tint">
+                <Image
+                  src={src}
+                  alt={alt}
+                  fill
+                  sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 380px"
+                  className="object-cover"
+                />
+              </div>
+              <figcaption className="mt-2 text-[15px] text-slate-700">
+                {caption}
+              </figcaption>
+            </figure>
+          ))}
+        </div>
         <QuoteButton className="btn-primary mt-8" />
       </section>
     </>
