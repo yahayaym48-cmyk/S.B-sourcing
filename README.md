@@ -16,12 +16,14 @@ Open [http://localhost:3000](http://localhost:3000).
 ## Pages
 
 - Home
-- About
-- Automotive
-- Machinery
-- Healthcare
+- Vehicles (`/automotive`)
 - Building Materials
-- Contact
+- Furniture
+- Medical Equipment (`/healthcare`)
+- Industrial Machinery (`/machinery`)
+- All Products, and one page per product
+- About Us
+- Contact Us
 
 Categories are defined in `lib/catalogue.ts` and products in
 `lib/products.ts`. The site does not display photos. Supplied photos are kept
@@ -36,6 +38,9 @@ in `photo-archive`, which is not served to visitors, and are listed in
 3. Photos are optional. To add one, save it in `public/products` and list it
    under `photos`.
 
+Search, filters and sorting appear when a list has four or more products. A
+filter is shown only when the products differ on that detail.
+
 The product page, category listing, WhatsApp message and sitemap entry are
 created from that entry. Leave out `price` to show "Price on request".
 
@@ -43,7 +48,9 @@ created from that entry. Leave out `price` to show "Price on request".
 
 ```bash
 npm run lint
+npm run typecheck
 npm run build
+npm test
 ```
 
 The default production site URL is `https://www.sbsourcing.com.ng`; set

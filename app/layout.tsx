@@ -1,28 +1,62 @@
 import type { Metadata } from "next";
+import { Hanken_Grotesk } from "next/font/google";
 import "./globals.css";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
+import JsonLd from "@/components/JsonLd";
 import QuoteProvider from "@/components/QuoteProvider";
 import { siteConfig } from "@/lib/site";
 
+const hanken = Hanken_Grotesk({
+  subsets: ["latin"],
+  variable: "--font-hanken",
+});
+
 export const metadata: Metadata = {
-  title: { default: "Silicon Base Sourcing | Source. Secure. Deliver. Grow.", template: "%s | Silicon Base Sourcing" },
   metadataBase: new URL(siteConfig.siteUrl),
-  description: "Product sourcing and procurement coordination for vehicles, machinery, healthcare and building materials.",
-  openGraph: { title: "Silicon Base Sourcing", description: "Connecting your requirements to the right suppliers.", type: "website" },
+  title: {
+    default: `${siteConfig.name} | International Sourcing from Abuja, Nigeria`,
+    template: `%s | ${siteConfig.shortName}`,
+  },
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="en"
-      className="h-full antialiased"
+      className={`${hanken.variable} h-full antialiased`}
       data-scroll-behavior="smooth"
     >
-      <body className="min-h-full flex flex-col">
+      <body className="flex min-h-full flex-col font-sans">
+        <a
+          href="#main"
+          className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[60] focus:bg-white focus:px-4 focus:py-3 focus:font-semibold focus:text-brand-dark"
+        >
+          Skip to main content
+        </a>
+        <JsonLd
+          data={{
+            "@type": "Organization",
+            "@id": `${siteConfig.siteUrl}/#organization`,
+            name: siteConfig.name,
+            alternateName: siteConfig.shortName,
+            url: siteConfig.siteUrl,
+            logo: `${siteConfig.siteUrl}/logo/brand.png`,
+            email: siteConfig.email,
+            telephone: `+${siteConfig.whatsappNumber}`,
+            address: {
+              "@type": "PostalAddress",
+              streetAddress: siteConfig.address.replace(/, Abuja$/, ""),
+              addressLocality: "Abuja",
+              addressCountry: "NG",
+            },
+          }}
+        />
         <QuoteProvider>
           <Navbar />
-          <main className="flex-1">{children}</main>
+          <main id="main" tabIndex={-1} className="flex-1 outline-none">
+            {children}
+          </main>
           <Footer />
         </QuoteProvider>
       </body>

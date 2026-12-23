@@ -6,13 +6,11 @@ import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { navigationLinks } from "@/lib/site";
 
-const textLink =
-  "text-[13px] font-medium text-slate-700 transition-colors hover:text-[#145d37]";
-
 export default function Navbar() {
   const [mobile, setMobile] = useState(false);
   const [hidden, setHidden] = useState(false);
   const previousScrollY = useRef(0);
+  const menuButtonRef = useRef<HTMLButtonElement>(null);
   const pathname = usePathname();
 
   useEffect(() => {
@@ -33,45 +31,53 @@ export default function Navbar() {
     return () => window.removeEventListener("scroll", handleScroll);
   }, [mobile]);
 
+  useEffect(() => {
+    if (!mobile) return;
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key !== "Escape") return;
+      setMobile(false);
+      menuButtonRef.current?.focus();
+    };
+
+    window.addEventListener("keydown", handleKeyDown);
+    return () => window.removeEventListener("keydown", handleKeyDown);
+  }, [mobile]);
+
   return (
     <header
+      onFocus={() => setHidden(false)}
       className={`sticky top-0 z-50 border-b border-slate-200 bg-white transition-transform duration-300 ${
         hidden && !mobile ? "-translate-y-full" : "translate-y-0"
       }`}
     >
-      <div className="mx-auto flex h-[68px] max-w-[1366px] items-center justify-between px-5 sm:px-8">
-        <Link
-          href="/"
-          className="flex shrink-0 items-center gap-2.5"
-          aria-label="Silicon Base Sourcing home"
-        >
+      <div className="mx-auto flex h-[68px] max-w-[1200px] items-center justify-between px-5">
+        <Link href="/" className="flex shrink-0 items-center gap-2.5">
           <Image
             src="/logo/logo-mark.webp"
             alt=""
-            aria-hidden="true"
             width={38}
             height={38}
-            priority
+            loading="eager"
           />
           <span className="leading-tight">
-            <span className="block text-sm font-bold text-slate-950">
+            <span className="block text-[15px] font-bold text-slate-950">
               Silicon Base
-            </span>
-            <span className="mt-0.5 block text-xs font-medium text-[#187b45]">
+            </span>{" "}
+            <span className="block text-[13px] font-medium text-brand">
               Sourcing
             </span>
           </span>
         </Link>
 
         <nav
-          className="hidden items-center gap-4 lg:flex"
+          className="hidden h-full items-stretch gap-5 xl:flex"
           aria-label="Main navigation"
         >
           {navigationLinks.map(({ name, href }) => (
             <Link
               key={href}
               href={href}
-              className={textLink}
+              className="flex items-center border-y-2 border-transparent text-[15px] font-medium text-slate-700 transition-colors hover:text-brand-dark aria-[current=page]:border-b-brand aria-[current=page]:text-slate-950"
               aria-current={pathname === href ? "page" : undefined}
             >
               {name}
@@ -80,31 +86,31 @@ export default function Navbar() {
         </nav>
 
         <button
+          ref={menuButtonRef}
           type="button"
           onClick={() => setMobile((isOpen) => !isOpen)}
-          className="grid h-9 min-w-12 place-items-center border border-slate-300 px-2 text-xs font-medium text-slate-800 lg:hidden"
-          aria-label={mobile ? "Close navigation" : "Open navigation"}
+          className="min-h-11 min-w-16 cursor-pointer border border-slate-400 px-3 text-[15px] font-medium text-slate-800 xl:hidden"
           aria-expanded={mobile}
           aria-controls="mobile-navigation"
         >
-          <span>{mobile ? "Close" : "Menu"}</span>
+          {mobile ? "Close" : "Menu"}
         </button>
       </div>
 
       {mobile && (
         <nav
           id="mobile-navigation"
-          className="max-h-[calc(100dvh-68px)] overflow-y-auto border-t border-slate-200 bg-white px-5 py-3 lg:hidden"
-          aria-label="Mobile navigation"
+          className="max-h-[calc(100dvh-68px)] overflow-y-auto border-t border-slate-200 bg-white py-2 xl:hidden"
+          aria-label="Main navigation"
         >
-          <div className="mx-auto flex max-w-[1200px] flex-col">
+          <div className="container-page flex flex-col">
             {navigationLinks.map(({ name, href }) => (
               <Link
                 key={href}
                 href={href}
                 onClick={() => setMobile(false)}
                 aria-current={pathname === href ? "page" : undefined}
-                className="border-b border-slate-100 py-3 text-sm font-medium text-slate-800 last:border-0"
+                className="flex min-h-12 items-center border-b border-slate-200 font-medium text-slate-800 last:border-0 aria-[current=page]:text-brand"
               >
                 {name}
               </Link>

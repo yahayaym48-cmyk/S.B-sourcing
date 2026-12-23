@@ -4,12 +4,12 @@ import { useQuote } from "./QuoteProvider";
 
 export default function QuoteButton({
   product,
-  industry,
+  category,
   children = "Request a quote",
-  className = "",
+  className = "btn-primary",
 }: {
   product?: string;
-  industry?: string;
+  category?: string;
   children?: React.ReactNode;
   className?: string;
 }) {
@@ -18,7 +18,7 @@ export default function QuoteButton({
   return (
     <button
       type="button"
-      onClick={() => openQuote({ product, industry })}
+      onClick={() => openQuote({ product, category })}
       className={className}
     >
       {children}

@@ -1,85 +1,72 @@
-import type { Metadata } from "next";
-import Link from "next/link";
+import PageHeader from "@/components/PageHeader";
 import QuoteButton from "@/components/QuoteButton";
+import { pageMetadata } from "@/lib/metadata";
 import { siteConfig } from "@/lib/site";
+import { getWhatsAppUrl } from "@/lib/whatsapp";
 
-export const metadata: Metadata = {
-  title: "Contact",
-  description: "Contact Silicon Base Sourcing about a sourcing requirement.",
-};
+export const metadata = pageMetadata({
+  title: "Contact Us on WhatsApp, Phone or Email",
+  description:
+    "Contact S.B Sourcing in Maitama, Abuja about a product, a quote or an order. Message us on WhatsApp, call or send an email.",
+  path: "/contact",
+});
+
+const contactLink =
+  "inline-flex min-h-11 items-center break-all font-medium text-brand-dark hover:underline";
 
 export default function ContactPage() {
   return (
     <>
-      <section className="border-b border-slate-200 bg-[#f4f7f4]">
-        <div className="mx-auto max-w-[1200px] px-5 py-12 sm:py-16">
-          <h1 className="text-4xl font-semibold tracking-tight text-slate-950 sm:text-5xl">
-            Contact
-          </h1>
-          <p className="mt-5 max-w-2xl text-base leading-7 text-slate-700">
-            Tell us what you are looking for and include any product
-            specifications or project details you have.
-          </p>
-        </div>
-      </section>
-
-      <section className="mx-auto grid max-w-[1200px] gap-10 px-5 py-12 md:grid-cols-2 md:py-16">
-        <div>
-          <h2 className="text-2xl font-semibold text-slate-950">
-            Get in touch
-          </h2>
-          <dl className="mt-6 divide-y divide-slate-200 border-y border-slate-200">
-            <div className="py-4">
-              <dt className="text-xs font-medium text-slate-500">Email</dt>
-              <dd className="mt-1">
-                <a
-                  href={`mailto:${siteConfig.email}`}
-                  className="text-sm font-medium text-[#145d37] hover:underline"
-                >
-                  {siteConfig.email}
-                </a>
-              </dd>
-            </div>
-            <div className="py-4">
-              <dt className="text-xs font-medium text-slate-500">Phone</dt>
-              <dd className="mt-1">
-                <a
-                  href={`tel:+${siteConfig.whatsappNumber}`}
-                  className="text-sm font-medium text-slate-800 hover:underline"
-                >
-                  {siteConfig.phoneDisplay}
-                </a>
-              </dd>
-            </div>
-            <div className="py-4">
-              <dt className="text-xs font-medium text-slate-500">Address</dt>
-              <dd className="mt-1 text-sm font-medium text-slate-800">
-                {siteConfig.address}
-              </dd>
-            </div>
-          </dl>
-          <Link
-            href={`https://wa.me/${siteConfig.whatsappNumber}`}
+      <PageHeader
+        title="Contact us"
+        description="WhatsApp is the quickest way to reach us. Include the product, quantity and delivery city if you know them."
+      >
+        <div className="flex flex-wrap gap-3">
+          <a
+            href={getWhatsAppUrl()}
             target="_blank"
             rel="noreferrer"
-            className="mt-5 inline-flex h-10 items-center bg-[#187b45] px-4 text-sm font-semibold text-white hover:bg-[#125d35]"
+            className="btn-primary"
           >
             Message us on WhatsApp
-          </Link>
-        </div>
-
-        <div className="border-l-2 border-[#187b45] bg-[#f8faf8] px-6 py-7 sm:px-8">
-          <h2 className="text-2xl font-semibold text-slate-950">
-            Request a quote
-          </h2>
-          <p className="mt-3 text-sm leading-6 text-slate-600">
-            Share your product, quantity and destination. The guided form will
-            prepare a message for WhatsApp so you can review it before sending.
-          </p>
-          <QuoteButton className="mt-6 h-10 bg-[#187b45] px-5 text-sm font-semibold text-white hover:bg-[#125d35]">
-            Start an enquiry
+          </a>
+          <QuoteButton className="btn-secondary">
+            Use the quote form
           </QuoteButton>
         </div>
+      </PageHeader>
+
+      <section className="container-page py-12">
+        <h2 className="text-2xl font-semibold tracking-tight text-slate-950 sm:text-3xl">
+          Contact details
+        </h2>
+        <dl className="mt-6 max-w-2xl divide-y divide-slate-200 border-y border-slate-200">
+          <div className="py-3">
+            <dt className="text-[15px] text-slate-600">Phone and WhatsApp</dt>
+            <dd>
+              <a
+                href={`tel:+${siteConfig.whatsappNumber}`}
+                className={contactLink}
+              >
+                {siteConfig.phoneDisplay}
+              </a>
+            </dd>
+          </div>
+          <div className="py-3">
+            <dt className="text-[15px] text-slate-600">Email</dt>
+            <dd>
+              <a href={`mailto:${siteConfig.email}`} className={contactLink}>
+                {siteConfig.email}
+              </a>
+            </dd>
+          </div>
+          <div className="py-3">
+            <dt className="text-[15px] text-slate-600">Address</dt>
+            <dd className="py-2.5 font-medium text-slate-900">
+              {siteConfig.address}
+            </dd>
+          </div>
+        </dl>
       </section>
     </>
   );

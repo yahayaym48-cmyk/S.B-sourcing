@@ -12,7 +12,7 @@ export default function ProductCard({ product }: { product: Product }) {
   return (
     <Link
       href={`/products/${product.slug}`}
-      className="group flex flex-col border border-slate-300 bg-white hover:border-[#187b45]"
+      className="group flex flex-col border border-slate-300 bg-white hover:border-brand transition-colors"
     >
       {photo && (
         <div className="relative aspect-[4/3] overflow-hidden bg-[#f2f4f1]">
@@ -27,11 +27,11 @@ export default function ProductCard({ product }: { product: Product }) {
         </div>
       )}
       <div className="flex flex-1 flex-col p-5">
-        <p className="text-sm text-[#187b45]">{product.type}</p>
-        <h3 className="mt-1 text-lg font-semibold text-slate-950 group-hover:text-[#145d37] group-hover:underline group-hover:underline-offset-4">
+        <p className="text-sm text-brand">{product.type}</p>
+        <h3 className="mt-1 text-xl font-semibold text-slate-950 group-hover:text-brand-dark group-hover:underline group-hover:underline-offset-4">
           {product.name}
         </h3>
-        <p className="mt-2 mb-5 text-sm leading-6 text-slate-600">
+        <p className="mt-2 mb-5 text-[15px] leading-6 text-slate-700">
           {product.summary}
         </p>
         <p className="mt-auto flex flex-wrap justify-between gap-x-4 gap-y-1 border-t border-slate-200 pt-4 text-sm text-slate-800">
