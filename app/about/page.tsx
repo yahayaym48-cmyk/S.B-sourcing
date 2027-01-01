@@ -83,7 +83,7 @@ export default function AboutPage() {
           </div>
           <div className="relative aspect-[3/2] overflow-hidden bg-brand-dark">
             <Image
-              src="/china/factory-walk.webp"
+              src="/visits/factory-walk.webp"
               alt="Three people walking through a large factory hall"
               fill
               loading="eager"
@@ -109,8 +109,8 @@ export default function AboutPage() {
             suppliers themselves. The work has since grown to cover vehicles,
             machinery, building materials, furniture and medical equipment, and
             every stage from the first enquiry to delivery. Today we are an
-            international sourcing and procurement company serving individuals,
-            businesses, organisations and institutions.
+            international sourcing and procurement company serving businesses,
+            NGOs, government institutions and individuals.
           </p>
           <p className="mt-4 leading-7 text-slate-700">
             We are not a shop selling its own stock. We start from your
@@ -197,12 +197,12 @@ export default function AboutPage() {
         </ol>
       </section>
 
-      <section id="china" className="scroll-mt-20 bg-tint">
+      <section className="bg-tint">
         <div className="container-page py-14 sm:py-20">
           <div className="grid items-center gap-x-14 gap-y-8 lg:grid-cols-[1.3fr_1fr]">
             <CoverPhoto
               photo={{
-                src: "/china/engine-viewing.webp",
+                src: "/visits/engine-viewing.webp",
                 alt: "Two people standing beside large red engines in a factory",
               }}
               className="aspect-[3/2]"
@@ -224,7 +224,7 @@ export default function AboutPage() {
             <div>
               <CoverPhoto
                 photo={{
-                  src: "/china/container-unit.webp",
+                  src: "/visits/container-unit.webp",
                   alt: "Two people looking inside a white container unit in a factory",
                 }}
                 className="aspect-[16/9]"

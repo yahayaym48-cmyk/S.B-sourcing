@@ -32,8 +32,8 @@ models the company can look for, not stock.
 
 The home and category pages use stock photos from `public/photos`. Their sources
 and licences are in `lib/photos.ts` and shown at `/photo-credits`; keep a
-photo's credit for as long as the photo is used. Photos from China
-visits are in `public/china`; product photos are in
+photo's credit for as long as the photo is used. Photos from supplier
+visits are in `public/visits`; product photos are in
 `public/products`. The gallery is listed in `lib/portfolio.ts`: use only our own
 photos there, and keep stock photos in its separate list. Hide number plates, and
 show recognisable people only with their agreement.

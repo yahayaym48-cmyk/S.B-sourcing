@@ -90,10 +90,7 @@ export const industries: {
     slug: "automotive",
     description:
       "New and used cars, electric and hybrid models, pickups and commercial vehicles. We search by make, model, year and budget, and confirm the exact vehicle before you order.",
-    photo: {
-      src: "/products/mercedes-g-class.webp",
-      alt: "Mercedes-Benz G-Class parked outdoors",
-    },
+    photo: stockPhotos.carShowroom,
   },
   {
     name: "Building and construction",

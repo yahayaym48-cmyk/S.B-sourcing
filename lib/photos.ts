@@ -62,12 +62,12 @@ export const stockPhotos = {
     },
   },
   carShowroom: {
-    src: "/photos/car-showroom.webp",
-    alt: "Cars on display in a bright, glass-walled showroom",
+    src: "/photos/showroom-car.webp",
+    alt: "Silver saloon car on a showroom floor",
     credit: {
-      title: "Street Level Showroom from the 2nd Floor",
-      author: "Mercedes-Benz of Encino",
-      source: "https://www.flickr.com/photos/mercedesbenzencino/8346975220",
+      title: "BMW 530d F10",
+      author: "nakhon100",
+      source: "https://www.flickr.com/photos/8058098@N07/13132580955",
     },
   },
   structuralSteel: {

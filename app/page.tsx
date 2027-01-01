@@ -137,17 +137,15 @@ export default function Home() {
           <p>
             {siteConfig.name} is an international sourcing and procurement
             company. Established in 2021 and headquartered in Abuja, Nigeria, we
-            work for individuals, businesses, organisations and institutions,
+            work for businesses, NGOs, government institutions and individuals,
             and have served more than 100 clients across several industries.
           </p>
           <p className="mt-4">
             We work with manufacturers, suppliers and established partners
-            across different international markets. Your requirement decides
-            where we look: China is one of our sourcing markets, and we also
-            take on procurement from other countries and regions. Wherever the
-            goods come from, we identify and verify suppliers, negotiate terms,
-            arrange quality inspection and coordinate logistics through to
-            delivery.
+            across global markets. Your requirement decides where we look, not
+            a fixed list of countries. Wherever the goods come from, we identify
+            and verify suppliers, negotiate terms, arrange quality inspection
+            and coordinate logistics through to delivery.
           </p>
           <Link
             href="/about"

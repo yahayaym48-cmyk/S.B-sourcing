@@ -66,7 +66,7 @@ const catalogueText: Record<
   "building-materials": {
     title: "Browse construction materials",
     search: "Search materials",
-    example: "bricks or roof tiles",
+    example: "doors or roof tiles",
     label: "Material",
   },
   furniture: {

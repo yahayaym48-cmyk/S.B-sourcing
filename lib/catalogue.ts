@@ -68,19 +68,15 @@ export const productCategories: ProductCategory[] = [
     slug: "building-materials",
     photo: constructionPhoto,
     description:
-      "Bricks, doors, windows, roofing, plumbing, electrical, lighting, tiles and finishes.",
+      "Doors, windows, roofing, plumbing, electrical, lighting, tiles and finishes.",
     introduction:
       "We source materials for a single room or a whole building. You can list several product types in one request.",
-    metaTitle: "Building Materials Sourcing: Bricks, Doors, Tiles, Roofing",
+    metaTitle: "Building Materials Sourcing: Doors, Tiles, Roofing",
     metaDescription:
-      "Source bricks, doors, windows, roofing, plumbing, electrical, lighting, tiles and finishes through S.B Sourcing in Abuja, for rooms or whole projects.",
+      "Source doors, windows, roofing, plumbing, electrical, lighting, tiles and finishes through S.B Sourcing in Abuja, for rooms or whole projects.",
     requestChecklist:
       "Product type, dimensions, material or finish, quantity and where it will be used.",
     groups: [
-      {
-        name: "Bricks & blocks",
-        items: ["Clay bricks", "Concrete blocks", "Paving bricks"],
-      },
       {
         name: "Doors & windows",
         items: ["Doors", "Windows", "Aluminium systems"],

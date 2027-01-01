@@ -162,6 +162,7 @@ test("unknown addresses return a helpful 404", async ({ page }) => {
 test("older addresses still lead somewhere useful", async ({ request }) => {
   const redirects = {
     "/china": "/about",
+    "/products/universal-wall-socket-usb": "/building-materials",
     "/furniture/sofas": "/furniture",
     "/industrial-machinery": "/machinery",
     "/medical-equipment": "/healthcare",
@@ -298,10 +299,10 @@ test("a new car search replaces the last one in the quote form", async ({
   }
 });
 
-test("China visit and product photos load", async ({ page }) => {
+test("supplier visit and product photos load", async ({ page }) => {
   for (const [path, folder, count] of [
-    ["/about", "china", 3],
-    ["/products", "products", 9],
+    ["/about", "visits", 3],
+    ["/products", "products", 8],
     ["/products/curved-sectional-sofa", "products", 2],
   ] as const) {
     await page.goto(path);

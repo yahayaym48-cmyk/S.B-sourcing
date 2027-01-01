@@ -95,7 +95,7 @@ export const products: Product[] = [
     category: "automotive",
     type: "Sedans",
     summary:
-      "Sedan from Chinese manufacturer Changan. Tell us the model, year and specification you want.",
+      "Sedan from Changan. Tell us the model, year and specification you want.",
     availability: "to-order",
     make: "Changan",
     photos: [
@@ -191,7 +191,7 @@ export const products: Product[] = [
     category: "automotive",
     type: "SUVs and crossovers",
     summary:
-      "SUV from Chinese manufacturer Changan. Tell us the model, year and specification you want.",
+      "SUV from Changan. Tell us the model, year and specification you want.",
     availability: "to-order",
     make: "Changan",
     photos: [
@@ -209,7 +209,7 @@ export const products: Product[] = [
     category: "automotive",
     type: "SUVs and crossovers",
     summary:
-      "SUV from Chinese manufacturer Jetour. Tell us the model, year and specification you want.",
+      "SUV from Jetour. Tell us the model, year and specification you want.",
     availability: "to-order",
     make: "Jetour",
     photos: [
@@ -235,24 +235,6 @@ export const products: Product[] = [
       {
         src: "/products/mercedes-g-class.webp",
         alt: "Black Mercedes-Benz G-Class outdoors",
-      },
-    ],
-  },
-  {
-    kind: "material",
-    slug: "universal-wall-socket-usb",
-    reference: "SB-B-001",
-    name: "Universal wall socket with USB",
-    category: "building-materials",
-    type: "Electrical",
-    summary:
-      "Wall socket with a universal outlet and built-in USB charging. Tell us the quantity and finish you need.",
-    availability: "to-order",
-    features: "Universal outlet, USB-C port, USB-A port",
-    photos: [
-      {
-        src: "/products/wall-socket.webp",
-        alt: "White wall socket with a universal outlet and USB ports",
       },
     ],
   },
