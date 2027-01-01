@@ -28,7 +28,7 @@ export const navigationLinks: {
     href: `/${first}`,
     related: others.map((slug) => `/${slug}`),
   })),
-  { name: "Portfolio", href: "/portfolio" },
+  { name: "Our Gallery", href: "/portfolio" },
   { name: "About Us", href: "/about" },
   { name: "Contact Us", href: "/contact" },
 ];
@@ -43,7 +43,7 @@ export const pageLinks = [
       href: `/${slug}`,
     })),
   { name: "All Products", href: "/products" },
-  { name: "Portfolio", href: "/portfolio" },
+  { name: "Our Gallery", href: "/portfolio" },
   { name: "About Us", href: "/about" },
   { name: "Contact Us", href: "/contact" },
 ];

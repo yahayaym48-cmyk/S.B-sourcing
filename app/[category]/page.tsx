@@ -49,6 +49,9 @@ export async function generateMetadata({
 const sectionTitle =
   "text-2xl font-semibold tracking-tight text-slate-950 sm:text-3xl";
 
+const contactLink =
+  "font-medium text-brand-dark underline underline-offset-4 break-words";
+
 /** How each catalogue is introduced, except the cars, which go by brand. */
 const catalogueText: Record<
   Exclude<CategorySlug, "automotive">,
@@ -174,6 +177,19 @@ export default async function CategoryPage({ params }: CategoryPageProps) {
         {isVehicles && (
           <p className="mt-6 max-w-3xl leading-7 text-slate-700">
             Also on request: {otherVehicleBrands.join(", ")}.
+          </p>
+        )}
+        {isVehicles && (
+          <p className="mt-2 max-w-3xl leading-7 text-slate-700">
+            If WhatsApp does not open on your device, call{" "}
+            <a href={`tel:+${siteConfig.whatsappNumber}`} className={contactLink}>
+              {siteConfig.phoneDisplay}
+            </a>{" "}
+            or email{" "}
+            <a href={`mailto:${siteConfig.email}`} className={contactLink}>
+              {siteConfig.email}
+            </a>
+            .
           </p>
         )}
       </section>

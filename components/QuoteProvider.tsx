@@ -31,7 +31,8 @@ export default function QuoteProvider({
     setRequest((current) => ({
       ...current,
       category: preset?.category || current.category,
-      product: current.product || preset?.product || "",
+      // A named product wins, so a request never names an earlier one.
+      product: preset?.product || current.product,
     }));
     dialogRef.current?.showModal();
   }

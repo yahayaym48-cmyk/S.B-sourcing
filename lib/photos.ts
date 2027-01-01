@@ -42,24 +42,6 @@ export const stockPhotos = {
       source: "https://www.flickr.com/photos/blastpaintrestore/14043251250",
     },
   },
-  stackedBricks: {
-    src: "/photos/stacked-bricks.webp",
-    alt: "Clay bricks stacked in rows",
-    credit: {
-      title: "Mount Vernon-Woodward Opera House (CORF)",
-      author: "Ohio Redevelopment Projects - ODSA",
-      source: "https://www.flickr.com/photos/63837784@N08/5955627670",
-    },
-  },
-  clayPipes: {
-    src: "/photos/clay-pipes.webp",
-    alt: "Large clay pipes stacked and strapped together",
-    credit: {
-      title: "Pipes",
-      author: "Billie Grace Ward",
-      source: "https://www.flickr.com/photos/wwward0/14440789259",
-    },
-  },
   floorTiles: {
     src: "/photos/floor-tiles.webp",
     alt: "Patterned floor tiles in red, blue, white and gold",
@@ -79,77 +61,96 @@ export const stockPhotos = {
       source: "https://www.flickr.com/photos/trysil/6498609087/",
     },
   },
-  imagingRoom: {
-    src: "/photos/angiography-room.webp",
-    alt: "Clinician working beside an X-ray imaging system with three screens",
+  carShowroom: {
+    src: "/photos/car-showroom.webp",
+    alt: "Cars on display in a bright, glass-walled showroom",
     credit: {
-      title: "Radiologie Interventionelle",
-      author: "Clinique Beaulieu",
-      source: "https://www.flickr.com/photos/cliniquebeaulieu/4345910813",
+      title: "Street Level Showroom from the 2nd Floor",
+      author: "Mercedes-Benz of Encino",
+      source: "https://www.flickr.com/photos/mercedesbenzencino/8346975220",
     },
   },
-  therapyCouches: {
-    src: "/photos/therapy-couches.webp",
-    alt: "Physiotherapy room with adjustable red treatment couches",
+  structuralSteel: {
+    src: "/photos/structural-steel.webp",
+    alt: "Two people in hard hats beside a steel beam and a steel building frame",
+    position: "50% 30%",
     credit: {
-      title: "Physio area",
-      author: "Martin Thomas",
-      source: "https://www.flickr.com/photos/martin_thomas/5613193258",
+      title: "Blue Grass Chemical Agent-Destruction Pilot Plant Control and Support Building Final Structural Steel Beam",
+      author: "PEO ACWA",
+      source: "https://www.flickr.com/photos/acwa/4362576651",
+    },
+  },
+  radiotherapyRoom: {
+    src: "/photos/radiotherapy-room.webp",
+    alt: "Clinician operating a radiotherapy machine beside a patient on the treatment table",
+    credit: {
+      title: "Acelerador linear de partículas",
+      author: "Fotos GOVBA",
+      source: "https://www.flickr.com/photos/agecombahia/5669705609",
+    },
+  },
+  rehabilitationRoom: {
+    src: "/photos/rehabilitation-room.webp",
+    alt: "Patient walking between parallel bars beside a rehabilitation table",
+    credit: {
+      title: "Inauguração das Novas Instalações do Creasi e Cepred",
+      author: "Fotos GOVBA",
+      source: "https://www.flickr.com/photos/agecombahia/5083302687/",
     },
   },
   mriScanner: {
-    src: "/photos/mri-scanner.webp",
-    alt: "MRI scanner with its patient table",
+    src: "/photos/mri-examination.webp",
+    alt: "Clinician preparing a patient on the table of an MRI scanner",
     credit: {
-      title: "MRI",
-      author: "liz west",
-      source: "https://www.flickr.com/photos/calliope/7694882446",
+      title: "Patient Undergoes Diagnostic Tests",
+      author: "Nuclear Regulatory Commission",
+      source: "https://www.flickr.com/photos/nrcgov/14492249949",
     },
   },
-  laboratoryAnalyser: {
-    src: "/photos/laboratory-analyser.webp",
-    alt: "Laboratory bench with an analyser and computer screens",
+  laboratory: {
+    src: "/photos/laboratory-technician.webp",
+    alt: "Laboratory scientist placing sample tubes beside a centrifuge",
+    position: "50% 40%",
     credit: {
-      title: "Biorad NGC",
-      author: "Mark Nakasone",
-      source: "https://www.flickr.com/photos/marknakasone/15150429795",
+      title: "Tropical Medicine Course 2010",
+      author: "US Army Africa",
+      source: "https://www.flickr.com/photos/usarmyafrica/5056988349",
     },
   },
   operatingTheatre: {
-    src: "/photos/operating-theatre.webp",
-    alt: "Operating theatre with surgical lights and an operating table",
-    position: "50% 70%",
+    src: "/photos/surgical-theatre.webp",
+    alt: "Surgical team working under operating lights",
     credit: {
-      title: "New operating rooms at WPAFB Medical Center Complex",
-      author: "LouisvilleUSACE",
-      source: "https://www.flickr.com/photos/louisvilleusace/20520423101",
+      title: "Medical Readiness Training Exercise 15-2",
+      author: "US Army Africa",
+      source: "https://www.flickr.com/photos/usarmyafrica/20294494551",
     },
   },
-  bedsideMonitors: {
-    src: "/photos/bedside-monitors.webp",
-    alt: "Patient monitor and ventilator beside a hospital bed",
+  patientMonitoring: {
+    src: "/photos/patient-monitoring.webp",
+    alt: "Two nurses at a hospital bed with a patient monitor, ventilator and infusion pumps",
     credit: {
-      title: "Inauguração do Serviço de Hepatologia do Hospital das Clínicas",
-      author: "Fotos GOVBA",
-      source: "https://www.flickr.com/photos/agecombahia/4553968675",
+      title: "Hospital Geral de São Mateus amplia ala de queimados",
+      author: "Governo do Estado de São Paulo",
+      source: "https://www.flickr.com/photos/governosp/13722147803",
     },
   },
-  hospitalStretchers: {
-    src: "/photos/hospital-stretchers.webp",
-    alt: "Clinic room with patient stretchers and medical trolleys",
+  hospitalBeds: {
+    src: "/photos/hospital-beds.webp",
+    alt: "Hospital bed and examination couch in a bright ward",
     credit: {
-      title: "Pueblo Chemical Agent-Destruction Pilot Plant Medical Clinic",
-      author: "PEO ACWA",
-      source: "https://www.flickr.com/photos/acwa/10086102725",
+      title: "EQG_2944",
+      author: "CMRF Crumlin",
+      source: "https://www.flickr.com/photos/cmrf_crumlin/4863124728",
     },
   },
-  dentalChair: {
-    src: "/photos/dental-chair.webp",
-    alt: "Dental treatment room with a chair, light and X-ray unit",
+  dentalTreatment: {
+    src: "/photos/dental-treatment.webp",
+    alt: "Two dental professionals treating a patient",
     credit: {
-      title: "SunnyView Dental Georgetown operatory_2",
-      author: "SunnyView Dental",
-      source: "https://www.flickr.com/photos/sunnyviewdental/11042914985",
+      title: "MEDREACH 11, Dental outreach, Malawi, May 2011",
+      author: "US Army Africa",
+      source: "https://www.flickr.com/photos/usarmyafrica/5707306178",
     },
   },
 } satisfies Record<string, StockPhoto>;

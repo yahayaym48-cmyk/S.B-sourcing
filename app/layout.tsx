@@ -15,7 +15,7 @@ const hanken = Hanken_Grotesk({
 export const metadata: Metadata = {
   metadataBase: new URL(siteConfig.siteUrl),
   title: {
-    default: `${siteConfig.name} | International Sourcing from Abuja, Nigeria`,
+    default: `${siteConfig.name} | International Sourcing and Procurement`,
     template: `%s | ${siteConfig.shortName}`,
   },
 };
@@ -40,7 +40,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
             "@id": `${siteConfig.siteUrl}/#organization`,
             name: siteConfig.name,
             alternateName: siteConfig.shortName,
-            foundingDate: "2023",
+            foundingDate: "2021",
             url: siteConfig.siteUrl,
             logo: `${siteConfig.siteUrl}/logo/brand.png`,
             email: siteConfig.email,

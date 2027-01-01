@@ -209,9 +209,9 @@ export const portfolioPhotos: PortfolioPhoto[] = [
 
 /** Stock photos, until we have enough medical photos of our own. */
 export const medicalPhotos: GalleryPhoto[] = [
-  { ...stockPhotos.imagingRoom, width: 1024, height: 679 },
-  { ...stockPhotos.mriScanner, width: 1024, height: 573 },
-  { ...stockPhotos.operatingTheatre, width: 819, height: 680 },
-  { ...stockPhotos.laboratoryAnalyser, width: 1400, height: 933 },
-  { ...stockPhotos.dentalChair, width: 1024, height: 684 },
+  { ...stockPhotos.radiotherapyRoom, width: 1024, height: 683 },
+  { ...stockPhotos.patientMonitoring, width: 1024, height: 683 },
+  { ...stockPhotos.operatingTheatre, width: 1024, height: 667 },
+  { ...stockPhotos.laboratory, width: 1024, height: 745 },
+  { ...stockPhotos.dentalTreatment, width: 1024, height: 680 },
 ];
