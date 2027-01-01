@@ -9,7 +9,7 @@ export const siteConfig = {
   slogan: "Source. Secure. Deliver. Grow.",
   whatsappNumber: "2348126154899",
   phoneDisplay: "+234 812 615 4899",
-  email: "siliconbasesourcing@gmail.com",
+  email: "info@sbsourcing.com.ng",
   address: "Sambrerio Close, Maitama, Abuja",
   siteUrl: (
     process.env.NEXT_PUBLIC_SITE_URL || "https://www.sbsourcing.com.ng"
