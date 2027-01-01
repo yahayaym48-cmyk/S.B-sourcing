@@ -144,7 +144,12 @@ const nextConfig: NextConfig = {
         destination: "/contact",
         permanent: true,
       },
-      // Temporary, so the page can come back later.
+      // Temporary, so the pages can come back later.
+      {
+        source: "/products/universal-wall-socket-usb",
+        destination: "/building-materials",
+        permanent: false,
+      },
       {
         source: "/china",
         destination: "/about",

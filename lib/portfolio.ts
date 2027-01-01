@@ -48,7 +48,7 @@ export const portfolioPhotos: PortfolioPhoto[] = [
     division: "automobiles-machinery",
   },
   {
-    src: "/china/factory-walk.webp",
+    src: "/visits/factory-walk.webp",
     alt: "Three people walking through a large factory hall",
     width: 1080,
     height: 720,
@@ -90,7 +90,7 @@ export const portfolioPhotos: PortfolioPhoto[] = [
     division: "automobiles-machinery",
   },
   {
-    src: "/china/engine-viewing.webp",
+    src: "/visits/engine-viewing.webp",
     alt: "Two people standing beside large red engines in a factory",
     width: 810,
     height: 540,
@@ -131,7 +131,7 @@ export const portfolioPhotos: PortfolioPhoto[] = [
     division: "building",
   },
   {
-    src: "/china/container-unit.webp",
+    src: "/visits/container-unit.webp",
     alt: "Two people looking inside a white container unit in a factory",
     width: 810,
     height: 540,
@@ -172,21 +172,21 @@ export const portfolioPhotos: PortfolioPhoto[] = [
     division: "automobiles-machinery",
   },
   {
-    src: "/products/wall-socket.webp",
+    src: "/portfolio/wall-socket.webp",
     alt: "White wall socket with a universal outlet and USB ports",
     width: 700,
     height: 560,
     division: "building",
   },
   {
-    src: "/china/supplier-meeting.webp",
+    src: "/visits/supplier-meeting.webp",
     alt: "Two people talking at a meeting table in a factory office",
     width: 607,
     height: 405,
     division: "automobiles-machinery",
   },
   {
-    src: "/china/container-loading.webp",
+    src: "/visits/container-loading.webp",
     alt: "Open shipping container filled with wrapped rolls",
     width: 699,
     height: 466,
@@ -199,7 +199,7 @@ export const portfolioPhotos: PortfolioPhoto[] = [
     division: "automobiles-machinery",
   },
   {
-    src: "/china/engine-factory.webp",
+    src: "/visits/engine-factory.webp",
     alt: "Two people on a factory floor with a row of red engines ahead",
     width: 1080,
     height: 720,
@@ -209,9 +209,9 @@ export const portfolioPhotos: PortfolioPhoto[] = [
 
 /** Stock photos, until we have enough medical photos of our own. */
 export const medicalPhotos: GalleryPhoto[] = [
-  { ...stockPhotos.imagingRoom, width: 1024, height: 679 },
-  { ...stockPhotos.mriScanner, width: 1024, height: 573 },
-  { ...stockPhotos.operatingTheatre, width: 819, height: 680 },
-  { ...stockPhotos.laboratoryAnalyser, width: 1400, height: 933 },
-  { ...stockPhotos.dentalChair, width: 1024, height: 684 },
+  { ...stockPhotos.radiotherapyRoom, width: 1024, height: 683 },
+  { ...stockPhotos.patientMonitoring, width: 1024, height: 683 },
+  { ...stockPhotos.operatingTheatre, width: 1024, height: 667 },
+  { ...stockPhotos.laboratory, width: 1024, height: 745 },
+  { ...stockPhotos.dentalTreatment, width: 1024, height: 680 },
 ];

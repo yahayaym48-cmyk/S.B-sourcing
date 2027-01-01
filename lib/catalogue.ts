@@ -34,17 +34,14 @@ export const productCategories: ProductCategory[] = [
   {
     name: "Automobiles",
     slug: "automotive",
-    photo: {
-      src: "/portfolio/mercedes-suv.webp",
-      alt: "Black Mercedes-Benz SUV seen from the front",
-    },
+    photo: stockPhotos.carShowroom,
     description:
       "New and used cars, electric and hybrid models, pickups and commercial vehicles.",
     introduction:
-      "We source new and used vehicles from Chinese and international manufacturers. Choose from the listings below, or tell us the make, model, year and budget you have in mind.",
+      "We source new and used vehicles from a wide range of international manufacturers. Choose from the listings below, or tell us the make, model, year and budget you have in mind.",
     metaTitle: "New, Used, Electric and Hybrid Vehicle Sourcing in Nigeria",
     metaDescription:
-      "Source new, used, electric and hybrid vehicles through S.B Sourcing in Abuja. Chinese and international makes, with a quote before you order.",
+      "Source new, used, electric and hybrid vehicles through S.B Sourcing in Abuja. International makes, with a quote before you order.",
     requestChecklist:
       "Make, model, year, new or used, fuel type, transmission and budget.",
     groups: [
@@ -71,20 +68,15 @@ export const productCategories: ProductCategory[] = [
     slug: "building-materials",
     photo: constructionPhoto,
     description:
-      "Bricks, doors, windows, roofing, plumbing, electrical, lighting, tiles and finishes.",
+      "Doors, windows, roofing, plumbing, electrical, lighting, tiles and finishes.",
     introduction:
       "We source materials for a single room or a whole building. You can list several product types in one request.",
-    metaTitle: "Building Materials Sourcing: Bricks, Doors, Tiles, Roofing",
+    metaTitle: "Building Materials Sourcing: Doors, Tiles, Roofing",
     metaDescription:
-      "Source bricks, doors, windows, roofing, plumbing, electrical, lighting, tiles and finishes through S.B Sourcing in Abuja, for rooms or whole projects.",
+      "Source doors, windows, roofing, plumbing, electrical, lighting, tiles and finishes through S.B Sourcing in Abuja, for rooms or whole projects.",
     requestChecklist:
       "Product type, dimensions, material or finish, quantity and where it will be used.",
     groups: [
-      {
-        name: "Bricks & blocks",
-        photo: stockPhotos.stackedBricks,
-        items: ["Clay bricks", "Concrete blocks", "Paving bricks"],
-      },
       {
         name: "Doors & windows",
         items: ["Doors", "Windows", "Aluminium systems"],
@@ -122,6 +114,7 @@ export const productCategories: ProductCategory[] = [
       },
       {
         name: "Structural materials",
+        photo: stockPhotos.structuralSteel,
         items: ["Steel sections", "Reinforcement bars", "Timber and boards"],
       },
       {
@@ -160,7 +153,7 @@ export const productCategories: ProductCategory[] = [
   {
     name: "Medical Equipment & Healthcare Technology",
     slug: "healthcare",
-    photo: stockPhotos.imagingRoom,
+    photo: stockPhotos.radiotherapyRoom,
     description:
       "Therapy, diagnostic, laboratory, surgical, patient monitoring, hospital and dental equipment.",
     introduction:
@@ -181,7 +174,7 @@ export const productCategories: ProductCategory[] = [
           "Traction machines",
           "Rehabilitation equipment",
         ],
-        photo: stockPhotos.therapyCouches,
+        photo: stockPhotos.rehabilitationRoom,
       },
       {
         name: "Diagnostic & imaging equipment",
@@ -205,7 +198,7 @@ export const productCategories: ProductCategory[] = [
           "Biochemistry analysers",
           "Laboratory refrigerators",
         ],
-        photo: stockPhotos.laboratoryAnalyser,
+        photo: stockPhotos.laboratory,
       },
       {
         name: "Surgical & operating theatre equipment",
@@ -228,7 +221,7 @@ export const productCategories: ProductCategory[] = [
           "Defibrillators",
           "Infusion pumps",
         ],
-        photo: stockPhotos.bedsideMonitors,
+        photo: stockPhotos.patientMonitoring,
       },
       {
         name: "Hospital furniture & general equipment",
@@ -239,7 +232,7 @@ export const productCategories: ProductCategory[] = [
           "Medical trolleys",
           "Patient stretchers",
         ],
-        photo: stockPhotos.hospitalStretchers,
+        photo: stockPhotos.hospitalBeds,
       },
       {
         name: "Dental equipment",
@@ -250,7 +243,7 @@ export const productCategories: ProductCategory[] = [
           "Autoclaves",
           "Dental instruments",
         ],
-        photo: stockPhotos.dentalChair,
+        photo: stockPhotos.dentalTreatment,
       },
     ],
   },

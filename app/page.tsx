@@ -10,9 +10,9 @@ import { services, siteConfig } from "@/lib/site";
 import { getWhatsAppUrl } from "@/lib/whatsapp";
 
 const homeMetadata = pageMetadata({
-  title: `${siteConfig.name} | International Sourcing from Abuja, Nigeria`,
+  title: `${siteConfig.name} | International Sourcing and Procurement`,
   description:
-    "S.B Sourcing finds vehicles, machinery, building materials and medical equipment from China and other markets, and arranges delivery.",
+    "S.B Sourcing sources vehicles, machinery, building materials and medical equipment from international markets, and manages each order through to delivery.",
   path: "/",
 });
 
@@ -33,7 +33,7 @@ const reasons = [
   {
     title: "Factory visits in person",
     description:
-      "Our team visits factories in China and reviews products as part of sourcing enquiries.",
+      "Our team visits factories and reviews products in person as part of sourcing enquiries.",
   },
   {
     title: "Clear terms before you order",
@@ -56,7 +56,7 @@ const sectorPanels: DivisionPanel[] = [
     summary:
       "Petrol, diesel, hybrid and electric vehicles, industrial machinery and forklifts.",
     overview:
-      "We source everyday cars, luxury automobiles, commercial vehicles and specialised requirements, in China and other international automotive markets. For each vehicle, we confirm the model, year and specification, and coordinate verification and inspection. For industry, we source industrial machinery, manufacturing equipment, electric forklifts, other material-handling equipment and specialised assets, matched to the load, capacity and power supply of the job.",
+      "We source everyday cars, luxury automobiles, commercial vehicles and specialised requirements from international automotive markets. For each vehicle, we confirm the model, year and specification, and coordinate verification and inspection. For industry, we source industrial machinery, manufacturing equipment, electric forklifts, other material-handling equipment and specialised assets, matched to the load, capacity and power supply of the job.",
     photo: getProductCategory("automotive")!.photo,
     links: [
       { name: "Passenger & commercial vehicles", href: "/automotive" },
@@ -89,7 +89,7 @@ const sectorPanels: DivisionPanel[] = [
       "Diagnostic, hospital and rehabilitation equipment for healthcare providers.",
     overview:
       "We source medical, diagnostic and hospital equipment, and therapy and rehabilitation machines. Technical fit decides these purchases, so we look for manufacturers suited to the clinical use, evaluate them, and settle details such as specification, power supply and certification before you commit.",
-    photo: stockPhotos.imagingRoom,
+    photo: stockPhotos.radiotherapyRoom,
     links: getGroupLinks("healthcare"),
     pages: [{ name: "Browse medical equipment", href: "/healthcare" }],
   },
@@ -103,7 +103,7 @@ export default function Home() {
           <div className="flex items-center px-5 py-14 lg:py-20 lg:pr-14 lg:pl-[max(1.25rem,calc((100vw-1200px)/2+1.25rem))]">
             <div>
               <h1 className="max-w-xl text-balance text-4xl font-semibold tracking-tight sm:text-5xl lg:text-[3.4rem] lg:leading-[1.08]">
-                International sourcing and procurement, based in Abuja.
+                International sourcing and procurement, from enquiry to delivery.
               </h1>
               <p className="mt-5 max-w-lg text-lg leading-8 text-white/85">
                 Vehicles, machinery, building materials and medical equipment,
@@ -112,7 +112,7 @@ export default function Home() {
               <div className="mt-8 flex flex-wrap gap-3">
                 <QuoteButton />
                 <a href="#divisions" className="btn-secondary">
-                  View our divisions
+                  View industries we serve
                 </a>
               </div>
             </div>
@@ -135,18 +135,17 @@ export default function Home() {
         <h2 className={sectionTitle}>Who we are</h2>
         <div className="max-w-2xl text-lg leading-8 text-slate-700">
           <p>
-            {siteConfig.name} is an international sourcing, procurement and
-            supply-chain solutions company headquartered in Abuja, Nigeria. We
-            work for individuals, businesses, organisations and institutions,
-            and have served more than 100 clients across several industries
-            since 2023.
+            {siteConfig.name} is an international sourcing and procurement
+            company. Established in 2021 and headquartered in Abuja, Nigeria, we
+            work for businesses, NGOs, government institutions and individuals,
+            and have served more than 100 clients across several industries.
           </p>
           <p className="mt-4">
-            Most of our sourcing is in China, where our team visits factories
-            and meets manufacturers in person. We also engage suppliers in other
-            international markets. Dealing directly with both buyers and
-            factories, we understand what each needs to know before an order is
-            placed.
+            We work with manufacturers, suppliers and established partners
+            across global markets. Your requirement decides where we look, not
+            a fixed list of countries. Wherever the goods come from, we identify
+            and verify suppliers, negotiate terms, arrange quality inspection
+            and coordinate logistics through to delivery.
           </p>
           <Link
             href="/about"
@@ -187,7 +186,7 @@ export default function Home() {
         id="divisions"
         className="container-page scroll-mt-20 py-12 sm:py-20"
       >
-        <h2 className={sectionTitle}>Our core business sectors</h2>
+        <h2 className={sectionTitle}>Industries we serve</h2>
         <Divisions items={sectorPanels} />
       </section>
 
@@ -203,12 +202,12 @@ export default function Home() {
         </div>
         {/* Raised so the capitals, not the line box, meet the top of the photo. */}
         <div className="lg:-mt-2">
-          <h2 className={sectionTitle}>Our sourcing portfolio</h2>
+          <h2 className={sectionTitle}>Our gallery</h2>
           <p className="mt-4 text-lg leading-8 text-slate-700">
             See our factory visits, vehicles, machinery and goods being loaded.
           </p>
           <Link href="/portfolio" className="btn-primary mt-6">
-            Explore Our Portfolio
+            Explore our gallery
           </Link>
         </div>
       </section>

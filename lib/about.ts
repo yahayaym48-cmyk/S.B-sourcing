@@ -90,10 +90,7 @@ export const industries: {
     slug: "automotive",
     description:
       "New and used cars, electric and hybrid models, pickups and commercial vehicles. We search by make, model, year and budget, and confirm the exact vehicle before you order.",
-    photo: {
-      src: "/products/mercedes-g-class.webp",
-      alt: "Mercedes-Benz G-Class parked outdoors",
-    },
+    photo: stockPhotos.carShowroom,
   },
   {
     name: "Building and construction",
@@ -117,7 +114,7 @@ export const industries: {
     slug: "healthcare",
     description:
       "Equipment for hospitals, clinics, laboratories and dentists. Certification, power supply and intended use are part of the specification from the start.",
-    photo: stockPhotos.imagingRoom,
+    photo: stockPhotos.radiotherapyRoom,
   },
   {
     name: "Industrial machinery and equipment",
@@ -132,10 +129,10 @@ export const industries: {
   },
 ];
 
-/** Confirmed by management in December 2026. */
+/** Confirmed by management. The establishment year was corrected in January 2027. */
 export const figures = [
-  { value: "2023", label: "Year we started" },
-  { value: "100+", label: "Clients served since then" },
+  { value: "2021", label: "Year established" },
+  { value: "100+", label: "Clients served" },
   { value: "50+", label: "Vehicles procured in 2026" },
   { value: "500+", label: "Carpets sourced for one company" },
 ];
@@ -197,7 +194,7 @@ export const reasons = [
   {
     title: "Direct access to manufacturers",
     description:
-      "We meet manufacturers and suppliers in China at their own factories, not through a catalogue.",
+      "We meet manufacturers and suppliers at their own factories, not only through a catalogue.",
   },
   {
     title: "Suppliers evaluated before you commit",

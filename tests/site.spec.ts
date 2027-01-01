@@ -1,5 +1,7 @@
 import { expect, test, type Page } from "@playwright/test";
 import { stockPhotos } from "../lib/photos";
+import { getProductsByCategory } from "../lib/products";
+import { vehicleBrands } from "../lib/vehicles";
 
 const site = "https://www.sbsourcing.com.ng";
 
@@ -160,6 +162,7 @@ test("unknown addresses return a helpful 404", async ({ page }) => {
 test("older addresses still lead somewhere useful", async ({ request }) => {
   const redirects = {
     "/china": "/about",
+    "/products/universal-wall-socket-usb": "/building-materials",
     "/furniture/sofas": "/furniture",
     "/industrial-machinery": "/machinery",
     "/medical-equipment": "/healthcare",
@@ -247,10 +250,59 @@ test("cars can be browsed by brand and model", async ({ page }) => {
   await expect(page.getByText("Not in this list")).toBeVisible();
 });
 
-test("China visit and product photos load", async ({ page }) => {
+test("every car model link names its own car", async ({ page }) => {
+  await page.goto("/automotive");
+  const links = await page
+    .locator('main details a[href^="https://wa.me/"]')
+    .evaluateAll((all) => all.map((link) => (link as HTMLAnchorElement).href));
+  const cars = vehicleBrands.flatMap(({ name, items }) =>
+    items.map((item) => `${name} ${item}`),
+  );
+  expect(links).toHaveLength(cars.length);
+  links.forEach((link, index) => {
+    expect(new URL(link).pathname).toBe("/2348126154899");
+    expect(messageIn(link)).toBe(
+      `Hello S.B Sourcing, I would like a quote.\n\nVehicle: ${cars[index]}\nLink: ${site}/automotive\n\nYear, new or used, and budget: `,
+    );
+  });
+});
+
+test("every listed vehicle opens WhatsApp with its own details", async ({
+  page,
+}) => {
+  for (const { slug, name, reference } of getProductsByCategory("automotive")) {
+    await page.goto(`/products/${slug}`);
+    const address = await openedAddress(page, () =>
+      page.getByRole("link", { name: "Enquire on WhatsApp" }).click(),
+    );
+    expect(new URL(address).pathname).toBe("/2348126154899");
+    expect(messageIn(address)).toContain(`Product: ${name}\n`);
+    expect(messageIn(address)).toContain(`Reference: ${reference}\n`);
+    expect(messageIn(address)).toContain(`${site}/products/${slug}`);
+  }
+});
+
+test("a new car search replaces the last one in the quote form", async ({
+  page,
+}) => {
+  await page.goto("/automotive");
+  const search = page.getByLabel("Search brand or model");
+  const dialog = page.getByRole("dialog", { name: "Request a quote" });
+  for (const car of ["Rolls-Royce Ghost", "Lotus Eletre"]) {
+    await search.fill(car);
+    await page
+      .locator("main section", { hasText: "Not in this list" })
+      .getByRole("button", { name: "Request a quote" })
+      .click();
+    await expect(dialog.getByLabel("What do you need?")).toHaveValue(car);
+    await page.keyboard.press("Escape");
+  }
+});
+
+test("supplier visit and product photos load", async ({ page }) => {
   for (const [path, folder, count] of [
-    ["/about", "china", 3],
-    ["/products", "products", 9],
+    ["/about", "visits", 3],
+    ["/products", "products", 8],
     ["/products/curved-sectional-sofa", "products", 2],
   ] as const) {
     await page.goto(path);
@@ -309,11 +361,11 @@ test("divisions link their categories", async ({ page }) => {
   );
 });
 
-test("the portfolio filters by division", async ({ page }) => {
+test("the gallery filters by division", async ({ page }) => {
   await page.goto("/");
-  await page.getByRole("link", { name: "Explore Our Portfolio" }).click();
+  await page.getByRole("link", { name: "Explore our gallery" }).click();
   await expect(page.getByRole("heading", { level: 1 })).toHaveText(
-    "Our sourcing portfolio",
+    "Our gallery",
   );
   const photos = page.locator("main li img:visible");
   const medical = page.getByRole("heading", {
@@ -329,7 +381,7 @@ test("the portfolio filters by division", async ({ page }) => {
   await expect(medical).toBeVisible();
 });
 
-test("portfolio photos open in a viewer", async ({ page }) => {
+test("gallery photos open in a viewer", async ({ page }) => {
   await page.goto("/portfolio");
   const first = page.getByRole("button", { name: /^Enlarge/ }).first();
   await first.click();
@@ -345,7 +397,7 @@ test("portfolio photos open in a viewer", async ({ page }) => {
   await expect(first).toBeFocused();
 });
 
-test("About Us explains the process and links the portfolio", async ({
+test("About Us explains the process and links the gallery", async ({
   page,
 }) => {
   await page.goto("/about");
@@ -354,6 +406,6 @@ test("About Us explains the process and links the portfolio", async ({
   await main.getByRole("link", { name: "Industrial machinery" }).click();
   await expect(page).toHaveURL(/\/machinery$/);
   await page.goto("/about");
-  await main.getByRole("link", { name: "Explore our portfolio" }).click();
+  await main.getByRole("link", { name: "Explore our gallery" }).click();
   await expect(page).toHaveURL(/\/portfolio$/);
 });

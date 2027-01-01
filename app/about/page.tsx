@@ -83,7 +83,7 @@ export default function AboutPage() {
           </div>
           <div className="relative aspect-[3/2] overflow-hidden bg-brand-dark">
             <Image
-              src="/china/factory-walk.webp"
+              src="/visits/factory-walk.webp"
               alt="Three people walking through a large factory hall"
               fill
               loading="eager"
@@ -104,11 +104,18 @@ export default function AboutPage() {
             and get them to you. That is our job.
           </p>
           <p className="mt-6 leading-7 text-slate-700">
-            We work for individuals, businesses, organisations and institutions
-            that need products, equipment, machinery or materials from
-            international markets. We are not a shop selling its own stock. We
-            start from your requirement and take responsibility for coordinating
-            the procurement until the goods are delivered.
+            S.B Sourcing was established in 2021 to help clients buy from
+            suppliers abroad without having to find, check and manage those
+            suppliers themselves. The work has since grown to cover vehicles,
+            machinery, building materials, furniture and medical equipment, and
+            every stage from the first enquiry to delivery. Today we are an
+            international sourcing and procurement company serving businesses,
+            NGOs, government institutions and individuals.
+          </p>
+          <p className="mt-4 leading-7 text-slate-700">
+            We are not a shop selling its own stock. We start from your
+            requirement and take responsibility for coordinating the procurement
+            until the goods are delivered.
           </p>
         </div>
       </section>
@@ -190,12 +197,12 @@ export default function AboutPage() {
         </ol>
       </section>
 
-      <section id="china" className="scroll-mt-20 bg-tint">
+      <section className="bg-tint">
         <div className="container-page py-14 sm:py-20">
           <div className="grid items-center gap-x-14 gap-y-8 lg:grid-cols-[1.3fr_1fr]">
             <CoverPhoto
               photo={{
-                src: "/china/engine-viewing.webp",
+                src: "/visits/engine-viewing.webp",
                 alt: "Two people standing beside large red engines in a factory",
               }}
               className="aspect-[3/2]"
@@ -206,9 +213,10 @@ export default function AboutPage() {
                 We go to the factory, not only the website
               </h2>
               <p className="mt-4 leading-7 text-slate-700">
-                Our supplier network is centred on China. We visit factories and
-                showrooms, meet the people who run them and look at the products
-                in person, so our advice rests on more than a catalogue.
+                We work with manufacturers and suppliers across international
+                markets. Our team visits factories and showrooms, meets the
+                people who run them and looks at products in person, so our
+                advice rests on more than a catalogue.
               </p>
             </div>
           </div>
@@ -216,7 +224,7 @@ export default function AboutPage() {
             <div>
               <CoverPhoto
                 photo={{
-                  src: "/china/container-unit.webp",
+                  src: "/visits/container-unit.webp",
                   alt: "Two people looking inside a white container unit in a factory",
                 }}
                 className="aspect-[16/9]"
@@ -297,9 +305,9 @@ export default function AboutPage() {
           <div>
             <h2 className={sectionTitle}>Our experience and history</h2>
             <p className="mt-4 max-w-md leading-7 text-slate-700">
-              {siteConfig.name} was founded in 2023. Since then we have served
-              more than 100 clients across our industries, with most products
-              sourced from China.
+              Since we were established in 2021, we have served more than 100
+              clients across our industries. Here is some of the work behind
+              that number.
             </p>
           </div>
           <div>
@@ -342,14 +350,14 @@ export default function AboutPage() {
         <div className="container-page py-14 sm:py-20">
           <div className="flex flex-wrap items-end justify-between gap-x-10 gap-y-6">
             <div>
-              <h2 className={sectionTitle}>See our sourcing portfolio</h2>
+              <h2 className={sectionTitle}>Our gallery</h2>
               <p className="mt-4 max-w-xl leading-7 text-white/85">
                 Vehicles, machinery, furniture, factory visits and container
                 loading, in photos.
               </p>
             </div>
             <Link href="/portfolio" className="btn-primary">
-              Explore our portfolio
+              Explore our gallery
             </Link>
           </div>
           <div className="mt-10 grid gap-3 sm:grid-cols-3">
